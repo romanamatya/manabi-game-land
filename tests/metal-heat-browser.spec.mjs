@@ -98,7 +98,10 @@ for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,h
 for (const status of [null,'hidden','preparing','read-error']) {
   test('list and direct URL are closed for '+status, async ({page}) => {
     await mockPublicVisibility(page,{metalHeat:status});
-    await page.goto(base+'science.html');
+    await page.goto(base+'index.html');
+    await expect(page.getByRole('link',{name:'理科 準備中'})).toBeVisible();
+    await page.getByRole('link',{name:'理科 準備中'}).click();
+    await expect(page.locator('[data-science-empty]')).toBeVisible();
     await expect(page.locator('[data-game-card="metalHeat"]')).toBeHidden();
     await page.goto(url);
     await expect(page.locator('#access')).toBeVisible();
