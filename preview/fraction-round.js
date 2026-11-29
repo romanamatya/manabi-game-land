@@ -1,6 +1,6 @@
-import { gameProgress } from './title-progress-model.js?v=63ff8c4f8736';
+import { gameProgress } from './title-progress-model.js?v=9f952973a31f';
 
-export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false } = {}) {
+export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice } = {}) {
 const $ = id => document.getElementById(id);
 const storage = window.manabiStorage;
 const economy = window.ManabiEconomy;
@@ -89,7 +89,7 @@ function initialize() {
       $('question').hidden = !canPlay;
       $('access').textContent = status === 'hidden' ? 'このゲームは現在非公開です。'
         : status === 'preparing' ? 'このゲームは公開準備中です。'
-          : '公開状態を確認できません。算数の一覧へ戻ってください。';
+          : ($('access').dataset.unavailable || '公開状態を確認できません。算数の一覧へ戻ってください。');
       if (canPlay && !allowed) { allowed = true; resume(); }
       else if (!canPlay) {
         allowed = false;
@@ -219,7 +219,7 @@ function next() {
   $('category').textContent = question.label;
   $('question-number').textContent = '第' + number + '問';
   $('question').innerHTML = fractionHTML(question.prompt);
-  $('diagram').innerHTML = visualHTML(question.visual);
+  $('diagram').innerHTML = renderFigure ? renderFigure(question) : visualHTML(question.visual);
   $('diagram').classList.toggle('empty', !question.visual);
   if (responseInput) {
     $('instruction').textContent = responseInput.show(question);
@@ -228,7 +228,7 @@ function next() {
       ? '色をつける最後の部分をタッチしよう。' + (question.visual.kind === 'pizza' ? '上から時計回りに色がつくよ。' : '左から順に色がつくよ。')
       : '答えを1つタッチしよう。';
     $('options').innerHTML = question.options.map(value =>
-      '<button type="button" data-value="' + value + '">' + fractionHTML(value) + '</button>').join('');
+      '<button type="button" data-value="' + value + '">' + (renderChoice ? renderChoice(value, question) : fractionHTML(value)) + '</button>').join('');
   }
   $('feedback').innerHTML = '';
   $('feedback').className = 'feedback';

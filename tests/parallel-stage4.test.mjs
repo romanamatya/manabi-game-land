@@ -68,14 +68,14 @@ test('parallelPair files and settings match the reviewed release candidate', asy
   settings.parallelPairRankingEnabled=true;
   settings.rankingGameIds=['keisan','pref-name','pref-place','alphabet','distribution','distribution2','exchangeAssociation','kotowaza','multiplicationProperties','shapeExpressions','keisanSummary','suichoku','parallelPair','missingAlphabet'];
   assert.equal(settings.staticLocalGameIds.filter(id=>id==='verticalParallel').length,1);
-  settings.staticLocalGameIds=settings.staticLocalGameIds.filter(id=>!['verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput'].includes(id));
+  settings.staticLocalGameIds=settings.staticLocalGameIds.filter(id=>!['verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput','metalHeat'].includes(id));
   for (const key of ['gameIds','rankingGameIds']) {
     assert.equal(settings[key].filter(id=>id==='missingAlphabet').length,1);
     settings[key]=settings[key].filter(id=>id!=='missingAlphabet');
   }
   assert.equal(settings.missingAlphabetRankingSyncEnabled,false);
   assert.deepEqual([...settings.challenge120GameIds],['missingAlphabet']);
-  assert.deepEqual([...settings.managedVisibilityGameIds], ['parallelPair','missingAlphabet','verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput']);
+  assert.deepEqual([...settings.managedVisibilityGameIds], ['parallelPair','missingAlphabet','verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput','metalHeat']);
   delete settings.managedVisibilityGameIds;
   delete settings.missingAlphabetRankingSyncEnabled;
   delete settings.challenge120GameIds;

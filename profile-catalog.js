@@ -111,3 +111,12 @@ window.ManabiProfileCatalog.push({
     image:'assets/fraction-transform-input-titles/'+file,
   })),
 });
+
+window.ManabiProfileCatalog.push({
+  id:'metalHeat', name:'金ぞくのあたたまり方', subject:'science', page:'science.html',
+  field:'metalHeatBestStreak', rankingEnabled:false,
+  titles:[3,5,10,15,25].map((at,index)=>({
+    id:'metalHeat:'+at, at, name:['金ぞくルーキー','ねつのハンター','金ぞくマスター','伝熱の達人','金ぞくの覇王'][index], standalone:true,
+    image:'assets/metal-heat-titles/'+at+'.png',
+  })),
+});

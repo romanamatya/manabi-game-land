@@ -173,12 +173,12 @@ function start() {
   if ((config.availabilityEnabled||config.visibilityGameIds?.length) && window.ManabiPublicSettings) {
     for (const game of catalog.filter(g=>config.availabilityEnabled||config.visibilityGameIds?.includes(g.id))) {
       Promise.resolve(window.ManabiPublicSettings.subscribeGame(game.id, snapshot => {
-        const explicitPublication = game.id === 'fractionTransformInput' || (game.id === 'fractionTransform' && config.mode === 'production');
+        const explicitPublication = game.id === 'metalHeat' || game.id === 'fractionTransformInput' || (game.id === 'fractionTransform' && config.mode === 'production');
         const fromCache = snapshot?.metadata?.fromCache === true;
         if (fromCache && !explicitPublication) return;
         const setting = !fromCache && snapshot?.exists?.() ? snapshot.data() : null;
         if (explicitPublication && setting?.status !== 'published') {
-          const status = game.id === 'fractionTransformInput' && !fromCache && (!setting || ['hidden','preparing'].includes(setting.status))
+          const status = ['fractionTransformInput','metalHeat'].includes(game.id) && !fromCache && (!setting || ['hidden','preparing'].includes(setting.status))
             ? 'hidden' : 'unknown';
           statuses.set(game.id, status);
           update();

@@ -27,7 +27,7 @@ on:
       release_profile:
         description: Approved pair of baseline and candidate Rules
         type: choice
-        options: [default, fraction-input]
+        options: [default, fraction-input, metal-heat]
         default: default
       rollback_ruleset:
         description: Previous immutable Ruleset name from the backup receipt
@@ -90,6 +90,14 @@ jobs:
               esac
               baseline=firebase/production-fraction-transform-visibility-candidate.rules
               source=firebase/production-fraction-input-visibility-candidate.rules
+              ;;
+            metal-heat)
+              case "$TARGET/$OPERATION" in
+                production/inspect|production/plan|production/deploy|production/rollback) ;;
+                *) echo "::error::Metal heat is a production Rules profile."; exit 1 ;;
+              esac
+              baseline=firebase/production-fraction-input-visibility-candidate.rules
+              source=firebase/production-metal-heat-release-candidate.rules
               ;;
             *) echo "::error::Unknown Rules profile."; exit 1 ;;
           esac
