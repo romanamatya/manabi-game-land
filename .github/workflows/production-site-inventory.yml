@@ -1,0 +1,21 @@
+name: Production site inventory (read-only)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect source and committed Pages root, without modifying either
+        run: node tools/production-site-inventory.mjs
+      - name: Verify inventory logic
+        run: node --test tests/production-site-inventory.test.mjs
