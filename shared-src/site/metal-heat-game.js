@@ -29,7 +29,8 @@ function choice(value, question) {
   return '<span class="heat-result" role="img" aria-label="'+value+'">'+
     pattern.map(([pink,r],i)=>plateSnapshot(v.heat,pink,r).replaceAll('plate-clip-','plate-clip-'+question.options.indexOf(value)+'-'+i+'-')).join('<span aria-hidden="true">→</span>')+'</span>';
 }
-if (window.MANABI_ENV?.preview === true) {
-  window.ManabiMetalHeatQuestions = { answer: prompt => questionFromPrompt(prompt).answer };
-  startFractionGame(GAME,createDeck,{celebrate:true,requirePublished:true,renderFigure:figure,renderChoice:choice});
-}
+// Initialization is still fail-closed: startFractionGame checks the environment,
+// game registration, and the Firestore managed publication status before play.
+// Do not allow a preview-only guard to strand an approved production release.
+window.ManabiMetalHeatQuestions = { answer: prompt => questionFromPrompt(prompt).answer };
+startFractionGame(GAME,createDeck,{celebrate:true,requirePublished:true,renderFigure:figure,renderChoice:choice});
