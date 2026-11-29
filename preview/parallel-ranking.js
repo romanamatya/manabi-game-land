@@ -1,5 +1,5 @@
-import {challengeRankingEnabled,mountChallengeRanking} from './challenge-ranking.js?v=d1ceb7680050';
-import {client} from './ranking-sync-api.js?v=d1ceb7680050';
+import {challengeRankingEnabled,mountChallengeRanking} from './challenge-ranking.js?v=f3342abae8c1';
+import {client} from './ranking-sync-api.js?v=f3342abae8c1';
 const GAME='parallelPair';
 export function parallelRankingEnabled(config,env){return config?.rankingsRetired!==true&&env?.preview===false&&env.expectedProjectId==='manabi-game-land'&&config?.mode==='production'&&config.firebase?.projectId==='manabi-game-land'&&config.rankingSyncEnabled===true&&config.parallelPairRankingEnabled===true&&config.playerNameSyncEnabled===true&&config.rankingGameIds?.includes(GAME)===true;}
 // One pending best, one acknowledgement per ranking UID. No answer data is stored.

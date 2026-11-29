@@ -23,6 +23,32 @@ test.beforeEach(async ({page}) => {
 const options = page => page.locator('#options button');
 const answer = (page, value) => page.locator('#options button[data-value="'+value+'"]');
 
+const titles = new Map([
+  [3,'金ぞくルーキー'], [5,'ねつのハンター'], [10,'金ぞくマスター'],
+  [15,'伝熱の達人'], [25,'金ぞくの覇王'],
+]);
+
+async function expectOfficialArtwork(images) {
+  await expect(images).toHaveCount(titles.size);
+  const shown = await images.evaluateAll(async entries => Promise.all(entries.map(async image => {
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const threshold = new URL(image.src).pathname.match(/\/metal-heat-titles\/(\d+)\.png$/)?.[1];
+    const transparentCorner = context.getImageData(0, 0, 1, 1).data[3] === 0;
+    const rect = image.getBoundingClientRect();
+    return {threshold:Number(threshold), width:canvas.width, height:canvas.height, transparentCorner,
+      fits:rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1
+        && rect.top >= 0 && rect.bottom <= innerHeight + 1};
+  })));
+  expect(shown.sort((a,b) => a.threshold - b.threshold)).toEqual(
+    [...titles.keys()].map(threshold => ({threshold, width:512, height:512, transparentCorner:true, fits:true})),
+  );
+}
+
 for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,height:540}]) {
   test('six formats and correction feedback fit iPad landscape at '+size.width, async ({page}) => {
     await page.setViewportSize(size);
@@ -31,12 +57,12 @@ for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,h
     await expect(page.getByRole('link',{name:'理科 ゲームを選ぶ'})).toBeVisible();
     await page.getByRole('link',{name:'理科 ゲームを選ぶ'}).click();
     await expect(page.locator('[data-game-card="metalHeat"]')).toBeVisible();
-    await expect(page.locator('[data-game-card="metalHeat"] .title-row-art img')).toHaveCount(5);
+    await expectOfficialArtwork(page.locator('[data-game-card="metalHeat"] .title-row-art img'));
     await page.locator('[data-game-card="metalHeat"]').getByRole('button',{name:'プレイ'}).tap();
     await expect(page).toHaveURL(url);
     await expect(options(page)).toHaveCount(4);
     await page.goto(base+'titles.html?subject=science&game=metalHeat');
-    await expect(page.locator('.collection-title-grid img')).toHaveCount(5);
+    await expectOfficialArtwork(page.locator('.collection-title-grid img'));
     await page.goto(url);
     const deck = createDeck(seeded());
     const seen = new Set();
@@ -65,11 +91,7 @@ for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,h
       await page.locator('#understood').tap();
     }
     expect(seen.size).toBe(6);
-    await expect(page.locator('#titles img')).toHaveCount(5);
-    expect(await page.locator('#titles img').evaluateAll(images=>Promise.all(images.map(async img=>{
-      await img.decode();
-      return img.naturalWidth > 0;
-    })))).toEqual(Array(5).fill(true));
+    await expectOfficialArtwork(page.locator('#titles img'));
   });
 }
 for (const status of [null,'hidden','preparing','read-error']) {
@@ -93,7 +115,20 @@ test('tap guard, titles, daily cap, best and 120-second challenge use shared sto
     if(n===1) await button.evaluate(el=>{ el.click();el.click(); });
     else await button.tap();
     await expect(page.locator('#streak')).toHaveText(String(n));
-    await expect(page.locator(n===3?'.mgl-celebration--title':n===1?'.mgl-celebration--correct':'#best')).toBeVisible();
+    if (n===1) await expect(page.locator('.mgl-celebration--correct')).toBeVisible();
+    if (titles.has(n)) {
+      const overlay = page.locator('.mgl-celebration--title');
+      await expect(overlay).toBeVisible();
+      await expect(overlay.locator('h2')).toHaveText(titles.get(n));
+      const image = overlay.locator('img');
+      await expect(image).toHaveAttribute('src', new RegExp('/metal-heat-titles/'+n+'\\.png$'));
+      await expect(image).toBeInViewport();
+      expect(await image.evaluate(async element => {
+        await element.decode();
+        return [element.naturalWidth, element.naturalHeight];
+      })).toEqual([512,512]);
+      await expect(page.locator(`#titles [data-at="${n}"]`)).toHaveClass(/earned/);
+    }
     await page.clock.fastForward([3,5,10,15,25].includes(n)?1050:530);
     if(n===25) {
       await expect(page.locator('#titles .earned')).toHaveCount(5);
