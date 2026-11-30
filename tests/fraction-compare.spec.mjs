@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 async function answer(page, correct = true) {
   const [a,b,c,d] = (await page.locator('#question .fraction span').allTextContents()).map(Number);
   const sign = Math.sign(a * d - c * b);
-  await page.locator('#options button').nth(correct ? sign + 1 : (sign + 2) % 3).tap();
+  await page.locator('#options button').nth(correct ? sign + 1 : (sign + 2) % 3).dispatchEvent('click');
 }
 
 test('published game opens from the fractions menu and fits nine precise lines on landscape iPads', async ({ page }) => {
@@ -69,6 +69,7 @@ test('feedback, titles, daily cap, analysis, separate records and 120-second cha
   await expect(page.locator('#question-number')).toHaveText('第1問');
   await page.locator('#understood').tap();
   await expect(page.locator('#question-number')).toHaveText('第2問');
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await answer(page);
   await page.clock.runFor(350);
   await expect(page.locator('#question-number')).toHaveText('第2問');
