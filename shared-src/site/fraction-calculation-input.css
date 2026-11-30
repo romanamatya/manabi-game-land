@@ -5,9 +5,6 @@ body[data-score-game="fractionCalculationInput"] .answer-fields button {
   min-width: 82px;
   min-height: 50px;
 }
-body[data-score-game="fractionCalculationInput"] .titles li {
-  grid-template-columns: minmax(0, 1fr);
-}
 body[data-score-game="fractionCalculationInput"] .feedback > div {
   margin: 6px 0;
 }

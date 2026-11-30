@@ -10,6 +10,11 @@ const sandbox = { window: {} };
 vm.runInNewContext(await read('profile-catalog.js'), sandbox);
 const catalog = sandbox.window.ManabiProfileCatalog.filter(game => game.id === 'fractionCalculationInput');
 if (catalog.length !== 1 || catalog[0].titles.length !== 5) throw Error('unexpected-review-catalog');
+for (const title of catalog[0].titles) {
+  if (!/^assets\/fraction-calculation-input-titles\/badge_[a-z0-9_]+\.png$/.test(title.image)) throw Error('unexpected-review-art');
+  const png = await readFile(new URL(title.image, source));
+  title.image = 'data:image/png;base64,' + png.toString('base64');
+}
 let html = await read('games/fractionCalculationInput.html');
 html = html.replace(/<script[^>]*\ssrc="[^"]+"[^>]*><\/script>/g, '')
   .replace(/<a href="[^"]+" class="back">[^<]*<\/a>/, '<span class="back">オフライン確認版</span>')
@@ -24,6 +29,11 @@ const files = ['title-progress-model.js', 'fraction-calculation-input-model.js',
 const modules = await Promise.all(files.map(async file => {
   let code = (await read(file)).replace(/^import .+ from ['"]\.\/[^'"]+['"];\r?\n/gm, '')
     .replace(/^export (?=(?:const|function) )/gm, '');
+  if (file === 'fraction-round.js') {
+    const imagePath = "image.src = '../' + title.image;";
+    if (!code.includes(imagePath)) throw Error('offline-title-image-hook-missing');
+    code = code.replace(imagePath, 'image.src = title.image;');
+  }
   if (/^\s*(?:export|import)\b/m.test(code)) throw Error('unexpected-module-syntax:' + file);
   return code;
 }));

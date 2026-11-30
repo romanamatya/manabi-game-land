@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import vm from 'node:vm';
 import '../shared-src/site/economy-core.js';
 import { checkInput, createDeck, GAME, gradeAnswer } from '../shared-src/site/fraction-calculation-input-model.js';
 import { backendConfig } from '../tools/site-environment.mjs';
@@ -117,4 +118,26 @@ test('independent game wallet and preview visibility do not change other game re
   assert.equal(wallet.daily.games[GAME], 50);
   assert.equal(wallet.daily.games.fractionTransformInput, 1);
   assert.equal(wallet.balances.math, 51);
+});
+
+test('official titles preserve existing IDs and use the five 512 px transparent PNGs', () => {
+  const read = path => readFileSync(new URL('../' + path, import.meta.url));
+  const context = { window: {} };
+  vm.runInNewContext(read('shared-src/site/profile-catalog.js').toString(), context);
+  const game = context.window.ManabiProfileCatalog.find(entry=>entry.id===GAME);
+  const expected = [
+    [3,'分数計算ルーキー','badge_01_rookie.png'], [5,'分数計算ハンター','badge_02_hunter.png'],
+    [10,'分数計算マスター','badge_03_master.png'], [15,'分数計算の達人','badge_04_expert.png'],
+    [25,'分数計算の覇王','badge_05_emperor.png'],
+  ];
+  assert.deepEqual(Array.from(game.titles, title=>[title.id,title.at,title.name,title.image, title.standalone]),
+    expected.map(([at,name,file])=>[GAME+':'+at,at,name,'assets/fraction-calculation-input-titles/'+file,true]));
+  for (const { image } of game.titles) {
+    const png = read('shared-src/site/' + image);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),512);
+    assert.equal(png.readUInt32BE(20),512);
+    assert.equal(png[25],6);
+    assert.deepEqual(read('preview/' + image),png);
+  }
 });

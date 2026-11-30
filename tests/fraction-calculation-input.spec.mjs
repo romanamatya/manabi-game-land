@@ -3,6 +3,24 @@ import { mockPublicVisibility } from './fixtures/public-visibility-browser.mjs';
 
 const game = 'fractionCalculationInput';
 const base = 'http://127.0.0.1:4173/preview/';
+const titles = new Map([
+  [3, ['分数計算ルーキー','badge_01_rookie.png']],
+  [5, ['分数計算ハンター','badge_02_hunter.png']],
+  [10, ['分数計算マスター','badge_03_master.png']],
+  [15, ['分数計算の達人','badge_04_expert.png']],
+  [25, ['分数計算の覇王','badge_05_emperor.png']],
+]);
+
+async function verifyArt(images, count) {
+  await expect(images).toHaveCount(count);
+  const sizes = await images.evaluateAll(items => Promise.all(items.map(async image => {
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  })));
+  expect(sizes).toEqual(Array.from({ length: count }, () => [512,512]));
+  for (const image of await images.all()) await expect(image).toBeInViewport({ratio: 1});
+}
+
 const gameURL = base + 'games/' + game + '.html';
 const target = page => page.locator('#options');
 const key = (page, value) => target(page).locator('[data-key="' + value + '"]');
@@ -55,6 +73,7 @@ test('iPad landscape fits the prompt, keypad and categorized feedback', async ({
     await card.getByRole('button',{name:'プレイ'}).tap();
     await expect(page.locator('#question .fraction')).toHaveCount(2);
     await expect(field(page,'top')).toHaveAttribute('aria-pressed','true');
+    await verifyArt(page.locator('#titles img'), 5);
     for (const button of [field(page,'whole'),field(page,'top'),field(page,'bottom'),key(page,'0'),key(page,'submit')]) {
       await expect(button).toBeInViewport({ratio:1});
       expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -114,9 +133,11 @@ test('submitting incomplete and malformed answers leaves records untouched; grad
   await expect(page.locator('#best')).toHaveText('1');
 });
 
-test('25 earns all provisional titles, unlocks the challenge and retains independent local records', async ({ page }) => {
+test('25 earns all official titles, unlocks the challenge and retains independent local records', async ({ page }) => {
   await mockPublicVisibility(page,{[game]:'published'});
   await exampleDeck(page);
+  await page.setViewportSize({width:1024,height:768});
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.clock.install();
   await page.goto(gameURL);
   await page.evaluate(()=>window.manabiStorage.setItem('mgl_fractionTransformInput','{"best":5}'));
@@ -125,6 +146,17 @@ test('25 earns all provisional titles, unlocks the challenge and retains indepen
   for (let i=0;i<25;i++) {
     await enter(page,[{top:'8',bottom:'6'}, {top:'2',bottom:'6'}, {whole:'1'}][i%3]);
     await hit(page,'submit');
+    const earned = titles.get(i + 1);
+    if (earned) {
+      const [name, filename] = earned;
+      const tower = page.locator('#titles li[data-at="'+(i + 1)+'"]');
+      const celebration = page.locator('.mgl-celebration__title-card');
+      await expect(tower).toContainText(name);
+      await expect(tower.locator('img')).toHaveAttribute('src', new RegExp(filename+'$'));
+      await expect(celebration.locator('h2')).toHaveText(name);
+      await expect(celebration.locator('img')).toHaveAttribute('src', new RegExp(filename+'$'));
+      await verifyArt(celebration.locator('img'), 1);
+    }
     await page.clock.runFor(1100);
   }
   await expect(page.locator('#gate-title')).toHaveText('最高称号達成！');
@@ -153,6 +185,12 @@ test('25 earns all provisional titles, unlocks the challenge and retains indepen
   await page.goto(base+'titles.html?subject=math&game='+game);
   await page.locator('#collectionGame').selectOption(game);
   await expect(page.locator('.collection-title-grid li.earned')).toHaveCount(5);
+  const collection = page.locator('.collection-title-grid li');
+  await expect(collection.locator('strong')).toHaveText([...titles.values()].map(([name])=>name));
+  const images = collection.locator('img');
+  await verifyArt(images, 5);
+  expect(await images.evaluateAll(items=>items.map(image=>image.src.split('/').pop())))
+    .toEqual([...titles.values()].map(([,file])=>file));
 });
 
 test('offline review opens locally with zero external requests', async ({ page }) => {
@@ -162,5 +200,7 @@ test('offline review opens locally with zero external requests', async ({ page }
   await expect(page.getByText('オフライン確認版')).toBeVisible();
   await expect(field(page,'top')).toBeVisible();
   await expect(page.locator('#question')).not.toBeEmpty();
+  await verifyArt(page.locator('#titles img'), 5);
+  expect(await page.locator('#titles img').evaluateAll(items=>items.every(image=>image.src.startsWith('data:image/png;base64,')))).toBe(true);
   expect(external).toEqual([]);
 });

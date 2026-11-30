@@ -144,10 +144,13 @@ window.ManabiProfileCatalog.push({
   id: 'fractionCalculationInput', name: '分数計算マスター！', subject: 'math', page: 'math-fractions.html',
   field: 'fractionCalculationInputBestStreak', rankingEnabled: false,
   titles: [
-    [3, '分数計算の見習い'],
-    [5, '分数計算の挑戦者'],
-    [10, '分数計算の名人'],
-    [15, '分数計算の達人'],
-    [25, '分数計算マスター'],
-  ].map(([at, name]) => ({ id: 'fractionCalculationInput:' + at, at, name, textOnly: true, image: null })),
+    [3, '分数計算ルーキー', 'badge_01_rookie.png'],
+    [5, '分数計算ハンター', 'badge_02_hunter.png'],
+    [10, '分数計算マスター', 'badge_03_master.png'],
+    [15, '分数計算の達人', 'badge_04_expert.png'],
+    [25, '分数計算の覇王', 'badge_05_emperor.png'],
+  ].map(([at, name, file]) => ({
+    id: 'fractionCalculationInput:' + at, at, name, standalone: true,
+    image: 'assets/fraction-calculation-input-titles/' + file,
+  })),
 });
