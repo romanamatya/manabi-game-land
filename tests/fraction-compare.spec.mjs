@@ -16,6 +16,17 @@ async function answer(page, correct = true) {
   await page.locator('#options button').nth(correct ? sign + 1 : (sign + 2) % 3).dispatchEvent('click');
 }
 
+function numberLineState(page) {
+  return page.locator('#number-lines').evaluate(lines => ({
+    content: lines.innerHTML,
+    ticks: [...lines.querySelectorAll('.tick')].map(tick => {
+      const { x, y, width, height } = tick.getBoundingClientRect();
+      const label = getComputedStyle(tick.firstElementChild);
+      return [x, y, width, height, label.color, label.backgroundColor, getComputedStyle(tick, '::after').content];
+    }),
+  }));
+}
+
 test('published game opens from the fractions menu and fits nine precise lines on landscape iPads', async ({ page }) => {
   await mockPublicVisibility(page, { fractionCompare: 'published' });
   for (const viewport of [{ width: 960, height: 540 }, { width: 1024, height: 768 }, { width: 1133, height: 744 }, { width: 1024, height: 650 }]) {
@@ -27,13 +38,15 @@ test('published game opens from the fractions menu and fits nine precise lines o
     await expect(page).toHaveURL(base + game);
     await expect(page.locator('.number-line')).toHaveCount(9);
     await expect(page.locator('#options button')).toHaveCount(3);
-    expect(await page.locator('#diagram').evaluate(diagram => {
+    expect(await page.locator('#number-lines').evaluate(diagram => {
       const axes = [...diagram.querySelectorAll('.axis')];
       const first = axes[0].getBoundingClientRect();
       return axes.every((axis, index) => {
         const box = axis.getBoundingClientRect(), parts = index + 2;
         const ticks = [...axis.children];
         return box.left === first.left && box.right === first.right && ticks.length === parts + 1
+          && ticks.every((tick, j) => tick.className === 'tick'
+            && tick.textContent === (j === 0 ? '0' : j === parts ? '1' : j + '/' + parts))
           && ticks.every((tick, j) => Math.abs(tick.getBoundingClientRect().left + 1 - box.left - box.width * j / parts) < 1)
           && ticks.slice(1).every((tick, j) => tick.firstElementChild.getBoundingClientRect().left
             > ticks[j].firstElementChild.getBoundingClientRect().right);
@@ -62,24 +75,36 @@ test('feedback, titles, daily cap, analysis, separate records and 120-second cha
   await page.goto(base + game);
   await page.evaluate(() => window.manabiStorage.setItem('mgl_fractionTransform', '{"best":7}'));
   await expect(page.locator('#question-number')).toHaveText('第1問');
+  const lines = await numberLineState(page);
+  await expect(page.locator('#feedback')).toBeEmpty();
+  await page.locator('.tick-label').filter({ hasText: /^1\/2$/ }).tap();
+  await expect(page.locator('#feedback')).toBeEmpty();
+  expect(await numberLineState(page)).toEqual(lines);
   await answer(page, false);
-  await expect(page.locator('#feedback')).toContainText(/点.*(左|右|同じ位置)/);
+  await expect(page.locator('#feedback')).toContainText(/正しい答え：[＜＝＞]/);
+  await expect(page.locator('#feedback')).toContainText(/数直線.*位置/);
+  expect(await numberLineState(page)).toEqual(lines);
   await expect(page.locator('.number-line')).toHaveCount(9);
   await page.clock.runFor(1500);
   await expect(page.locator('#question-number')).toHaveText('第1問');
   await page.locator('#understood').tap();
   await expect(page.locator('#question-number')).toHaveText('第2問');
+  await expect(page.locator('#feedback')).toBeEmpty();
+  expect(await numberLineState(page)).toEqual(lines);
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await answer(page);
+  expect(await numberLineState(page)).toEqual(lines);
   await page.clock.runFor(350);
   await expect(page.locator('#question-number')).toHaveText('第2問');
   await page.clock.runFor(200);
   await expect(page.locator('#question-number')).toHaveText('第3問');
+  expect(await numberLineState(page)).toEqual(lines);
   for (let i = 1; i < 25; i++) {
     await answer(page);
     await page.clock.runFor(1100);
   }
   await expect(page.locator('#gate-title')).toHaveText('最高称号達成！');
+  expect(await numberLineState(page)).toEqual(lines);
   await expect(page.locator('#titles .earned')).toHaveCount(5);
   await page.locator('#challenge-start').tap();
   await expect(page.locator('#clock')).toContainText('残り');

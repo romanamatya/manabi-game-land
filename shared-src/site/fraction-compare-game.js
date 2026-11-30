@@ -1,21 +1,16 @@
 import { createDeck, DENOMINATORS, GAME, position } from './fraction-compare-model.js';
 import { startFractionGame } from './fraction-round.js';
 
-function renderFigure({ left, right }) {
-  return '<div class="line-legend"><span class="left-fraction">● 左の分数</span>'
-    + '<span class="right-fraction">◆ 右の分数</span></div>'
-    + '<div class="number-lines" role="group" aria-label="0から1までの数直線。2等分から10等分まで。">'
-    + DENOMINATORS.map(denominator => {
-      const ticks = Array.from({ length: denominator + 1 }, (_, numerator) => {
-        const mark = left[0] === numerator && left[1] === denominator ? 'left-fraction'
-          : right[0] === numerator && right[1] === denominator ? 'right-fraction' : '';
-        const label = numerator === 0 ? '0' : numerator === denominator ? '1' : numerator + '/' + denominator;
-        return '<span class="tick ' + mark + '" style="left:' + position(numerator, denominator) + '%">'
-          + '<span class="tick-label">' + label + '</span></span>';
-      });
-      return '<div class="number-line" data-denominator="' + denominator + '"><strong>'
-        + denominator + '等分</strong><div class="axis">' + ticks.join('') + '</div></div>';
-    }).join('') + '</div>';
+function renderNumberLines() {
+  return DENOMINATORS.map(denominator => {
+    const ticks = Array.from({ length: denominator + 1 }, (_, numerator) => {
+      const label = numerator === 0 ? '0' : numerator === denominator ? '1' : numerator + '/' + denominator;
+      return '<span class="tick" style="left:' + position(numerator, denominator) + '%">'
+        + '<span class="tick-label">' + label + '</span></span>';
+    });
+    return '<div class="number-line" data-denominator="' + denominator + '"><strong>'
+      + denominator + '等分</strong><div class="axis">' + ticks.join('') + '</div></div>';
+  }).join('');
 }
 
 const labels = { '＜': '小なり', '＝': '等しい', '＞': '大なり' };
@@ -45,10 +40,11 @@ function record(question, correct) {
   paintAnalysis(results);
 }
 
+document.getElementById('number-lines').innerHTML = renderNumberLines();
+
 startFractionGame(GAME, createDeck, {
   celebrate: true,
   requirePublished: true,
-  renderFigure,
   onAnswer: record,
   renderChoice: sign => '<span aria-hidden="true">' + sign + '</span><span class="sr-only">' + labels[sign] + '</span>',
 });

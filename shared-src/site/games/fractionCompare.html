@@ -27,21 +27,24 @@
     <span id="clock" role="timer">時間制限なし</span>
   </header>
   <main class="game">
-    <p id="access" role="status">公開状態を確認しています。</p>
-    <div id="diagram" hidden></div>
-    <section class="quiz">
-      <div class="question-caption"><span id="category"></span><span id="question-number"></span></div>
-      <h2 id="question" hidden></h2>
-      <p class="sr-only" id="instruction" hidden></p>
-      <div id="options" hidden role="group" aria-label="□に入る記号を選ぶ"></div>
-      <div class="feedback" id="feedback" hidden aria-live="polite"></div>
-    </section>
-    <section class="gate" id="gate" hidden>
-      <h2 id="gate-title">120秒チャレンジ</h2>
-      <p id="gate-message"></p>
-      <button id="challenge-start" type="button">120秒チャレンジを始める</button>
-      <button id="practice-continue" type="button">時間制限なしの練習にもどる</button>
-    </section>
+    <div class="number-lines" id="number-lines" role="group" aria-label="0から1までの数直線。2等分から10等分まで。"></div>
+    <div class="round">
+      <p id="access" role="status">公開状態を確認しています。</p>
+      <div id="diagram" hidden></div>
+      <section class="quiz">
+        <div class="question-caption"><span id="category"></span><span id="question-number"></span></div>
+        <h2 id="question" hidden></h2>
+        <p class="sr-only" id="instruction" hidden></p>
+        <div id="options" hidden role="group" aria-label="□に入る記号を選ぶ"></div>
+        <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+      </section>
+      <section class="gate" id="gate" hidden>
+        <h2 id="gate-title">120秒チャレンジ</h2>
+        <p id="gate-message"></p>
+        <button id="challenge-start" type="button">120秒チャレンジを始める</button>
+        <button id="practice-continue" type="button">時間制限なしの練習にもどる</button>
+      </section>
+    </div>
   </main>
   <aside class="records" aria-label="練習記録">
     <dl class="stats">

@@ -6,11 +6,8 @@ export const position = (numerator, denominator) => 100 * numerator / denominato
 const fractions = DENOMINATORS.flatMap(denominator =>
   Array.from({ length: denominator - 1 }, (_, index) => Object.freeze([index + 1, denominator])));
 const pools = Object.fromEntries(SIGNS.map(sign => [sign, []]));
-const explanations = {
-  '＜': '左の分数の点が、右の分数の点より左にあります。左にある分数の方が小さいです。',
-  '＝': '2つの点は同じ位置にあります。同じ位置の分数は、大きさも同じです。',
-  '＞': '左の分数の点が、右の分数の点より右にあります。右にある分数の方が大きいです。',
-};
+const compareExplanation = '上の数直線で、それぞれの分数の位置を確かめてみましょう。';
+const equalExplanation = '2つの分数は、数直線上で同じ位置を表しています。';
 for (const left of fractions) {
   for (const right of fractions) {
     if (left === right) continue;
@@ -43,7 +40,7 @@ export function createDeck(random = Math.random) {
         answer, left, right,
         label: '数直線でくらべよう',
         prompt: left.join('/') + ' □ ' + right.join('/'),
-        explanation: explanations[answer],
+        explanation: answer === '＝' ? equalExplanation : compareExplanation,
         options: SIGNS,
         scorePrompt: { left, right },
       };

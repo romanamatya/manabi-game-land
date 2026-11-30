@@ -25,12 +25,16 @@ header h1 { margin: 0; font-size: clamp(18px, 2.6vw, 30px); color: #115c9b; }
 .back { color: #175989; padding: 8px 0; }
 #clock { font-variant-numeric: tabular-nums; }
 .game, .records { min-width: 0; border: 2px solid #b7d8f2; border-radius: 16px; background: white; }
-.game { display: flex; flex-direction: column; position: relative; padding: 8px 12px; }
-#diagram { flex: 1; min-height: 306px; display: flex; flex-direction: column; gap: 3px; }
-.line-legend { display: flex; justify-content: center; gap: 20px; font-size: 14px; }
-.left-fraction { color: #a53b17; }
-.right-fraction { color: #125a9a; }
-.number-lines { display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); flex: 1; }
+.game {
+  display: grid;
+  grid-template-rows: minmax(306px, 1fr) clamp(116px, 23dvh, 176px);
+  gap: 6px;
+  padding: 8px 12px;
+}
+.round { display: grid; align-content: center; min-width: 0; }
+#access { margin: 0; }
+#diagram { display: none; }
+.number-lines { display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); }
 .number-line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; }
 .number-line > strong { font-size: clamp(12px, 1.5vw, 17px); }
 .axis { height: 100%; position: relative; margin-inline: 11px 14px; }
@@ -48,13 +52,6 @@ header h1 { margin: 0; font-size: clamp(18px, 2.6vw, 30px); color: #115c9b; }
   font-size: clamp(13px, 1.8vw, 19px);
   font-variant-numeric: tabular-nums;
 }
-.tick.left-fraction .tick-label { background: #ffe5d7; }
-.tick.right-fraction .tick-label { background: #dcefff; }
-.tick.left-fraction::after, .tick.right-fraction::after {
-  content: ''; position: absolute; top: 0; left: -4px; width: 10px; height: 10px; background: currentColor;
-}
-.tick.left-fraction::after { border-radius: 50%; }
-.tick.right-fraction::after { transform: rotate(45deg) scale(.85); }
 .quiz { position: relative; display: grid; justify-items: center; gap: 5px; }
 .question-caption { display: flex; justify-content: space-between; width: 100%; font-size: 13px; }
 .question-caption:has(#category:empty) { display: none; }
@@ -135,7 +132,7 @@ header h1 { margin: 0; font-size: clamp(18px, 2.6vw, 30px); color: #115c9b; }
 @media (max-width: 700px) and (orientation: portrait) {
   .app { height: auto; grid-template-columns: minmax(0, 1fr); }
   header { flex-wrap: wrap; }
-  #diagram { min-height: 380px; }
+  .game { grid-template-rows: minmax(380px, 1fr) 180px; }
   .number-line { grid-template-columns: 39px minmax(0, 1fr); }
   .axis { margin-inline: 6px; }
   .tick-label { font-size: 11px; padding-inline: 1px; }
