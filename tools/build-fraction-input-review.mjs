@@ -19,6 +19,8 @@ for (const title of catalog[0].titles) {
 let html = await read('games/fractionTransformInput.html');
 html = html.replace(/<script[^>]*\ssrc="[^"]+"[^>]*><\/script>/g, '')
   .replace(/<a href="[^"]+" class="back">[^<]*<\/a>/, '<span class="back">オフライン確認版</span>')
+  .replace(/<a class="mq-game-home"[^>]*>[\s\S]*?<\/a>/, '')
+  .replace(/<link rel="stylesheet" href="\.\.\/game-home\.css">/, '')
   .replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]+/,
     "$1default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'");
 const css = await read('fraction-transform-input.css');
