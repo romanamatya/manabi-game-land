@@ -1,6 +1,6 @@
-import {createManagementStore} from './management-store.js?v=398527928689';
-import {validateBackend,contractFor} from './data-contract.js?v=398527928689';
-import {createFirestoreStore} from './firebase-store.js?v=398527928689';
+import {createManagementStore} from './management-store.js?v=8af817ec9acf';
+import {validateBackend,contractFor} from './data-contract.js?v=8af817ec9acf';
+import {createFirestoreStore} from './firebase-store.js?v=8af817ec9acf';
 const config = window.MANABI_SPARK_CONFIG;
 const error = code => Object.assign(new Error(code), {code});
 const validName = value => typeof value === 'string' && value === value.trim() && value.length >= 1 && value.length <= 12 && !/[<>\r\n]/.test(value);
@@ -115,9 +115,11 @@ export function createAdminOperations(c,{auth,db},A,F) {
     }
     if (action === 'admin:players') return list('players', input.cursor);
     if (action === 'admin:fraction-input:read' || action === 'admin:fraction-input:set') {
+      const id = input.id ?? 'fractionTransformInput';
       if (contract.mode !== 'preview' || c.expectedProjectId !== 'manabi-game-landcheck'
-          || !c.managedVisibilityGameIds?.includes('fractionTransformInput')) throw error('feature-unverified');
-      const target = ref('gameSettings', 'fractionTransformInput');
+          || !['fractionTransformInput', 'fractionCompare'].includes(id)
+          || !c.managedVisibilityGameIds?.includes(id)) throw error('feature-unverified');
+      const target = ref('gameSettings', id);
       if (action === 'admin:fraction-input:read') {
         const snapshot = await F.getDocFromServer(target);
         return snapshot.data()?.status || 'hidden';
@@ -129,7 +131,7 @@ export function createAdminOperations(c,{auth,db},A,F) {
     const fractionId = input.id ?? 'fractionBasics';
     if (action.startsWith('admin:fraction-visibility:') && ['fractionBasics','fractionTransform'].includes(fractionId) && contract.mode === 'preview'
         && c.expectedProjectId === 'manabi-game-landcheck' && c.managedVisibilityGameIds?.includes(fractionId)) {
-      const {createRegistrationStore} = await import('./fraction-registration-store.js?v=398527928689');
+      const {createRegistrationStore} = await import('./fraction-registration-store.js?v=8af817ec9acf');
       const registry = createRegistrationStore(F, db, 'preview');
       const game = (window.ManabiProfileCatalog || []).find(item => item.id === fractionId);
       if (!game) throw error('feature-unverified');

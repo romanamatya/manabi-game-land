@@ -1,6 +1,6 @@
 import { gameProgress } from './title-progress-model.js';
 
-export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice } = {}) {
+export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice, onAnswer } = {}) {
 const $ = id => document.getElementById(id);
 const storage = window.manabiStorage;
 const economy = window.ManabiEconomy;
@@ -255,6 +255,7 @@ function judge(value) {
       saveChallenge();
     }
   }
+  onAnswer?.(question, correct);
   if (responseInput) {
     $('options').hidden = true;
     $('instruction').hidden = true;

@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { mockPublicVisibility } from './fixtures/public-visibility-browser.mjs';
 
-const base = 'http://127.0.0.1:4173/preview/';
+const production = process.env.MGL_FRACTION_TARGET === 'production';
+const base = 'http://127.0.0.1:4173/' + (production ? '' : 'preview/');
 const game = 'games/fractionCompare.html';
 
 test.use({ hasTouch: true, isMobile: true });
 test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
-  await page.addInitScript(() => localStorage.setItem('manabi_public_preview:mgl_nickname', '分数くらべテスト'));
+  await page.addInitScript(key => localStorage.setItem(key, '分数くらべテスト'),
+    production ? 'mgl_nickname' : 'manabi_public_preview:mgl_nickname');
 });
 
 async function answer(page, correct = true) {
