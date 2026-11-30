@@ -1,4 +1,4 @@
-import {contractFor,normalizePlayer,legacyScorePatch,canonicalNickname,error} from './data-contract.js?v=d4b4dc25ff10';
+import {contractFor,normalizePlayer,legacyScorePatch,canonicalNickname,error} from './data-contract.js?v=6f5493a94d3c';
 export function createFirestoreStore(mode,F,db,{catalog=[],rankingGameIds=[],rankingsRetired=globalThis.window?.MANABI_BACKEND_CONFIG?.rankingsRetired===true}={}){
  // Rules can reject a stale backup before a transaction conflict is retried.
  // Retry the complete read/write transaction; never relax validation or write outside it.
