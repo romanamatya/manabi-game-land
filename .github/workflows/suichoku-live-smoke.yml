@@ -140,9 +140,9 @@ jobs:
           npx playwright install --with-deps webkit
           npx playwright test tests/points-storage.spec.mjs --browser webkit
 
-      - name: Check the line quiz with iPad-sized touch input
+      - name: Check home navigation and the line quiz with iPad-sized touch input
         if: github.event_name == 'pull_request'
-        run: npx playwright test tests/vertical-parallel-layout.spec.mjs --browser webkit
+        run: npx playwright test tests/vertical-parallel-layout.spec.mjs tests/game-ui-layout.spec.mjs --browser webkit
 
       - name: Verify the three title towers and award illustrations in WebKit
         if: github.event_name == 'pull_request'
