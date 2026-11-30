@@ -59,6 +59,15 @@
         <button id="practice-continue" type="button" class="secondary">時間制限なしの練習にもどる</button>
       </section>
     </main>
+    <aside class="panel calculation-memo" aria-labelledby="memo-heading">
+      <div class="memo-header">
+        <h2 id="memo-heading">計算メモ</h2>
+        <button type="button" id="clear-memo" class="secondary" aria-label="計算メモを全消去">全消去</button>
+      </div>
+      <div class="memo-surface">
+        <canvas id="memo-canvas" aria-label="計算メモの手書き欄"></canvas>
+      </div>
+    </aside>
     <aside class="panel titles">
       <h2>称号タワー</h2>
       <ol id="titles"></ol>

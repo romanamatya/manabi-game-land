@@ -21,7 +21,7 @@ function scaled(text, d) {
 test('20,000 generated questions have exact operands, answers and prescribed forms', () => {
   let seed = 73461;
   const deck = createDeck(() => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
-  const forms = new Set(), operands = new Set(), seenD = new Set();
+  const forms = new Set(), operands = new Set(), seenD = new Set(), combinations = new Set();
   let plus = 0, minus = 0, carry = 0, borrow = 0, zero = 0, integerAndFraction = 0;
   for (let i = 0; i < 20000; i++) {
     const q = deck.next();
@@ -29,6 +29,8 @@ test('20,000 generated questions have exact operands, answers and prescribed for
     seenD.add(d);
     assert.ok(Number.isInteger(d) && d >= 2 && d <= 9);
     const [a, b] = q.prompt.split(/ [＋－] /);
+    assert.ok(denominator(a) || denominator(b), q.prompt);
+    combinations.add(q.left.form + ':' + q.operation + ':' + q.right.form);
     const left = scaled(a, d), right = scaled(b, d);
     assert.equal(q.scorePrompt.left, left);
     assert.equal(q.scorePrompt.right, right);
@@ -63,7 +65,12 @@ test('20,000 generated questions have exact operands, answers and prescribed for
     operands.add(q.left.form);
     operands.add(q.right.form);
   }
-  assert.deepEqual([plus, minus], [10000, 10000]);
+  assert.equal(plus + minus, 20000);
+  assert.ok(Math.abs(plus - minus) <= 2);
+  for (const combination of ['integer:add:proper','proper:add:integer','integer:subtract:proper',
+    'improper:subtract:integer','mixed:add:mixed','mixed:subtract:mixed']) {
+    assert.ok(combinations.has(combination), combination);
+  }
   assert.deepEqual([...seenD].sort(), [2,3,4,5,6,7,8,9]);
   assert.deepEqual([...forms].sort(), ['improper','integer','mixed','proper']);
   assert.deepEqual([...operands].sort(), ['improper','integer','mixed','proper']);

@@ -74,6 +74,10 @@ test('iPad landscape fits the prompt, keypad and categorized feedback', async ({
     await expect(page.locator('#question .fraction')).toHaveCount(2);
     await expect(field(page,'top')).toHaveAttribute('aria-pressed','true');
     await verifyArt(page.locator('#titles img'), 5);
+    const memo = page.locator('#memo-canvas');
+    await expect(memo).toBeInViewport({ratio:1});
+    await expect(page.getByRole('button',{name:'計算メモを全消去'})).toBeInViewport({ratio:1});
+    expect((await memo.boundingBox()).width).toBeGreaterThanOrEqual(180);
     for (const button of [field(page,'whole'),field(page,'top'),field(page,'bottom'),key(page,'0'),key(page,'submit')]) {
       await expect(button).toBeInViewport({ratio:1});
       expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -202,5 +206,92 @@ test('offline review opens locally with zero external requests', async ({ page }
   await expect(page.locator('#question')).not.toBeEmpty();
   await verifyArt(page.locator('#titles img'), 5);
   expect(await page.locator('#titles img').evaluateAll(items=>items.every(image=>image.src.startsWith('data:image/png;base64,')))).toBe(true);
+  const memo = page.locator('#memo-canvas');
+  const bounds = await memo.boundingBox();
+  await page.touchscreen.tap(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+  expect(await memo.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(value=>value!==0))).toBe(true);
   expect(external).toEqual([]);
+});
+
+test('memo uses black ink and clears only on request or when the next question appears', async ({ page, browserName }) => {
+  await mockPublicVisibility(page, { [game]: 'published' });
+  await exampleDeck(page);
+  await page.setViewportSize({width:960,height:540});
+  await page.clock.install();
+  await page.goto(gameURL);
+  const canvas = page.locator('#memo-canvas');
+  await expect(field(page,'top')).toBeVisible();
+  const point = async (x, y) => {
+    const rect = await canvas.boundingBox();
+    return [Math.round(rect.x + rect.width*x), Math.round(rect.y + rect.height*y)];
+  };
+  const pixel = (x=0.5,y=0.5) => canvas.evaluate((el, [x,y]) => {
+    const rect=el.getBoundingClientRect();
+    const px=Math.round((Math.round(rect.x+rect.width*x)-rect.x)*el.width/rect.width);
+    const py=Math.round((Math.round(rect.y+rect.height*y)-rect.y)*el.height/rect.height);
+    return Array.from(el.getContext('2d').getImageData(px,py,1,1).data);
+  },[x,y]);
+  const blank = () => canvas.evaluate(el=>el.getContext('2d').getImageData(0,0,el.width,el.height).data.every(byte=>byte===0));
+  const ink = async () => expect(await pixel()).toEqual([0,0,0,255]);
+  await expect(canvas).toHaveCSS('touch-action','none');
+  await expect(canvas).toHaveCSS('background-color','rgb(255, 255, 255)');
+  await enter(page,{top:'1',bottom:'6'});
+
+  const start=await point(0.25,0.5), middle=await point(0.5,0.5), end=await point(0.75,0.5);
+  await page.mouse.move(...start);
+  await page.mouse.down();
+  await page.mouse.move(...end,{steps:6});
+  await page.mouse.up();
+  await ink();
+  await page.getByRole('button',{name:'計算メモを全消去'}).tap();
+  expect(await blank()).toBe(true);
+  await expect(field(page,'top')).toContainText('1');
+  await expect(field(page,'bottom')).toContainText('6');
+
+  await page.touchscreen.tap(...middle);
+  await ink();
+  await key(page,'clear').tap();
+  await ink();
+  await expect(field(page,'top')).toContainText('□');
+  await page.getByRole('button',{name:'計算メモを全消去'}).tap();
+
+  expect(await blank()).toBe(true);
+  await canvas.evaluate((el, {start,end}) => {
+    for (const [type, coords, buttons] of [['pointerdown',start,1],['pointermove',end,1],['pointerup',end,0]]) {
+      el.dispatchEvent(new PointerEvent(type,{pointerId:8,pointerType:'pen',button:0,buttons,clientX:coords[0],clientY:coords[1]}));
+    }
+  },{start,end});
+  await ink();
+
+  await enter(page,{top:'1',bottom:'6'});
+  await hit(page,'submit');
+  await expect(page.locator('#feedback')).toContainText('正しい答え');
+  await ink();
+  await page.locator('#understood').tap();
+  await expect(page.locator('#question-number')).toHaveText('第2問');
+  expect(await blank()).toBe(true);
+
+  await page.setViewportSize({width:1194,height:834});
+  await page.touchscreen.tap(...await point(0.5,0.5));
+  await ink();
+  await enter(page,{top:'2',bottom:'6'});
+  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
+  await hit(page,'submit');
+  await ink();
+  await page.clock.runFor(550);
+  await expect(page.locator('#question-number')).toHaveText('第3問');
+  expect(await blank()).toBe(true);
+  await expect(page.locator('#streak')).toHaveText('1');
+  await expect(page.locator('#points')).toHaveText('1');
+
+  if (browserName === 'chromium') {
+    const [leftX, leftY] = await point(0.25,0.5);
+    const [rightX, rightY] = await point(0.75,0.5);
+    const session = await page.context().newCDPSession(page);
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:leftX,y:leftY}]});
+    await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:rightX,y:rightY}]});
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await ink();
+    await session.detach();
+  }
 });

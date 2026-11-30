@@ -1,5 +1,6 @@
-import { GAME, checkInput, createDeck, gradeAnswer } from './fraction-calculation-input-model.js?v=9535484ec2a3';
-import { startFractionGame } from './fraction-round.js?v=9535484ec2a3';
+import { GAME, checkInput, createDeck, gradeAnswer } from './fraction-calculation-input-model.js?v=0cb7ced0942f';
+import { startFractionGame } from './fraction-round.js?v=0cb7ced0942f';
+import { attachCalculationMemo } from './fraction-calculation-memo.js?v=0cb7ced0942f';
 
 const labels = { whole: '整数部分', top: '分子', bottom: '分母' };
 const directions = { add: 'たし算', subtract: 'ひき算' };
@@ -7,6 +8,7 @@ const analysisKey = 'mgl_learning_analysis:' + GAME;
 const controls = document.getElementById('options');
 const report = document.getElementById('input-analysis');
 const storage = window.manabiStorage;
+const clearMemo = attachCalculationMemo(document.getElementById('memo-canvas'), document.getElementById('clear-memo'));
 let selected, values;
 
 function readAnalysis() {
@@ -55,6 +57,7 @@ function paint() {
 }
 
 function show() {
+  clearMemo();
   values = {};
   selected = 'top';
   const field = key => '<button type="button" data-field="' + key + '"><span>' + labels[key]

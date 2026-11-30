@@ -1,5 +1,5 @@
-import {GAME_IDS,checkedInput,visibilityStatus} from './management-model.js?v=9535484ec2a3';
-import {contractFor} from './data-contract.js?v=9535484ec2a3';
+import {GAME_IDS,checkedInput,visibilityStatus} from './management-model.js?v=0cb7ced0942f';
+import {contractFor} from './data-contract.js?v=0cb7ced0942f';
 
 export function createManagementStore(mode,F,db){
  const {base}=contractFor(mode),ref=(collection,id)=>F.doc(db,base+'/'+collection,id),col=k=>F.collection(db,base+'/'+k);

@@ -25,7 +25,7 @@ html = html.replace(/<link rel="stylesheet"[^>]*>/g, '').replace('</head>', '<st
 
 const classic = await Promise.all(['economy-core.js', 'storage-adapters.js', 'economy.js',
   'challenge120-core.js', 'celebration-effects.js'].map(read));
-const files = ['title-progress-model.js', 'fraction-calculation-input-model.js', 'fraction-round.js', 'fraction-calculation-input-game.js'];
+const files = ['title-progress-model.js', 'fraction-calculation-input-model.js', 'fraction-round.js', 'fraction-calculation-memo.js', 'fraction-calculation-input-game.js'];
 const modules = await Promise.all(files.map(async file => {
   let code = (await read(file)).replace(/^import .+ from ['"]\.\/[^'"]+['"];\r?\n/gm, '')
     .replace(/^export (?=(?:const|function) )/gm, '');

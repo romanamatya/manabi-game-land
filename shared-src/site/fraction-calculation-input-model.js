@@ -2,6 +2,7 @@ export const GAME = 'fractionCalculationInput';
 
 const operationLabels = { add: 'たし算', subtract: 'ひき算' };
 const groups = new Map();
+const hasFractionOperand = ({ left, right }) => left.form !== 'integer' || right.form !== 'integer';
 
 function operand(units, d, form) {
   if (form === 'integer') return String(units / d);
@@ -18,16 +19,14 @@ for (let d = 2; d <= 9; d++) {
     if (units > d && units % d) operands.push({ units, form: 'mixed' });
   }
   for (const left of operands) for (const right of operands) {
-    const bothIntegers = left.form === 'integer' && right.form === 'integer';
-    if (bothIntegers && d !== 2) continue;
+    if (!hasFractionOperand({ left, right })) continue;
     for (const operation of Object.keys(operationLabels)) {
       const add = operation === 'add';
       const units = left.units + (add ? right.units : -right.units);
       if (units < 0) continue;
       const regroup = add ? left.units % d + right.units % d >= d : left.units % d < right.units % d;
       const oneInteger = left.form === 'integer' || right.form === 'integer';
-      const kind = bothIntegers ? 'integers' : oneInteger ? 'oneInteger'
-        : regroup ? 'regroup' : 'fractions';
+      const kind = oneInteger ? 'oneInteger' : regroup ? 'regroup' : 'fractions';
       const key = operation + ':' + kind;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push({ operation, d, left, right });
@@ -47,7 +46,7 @@ export function createDeck(random = Math.random) {
           [schedule[i], schedule[j]] = [schedule[j], schedule[i]];
         }
       }
-      const candidates = groups.get(schedule.pop());
+      const candidates = groups.get(schedule.pop()).filter(hasFractionOperand);
       const available = candidates.filter(entry => !recent.includes(entry));
       const entry = (available.length ? available : candidates)[Math.floor(random() * (available.length || candidates.length))];
       recent.push(entry);

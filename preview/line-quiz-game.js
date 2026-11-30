@@ -1,5 +1,5 @@
-import { challengeRankingEnabled, mountChallengeRanking } from './challenge-ranking.js?v=9535484ec2a3';
-import { openLineQuizRanking } from './line-quiz-online.js?v=9535484ec2a3';
+import { challengeRankingEnabled, mountChallengeRanking } from './challenge-ranking.js?v=0cb7ced0942f';
+import { openLineQuizRanking } from './line-quiz-online.js?v=0cb7ced0942f';
 
 const $ = id => document.getElementById(id);
 const model = window.ManabiLineQuiz;
