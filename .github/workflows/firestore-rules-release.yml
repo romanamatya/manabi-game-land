@@ -8,6 +8,7 @@ on:
       - 'firebase/*release*.rules'
       - 'firebase/production-fraction-input-visibility-candidate.rules'
       - 'firebase/production-fraction-compare-release-candidate.rules'
+      - 'firebase/production-fraction-calculation-release-candidate.rules'
       - 'preview/firebase/tests/challenge-prototype.rules'
       - 'firebase/rules-release-emulator.json'
       - 'tools/firestore-rules-release*.mjs'
@@ -28,7 +29,7 @@ on:
       release_profile:
         description: Approved pair of baseline and candidate Rules
         type: choice
-        options: [default, fraction-input, metal-heat, fraction-compare]
+        options: [default, fraction-input, metal-heat, fraction-compare, fraction-calculation]
         default: default
       rollback_ruleset:
         description: Previous immutable Ruleset name from the backup receipt
@@ -107,6 +108,14 @@ jobs:
               esac
               baseline=firebase/production-metal-heat-release-candidate.rules
               source=firebase/production-fraction-compare-release-candidate.rules
+              ;;
+            fraction-calculation)
+              case "$TARGET/$OPERATION" in
+                production/inspect|production/plan|production/deploy|production/rollback) ;;
+                *) echo "::error::Fraction calculation is a production Rules profile."; exit 1 ;;
+              esac
+              baseline=firebase/production-fraction-compare-release-candidate.rules
+              source=firebase/production-fraction-calculation-release-candidate.rules
               ;;
             *) echo "::error::Unknown Rules profile."; exit 1 ;;
           esac

@@ -1,7 +1,7 @@
 (() => {
   const config = window.MANABI_BACKEND_CONFIG;
   const settings = window.ManabiPublicSettings;
-  const games = ['fractionTransformInput', 'fractionCompare']
+  const games = ['fractionTransformInput', 'fractionCompare', 'fractionCalculationInput']
     .filter(id => config?.managedVisibilityGameIds?.includes(id));
   if (!settings || config?.mode !== 'preview' || config.expectedProjectId !== 'manabi-game-landcheck'
       || !games.length) return;

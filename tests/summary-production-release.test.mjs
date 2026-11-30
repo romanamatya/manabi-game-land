@@ -13,18 +13,20 @@ function load(file, context = { window: {}, structuredClone }) {
   return context.window;
 }
 
-test('production preserves the original games and registers the three fraction games', () => {
+test('production preserves the original games and registers the fraction games', () => {
   const before = load('tests/fixtures/profile-catalog-before-production-summary.js').ManabiProfileCatalog;
   const after = load('profile-catalog.js').ManabiProfileCatalog;
-  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare'];
+  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare', 'fractionCalculationInput'];
   const config = load('environment.js', { window: {}, location: { pathname: '/' } }).MANABI_BACKEND_CONFIG;
   const legacyMathIds = ['multiplicationProperties', 'shapeExpressions'];
   const releasedIds = [...before.map(game => game.id), ...addedIds, ...legacyMathIds].sort();
-  assert.equal(releasedIds.length, 23);
+  assert.equal(releasedIds.length, 24);
   assert.deepEqual([...config.gameIds, ...config.staticLocalGameIds].sort(), releasedIds);
   assert.deepEqual([...config.rankingGameIds].sort(), []);
   assert.ok(config.managedVisibilityGameIds.includes('fractionTransformInput'));
   assert.ok(config.managedVisibilityGameIds.includes('fractionCompare'));
+  assert.ok(config.managedVisibilityGameIds.includes('fractionCalculationInput'));
+  assert.equal(after.find(game => game.id === 'fractionCalculationInput').rankingEnabled, false);
   assert.equal(after.find(game => game.id === 'fractionCompare').rankingEnabled, false);
   assert.equal(after.find(game => game.id === 'fractionTransformInput').rankingEnabled, false);
   assert.deepEqual(fs.readdirSync('games').filter(file => file.endsWith('.html'))

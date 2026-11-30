@@ -47,7 +47,8 @@
     "fractionTransform",
     "fractionTransformInput",
     "metalHeat",
-    "fractionCompare"
+    "fractionCompare",
+    "fractionCalculationInput"
   ],
   "rankingsRetired": true,
   "latestGameId": "fractionTransform",
@@ -57,7 +58,8 @@
     "fractionTransform",
     "fractionTransformInput",
     "metalHeat",
-    "fractionCompare"
+    "fractionCompare",
+    "fractionCalculationInput"
   ],
   "managedVisibilityGameIds": [
     "verticalParallel",
@@ -65,6 +67,7 @@
     "fractionTransform",
     "fractionTransformInput",
     "metalHeat",
-    "fractionCompare"
+    "fractionCompare",
+    "fractionCalculationInput"
   ]
 }

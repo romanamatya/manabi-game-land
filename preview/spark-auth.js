@@ -1,6 +1,6 @@
-import {createManagementStore} from './management-store.js?v=8af817ec9acf';
-import {validateBackend,contractFor} from './data-contract.js?v=8af817ec9acf';
-import {createFirestoreStore} from './firebase-store.js?v=8af817ec9acf';
+import {createManagementStore} from './management-store.js?v=d4b4dc25ff10';
+import {validateBackend,contractFor} from './data-contract.js?v=d4b4dc25ff10';
+import {createFirestoreStore} from './firebase-store.js?v=d4b4dc25ff10';
 const config = window.MANABI_SPARK_CONFIG;
 const error = code => Object.assign(new Error(code), {code});
 const validName = value => typeof value === 'string' && value === value.trim() && value.length >= 1 && value.length <= 12 && !/[<>\r\n]/.test(value);
@@ -117,7 +117,7 @@ export function createAdminOperations(c,{auth,db},A,F) {
     if (action === 'admin:fraction-input:read' || action === 'admin:fraction-input:set') {
       const id = input.id ?? 'fractionTransformInput';
       if (contract.mode !== 'preview' || c.expectedProjectId !== 'manabi-game-landcheck'
-          || !['fractionTransformInput', 'fractionCompare'].includes(id)
+          || !['fractionTransformInput', 'fractionCompare', 'fractionCalculationInput'].includes(id)
           || !c.managedVisibilityGameIds?.includes(id)) throw error('feature-unverified');
       const target = ref('gameSettings', id);
       if (action === 'admin:fraction-input:read') {
@@ -128,10 +128,19 @@ export function createAdminOperations(c,{auth,db},A,F) {
       await F.setDoc(target, {status: input.status, updatedAt: F.serverTimestamp()});
       return input.status;
     }
+    if (action === 'admin:fraction-calculation-analysis') {
+      if (contract.mode !== 'preview' || c.expectedProjectId !== 'manabi-game-landcheck'
+          || !c.managedVisibilityGameIds?.includes('fractionCalculationInput')) throw error('feature-unverified');
+      const snapshot = await F.getAggregateFromServer(col('fractionCalculationAnalysis'), {
+        addTotal: F.sum('addTotal'), addCorrect: F.sum('addCorrect'),
+        subtractTotal: F.sum('subtractTotal'), subtractCorrect: F.sum('subtractCorrect'),
+      });
+      return snapshot.data();
+    }
     const fractionId = input.id ?? 'fractionBasics';
     if (action.startsWith('admin:fraction-visibility:') && ['fractionBasics','fractionTransform'].includes(fractionId) && contract.mode === 'preview'
         && c.expectedProjectId === 'manabi-game-landcheck' && c.managedVisibilityGameIds?.includes(fractionId)) {
-      const {createRegistrationStore} = await import('./fraction-registration-store.js?v=8af817ec9acf');
+      const {createRegistrationStore} = await import('./fraction-registration-store.js?v=d4b4dc25ff10');
       const registry = createRegistrationStore(F, db, 'preview');
       const game = (window.ManabiProfileCatalog || []).find(item => item.id === fractionId);
       if (!game) throw error('feature-unverified');

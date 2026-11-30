@@ -1,4 +1,4 @@
-import {createManagementStore} from './management-store.js?v=fraction-compare-release-v1';
+import {createManagementStore} from './management-store.js?v=fraction-calculation-release-v1';
 import {validateBackend,contractFor} from './data-contract.js?v=adminprod-20261030';
 import {createFirestoreStore} from './firebase-store.js?v=title-collection-production-v1';
 const config = window.MANABI_SPARK_CONFIG;
@@ -109,7 +109,7 @@ export function createAdminOperations(c,{auth,db},A,F) {
 
   async function call(action, input = {}) {
     const managementActions=['admin:campaign','admin:notice','admin:visibility','admin:visibilityBatch'];
-    if(readOnly&&!['admin:snapshot','admin:players'].includes(action)&&!(c.adminFeatures?.playerRename===true&&action==='admin:rename')&&!(c.managementEnabled===true&&managementActions.includes(action)))throw error('admin-read-only');
+    if(readOnly&&!['admin:snapshot','admin:players','admin:fraction-calculation-analysis'].includes(action)&&!(c.adminFeatures?.playerRename===true&&action==='admin:rename')&&!(c.managementEnabled===true&&managementActions.includes(action)))throw error('admin-read-only');
     await verify();
     if (action === 'admin:snapshot') {
       if(readOnly){const players=await list('players');const more=c.managementEnabled===true?await management.snapshot():{games:(window.ManabiProfileCatalog||[]).map(g=>({id:g.id,status:'published'})),campaigns:[],notice:null,managementAudit:[]};return {players:players.rows,playerCursor:players.cursor,...more,managementReady:c.managementEnabled===true};}
@@ -119,6 +119,14 @@ export function createAdminOperations(c,{auth,db},A,F) {
       ]);
       const more=c.managementEnabled===true?await management.snapshot():{games:(window.ManabiProfileCatalog||[]).map(g=>({id:g.id,status:'published'})),campaigns:[],notice:null,managementAudit:[]};
       return {players:players.rows,playerCursor:players.cursor,...more,managementReady:c.managementEnabled===true,audit:history.docs.map(d=>plain({...d.data(),id:d.id}))};
+    }
+    if (action === 'admin:fraction-calculation-analysis') {
+      if (contract.mode !== 'production' || !c.managedVisibilityGameIds?.includes('fractionCalculationInput')) throw error('feature-unverified');
+      const snapshot = await F.getAggregateFromServer(col('fractionCalculationAnalysis'), {
+        addTotal: F.sum('addTotal'), addCorrect: F.sum('addCorrect'),
+        subtractTotal: F.sum('subtractTotal'), subtractCorrect: F.sum('subtractCorrect'),
+      });
+      return snapshot.data();
     }
     if (action === 'admin:players') return list('players', input.cursor);
     if (input.confirm !== true) throw error('invalid-input');

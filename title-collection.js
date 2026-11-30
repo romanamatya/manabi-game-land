@@ -158,12 +158,12 @@ function start() {
   if ((config.availabilityEnabled||config.visibilityGameIds?.length) && window.ManabiPublicSettings) {
     for (const game of catalog.filter(g=>config.availabilityEnabled||config.visibilityGameIds?.includes(g.id))) {
       Promise.resolve(window.ManabiPublicSettings.subscribeGame(game.id, snapshot => {
-        const productionTransform = ['metalHeat','fractionCompare'].includes(game.id) || ['fractionTransform','fractionTransformInput'].includes(game.id) && config.mode === 'production';
+        const productionTransform = ['metalHeat','fractionCompare','fractionCalculationInput'].includes(game.id) || ['fractionTransform','fractionTransformInput'].includes(game.id) && config.mode === 'production';
         const fromCache = snapshot?.metadata?.fromCache === true;
         if (fromCache && !productionTransform) return;
         const setting = !fromCache && snapshot?.exists?.() ? snapshot.data() : null;
         if (productionTransform && setting?.status !== 'published') {
-          statuses.set(game.id, ['fractionTransformInput','metalHeat','fractionCompare'].includes(game.id) && !fromCache && (!setting || ['hidden','preparing'].includes(setting.status)) ? 'hidden' : 'unknown');
+          statuses.set(game.id, ['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput'].includes(game.id) && !fromCache && (!setting || ['hidden','preparing'].includes(setting.status)) ? 'hidden' : 'unknown');
           update();
           return;
         }
