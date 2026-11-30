@@ -1,5 +1,5 @@
-import {client,errorText} from './spark-auth.js?v=fraction-compare-release-v1';
-import { ADDITIONAL_VISIBILITY_GAME_IDS } from './management-model.js?v=fraction-compare-release-v1';
+import {client,errorText} from './spark-auth.js?v=fraction-calculation-release-v1';
+import { ADDITIONAL_VISIBILITY_GAME_IDS } from './management-model.js?v=fraction-calculation-release-v1';
 const cfg=window.MANABI_SPARK_CONFIG,renameEnabled=cfg?.adminFeatures?.playerRename===true,managementEnabled=cfg?.managementEnabled===true;
 const $=id=>document.getElementById(id),names=window.ManabiUpgradeShared?.names||{},catalog=(window.ManabiProfileCatalog||[]).filter(g=>g.id!=='suichoku');
 const individualOnly=new Set(['parallelPair','missingAlphabet',...ADDITIONAL_VISIBILITY_GAME_IDS]);
@@ -20,7 +20,19 @@ function campaignTab(){const n=panel('ゲームのポイントキャンペーン
 function noticeTab(){const n=panel('ホーム画面のお知らせ');if(!managementEnabled||!data.managementReady){n.append(node('p','管理Rulesと権限の有効化後に利用できます。'));return}const title=node('input'),body=node('textarea'),publish=node('input');title.maxLength=80;body.maxLength=3000;title.value=data.notice?.title||'';body.value=data.notice?.body||'';publish.type='checkbox';publish.checked=data.notice?.published===true;for(const [text,input]of [['タイトル',title],['本文',body],['ホームに公開',publish]]){const l=node('label',text);l.append(input);n.append(l)}n.append(btn('保存',()=>ask('お知らせを保存','現在のお知らせを更新します。',()=>api.call('admin:notice',{title:title.value,body:body.value,published:publish.checked,confirm:true}))),btn('削除',()=>ask('お知らせを削除','現在のお知らせを非公開にします。',()=>api.call('admin:notice',{title:title.value,body:body.value,published:false,deleted:true,confirm:true}))))}
 function applyVisibility(games,status,label){if(!games.length){$('status').textContent='ゲームを選択してください';return}ask('公開設定を変更',`${label}の${games.length}ゲームを「${statusLabels[status]}」に変更します。`,()=>api.call('admin:visibilityBatch',{games,status,confirm:true}))}
 function availabilityTab(){const n=panel('ゲームの公開設定');if(!managementEnabled||!data.managementReady){n.append(node('p','管理Rulesと権限の有効化後に利用できます。'));return}const bulk=node('section');const bulkGames=data.games.filter(game=>!individualOnly.has(game.id)).map(game=>game.id);bulk.append(node('p','従来のゲームは一括変更できます。一括選択ができないゲームは「個別変更」から設定してください。'));bulk.append(btn('すべて公開',()=>applyVisibility(bulkGames,'published','従来のゲームすべて')),btn('すべて準備中',()=>applyVisibility(bulkGames,'preparing','従来のゲームすべて')),btn('すべて非公開',()=>applyVisibility(bulkGames,'hidden','従来のゲームすべて')));const selectedStatus=node('select');[['published','公開中'],['preparing','準備中'],['hidden','非公開']].forEach(([value,label])=>{const option=node('option',label);option.value=value;selectedStatus.append(option)});bulk.append(selectedStatus,btn('選択したゲームに適用',()=>{const games=[...n.querySelectorAll('input[data-game-select]:checked:not(:disabled)')].map(x=>x.value);applyVisibility(games,selectedStatus.value,'選択したゲーム')}));n.append(bulk,table(['選択','ゲーム','現在の状態','個別変更'],(data.games||[]).map(g=>{const check=node('input');check.type='checkbox';check.value=g.id;check.dataset.gameSelect='true';check.disabled=individualOnly.has(g.id);check.setAttribute('aria-label',(names[g.id]||catalog.find(game=>game.id===g.id)?.name||g.id)+'を一括変更の対象にする');const s=node('select');[['unknown','未確認'],['published','公開中'],['preparing','公開準備中'],['hidden','非公開']].forEach(([v,t])=>{const o=node('option',t);o.value=v;o.selected=(g.status||'unknown')===v;if(v==='unknown')o.disabled=true;s.append(o)});s.onchange=()=>{const value=s.value;s.value=g.status||'unknown';if(['published','preparing','hidden'].includes(value))applyVisibility([g.id],value,names[g.id]||catalog.find(game=>game.id===g.id)?.name||g.id)};return[check,names[g.id]||catalog.find(game=>game.id===g.id)?.name||g.id,statusLabels[g.status]||statusLabels.unknown,s]})))}
-function draw(){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-current',String(b.dataset.tab===active));({players:nicknameTab,campaigns:campaignTab,notices:noticeTab,availability:availabilityTab})[active]()}
+function analysisTab() {
+ const panelNode=panel('学習分析');
+ const game=catalog.find(game=>game.id==='fractionCalculationInput');
+ const status=node('p','集計中…');
+ panelNode.append(node('h3',game.name),status);
+ api.call('admin:fraction-calculation-analysis').then(result=>{
+  if (!status.isConnected) return;
+  status.replaceWith(table(['出題','回答数','正解数','正答率'],
+   [['たし算',result.addTotal,result.addCorrect],['ひき算',result.subtractTotal,result.subtractCorrect]]
+    .map(([label,total,correct])=>[label,total,correct,total ? Math.round(100*correct/total)+'%' : '—'])));
+ }).catch(error=>{status.textContent=errorText(error)});
+}
+function draw(){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-current',String(b.dataset.tab===active));({players:nicknameTab,campaigns:campaignTab,notices:noticeTab,availability:availabilityTab,analysis:analysisTab})[active]()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;draw()});
 $('passwordLogin').onsubmit=async e=>{e.preventDefault();try{api=await client();await api.login($('adminPassword').value);await refresh()}catch(err){$('loginError').textContent=errorText(err)}};
 $('logout').onclick=async()=>{await api?.logout();lock()};

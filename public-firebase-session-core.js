@@ -10,7 +10,7 @@ export function createFirebaseSession(loadModules){
    const auth=A.getAuth(app);
    await auth.authStateReady();
    if(!auth.currentUser)await A.signInAnonymously(auth);
-   return {F,db:F.getFirestore(app),uid:auth.currentUser?.uid};
+   return {F,db:F.getFirestore(app),uid:auth.currentUser?.uid,auth};
   })().catch(error=>{sessionPromise=null;throw error;});
   return sessionPromise;
  };

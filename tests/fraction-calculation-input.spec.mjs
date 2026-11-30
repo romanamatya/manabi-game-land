@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 import { mockPublicVisibility } from './fixtures/public-visibility-browser.mjs';
 
 const game = 'fractionCalculationInput';
-const base = 'http://127.0.0.1:4173/preview/';
+const production = process.env.MGL_FRACTION_INPUT_TARGET === 'production';
+const base = 'http://127.0.0.1:4173/' + (production ? '' : 'preview/');
+const scope = production ? '' : 'manabi_public_preview:';
 const titles = new Map([
   [3, ['分数計算ルーキー','badge_01_rookie.png']],
   [5, ['分数計算ハンター','badge_02_hunter.png']],
@@ -50,7 +52,7 @@ async function exampleDeck(page) {
 test.use({ hasTouch: true, isMobile: true });
 test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
-  await page.addInitScript(() => localStorage.setItem('manabi_public_preview:mgl_nickname', '分数計算テスト'));
+  await page.addInitScript(scope => localStorage.setItem(scope + 'mgl_nickname', '分数計算テスト'), scope);
 });
 
 test('missing publication never enables the menu or direct game', async ({ page }) => {

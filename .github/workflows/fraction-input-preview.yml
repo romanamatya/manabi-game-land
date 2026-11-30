@@ -10,6 +10,8 @@ on:
       - 'environments/preview.json'
       - 'firebase/preview-current.rules'
       - 'tests/**/fraction-transform-input*'
+      - 'tests/fraction-calculation-input.spec.mjs'
+      - 'games/fractionCalculationInput.html'
       - 'tools/build-fraction-input-review.mjs'
 
 permissions:
@@ -40,6 +42,7 @@ jobs:
       - run: npm run build:preview
       - run: node --test tests/fraction-transform-input.test.mjs
       - run: node tools/build-fraction-input-review.mjs
+      - run: node tools/build-fraction-calculation-input-review.mjs
       - run: npm install --no-save --no-package-lock @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run preview and offline browser tests
@@ -51,4 +54,4 @@ jobs:
             if curl -fsS http://127.0.0.1:4173/preview/math-fractions.html >/dev/null 2>&1; then break; fi
             sleep 0.2
           done
-          npx playwright test tests/fraction-transform-input.spec.mjs --browser=${{ matrix.browser }} --timeout=90000 --reporter=line
+          npx playwright test tests/fraction-transform-input.spec.mjs tests/fraction-calculation-input.spec.mjs --browser=${{ matrix.browser }} --timeout=90000 --reporter=line

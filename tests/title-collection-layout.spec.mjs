@@ -8,7 +8,7 @@ if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANN
 const sizes=[{width:1024,height:768},{width:1194,height:834},{width:960,height:540}];
 test.beforeEach(async({page})=>{
  await page.route('https://**/*',route=>route.abort());
- await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:null,fractionCompare:null});
+ await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:null,fractionCompare:null,fractionCalculationInput:null});
  await page.addInitScript(scope=>{
   if (sessionStorage.getItem('title-collection-fixture')) return;
   sessionStorage.setItem('title-collection-fixture', '1');
@@ -50,8 +50,8 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(production ? 23 : 24);
- expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare']));
+ expect(ids).toHaveLength(24);
+ expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
  for(const id of ids){
   await page.goto(site+'games/'+id+'.html');
@@ -93,6 +93,7 @@ if(production)for(const size of sizes)test('math units preserve all games and co
  await unit.getByRole('link').click();
  await expect(page.locator('[data-game-card]:visible')).toHaveCount(2);
  await expect(page.locator('[data-game-card="fractionCompare"]')).toBeHidden();
+ await expect(page.locator('[data-game-card="fractionCalculationInput"]')).toBeHidden();
  await expect(page.locator('[data-game-card]').nth(1)).toHaveAttribute('data-game-card','fractionTransform');
  await expect(page.locator('[data-game-card="fractionBasics"] [data-game-play]')).toBeEnabled();
  await page.goto(site+'math-calculation.html');
