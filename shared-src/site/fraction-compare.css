@@ -1,0 +1,144 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #18344c;
+  background: #eaf5ff;
+  font-weight: 600;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
+
+.app {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(148px, 19vw, 225px);
+  gap: 8px;
+  height: 100dvh;
+  min-height: 520px;
+  max-width: 1500px;
+  margin: auto;
+  padding: 8px 12px;
+}
+header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+header h1 { margin: 0; font-size: clamp(18px, 2.6vw, 30px); color: #115c9b; }
+.back { color: #175989; padding: 8px 0; }
+#clock { font-variant-numeric: tabular-nums; }
+.game, .records { min-width: 0; border: 2px solid #b7d8f2; border-radius: 16px; background: white; }
+.game { display: flex; flex-direction: column; position: relative; padding: 8px 12px; }
+#diagram { flex: 1; min-height: 306px; display: flex; flex-direction: column; gap: 3px; }
+.line-legend { display: flex; justify-content: center; gap: 20px; font-size: 14px; }
+.left-fraction { color: #a53b17; }
+.right-fraction { color: #125a9a; }
+.number-lines { display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); flex: 1; }
+.number-line { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; }
+.number-line > strong { font-size: clamp(12px, 1.5vw, 17px); }
+.axis { height: 100%; position: relative; margin-inline: 11px 14px; }
+.axis::before { content: ''; position: absolute; inset: 21% 0 auto; height: 2px; background: #34566d; }
+.tick { position: absolute; top: 21%; height: 11px; width: 2px; background: #34566d; transform: translate(-50%, -45%); }
+.tick-label {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  padding: 2px 3px;
+  border-radius: 4px;
+  font-size: clamp(13px, 1.8vw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+.tick.left-fraction .tick-label { background: #ffe5d7; }
+.tick.right-fraction .tick-label { background: #dcefff; }
+.tick.left-fraction::after, .tick.right-fraction::after {
+  content: ''; position: absolute; top: 0; left: -4px; width: 10px; height: 10px; background: currentColor;
+}
+.tick.left-fraction::after { border-radius: 50%; }
+.tick.right-fraction::after { transform: rotate(45deg) scale(.85); }
+.quiz { position: relative; display: grid; justify-items: center; gap: 5px; }
+.question-caption { display: flex; justify-content: space-between; width: 100%; font-size: 13px; }
+.question-caption:has(#category:empty) { display: none; }
+#question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 4vw, 50px);
+  font-size: 32px;
+  line-height: 1;
+  margin: 0;
+}
+.fraction { display: inline-grid; min-width: 1.4em; text-align: center; }
+.fraction > span:first-child { border-bottom: 2px solid; margin-bottom: 2px; padding-bottom: 2px; }
+#question .fraction:first-child { color: #a53b17; }
+#question .fraction:last-child { color: #125a9a; }
+#options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 680px); }
+#options button {
+  min-height: 48px;
+  font-size: 34px;
+  line-height: 1;
+  color: #124e85;
+  background: #eaf5ff;
+  border: 2px solid #93bddc;
+  border-radius: 10px;
+}
+#options button.correct { background: #dcf7e8; border-color: #309260; color: #145335; }
+#options button.wrong { background: #ffe2de; border-color: #cc6255; color: #8e2e28; }
+.feedback:empty { display: none; }
+.feedback { color: #145335; text-align: center; }
+.feedback.wrong {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 4px 8px;
+  border: 2px solid #eab5aa;
+  border-radius: 12px;
+  background: #fff6ee;
+  color: #5e291d;
+  font-size: clamp(13px, 1.6vw, 17px);
+}
+.feedback.wrong > div:nth-of-type(2) { flex-basis: 100%; }
+#understood, .gate button {
+  min-height: 44px; border: 0; border-radius: 8px; padding: 4px 16px; background: #17609b; color: white;
+}
+.gate { margin: auto; text-align: center; }
+.gate button { margin: 4px; }
+.records { padding: 8px; position: relative; font-size: clamp(11px, 1.4vw, 15px); }
+.stats { margin: 0; }
+.stats div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 4px; padding-bottom: 4px; }
+.stats dd { margin: 0; font-weight: 800; }
+#economyDailyStatus { grid-column: 1 / -1; }
+.records h2 { margin: 6px 0 4px; font-size: 1em; }
+#titles { list-style: none; margin: 0; padding: 0; }
+#titles li { display: grid; grid-template-columns: minmax(30px, 27%) 1fr; align-items: center; gap: 4px; }
+#titles img { width: 100%; max-height: 53px; object-fit: contain; }
+#titles li > div { font-size: clamp(11px, 1.18vw, 14px); }
+#titles small { display: block; font-size: .9em; }
+#titles li:not(.earned) img { filter: grayscale(.85); opacity: .55; }
+#compare-analysis { margin-block: 5px; }
+#compare-analysis > div {
+  position: absolute; z-index: 1; right: 6px; padding: 4px 10px;
+  border: 1px solid #b7d8f2; border-radius: 8px; background: white;
+}
+#compare-analysis p { margin: 4px 0; }
+#restart { background: white; border: 1px solid #93bddc; border-radius: 8px; padding: 7px; color: #175989; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-height: 620px) and (orientation: landscape) {
+  #question { font-size: 25px; }
+  .tick-label { font-size: 14px; }
+  #options button { min-height: 44px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .app { height: auto; grid-template-columns: minmax(0, 1fr); }
+  header { flex-wrap: wrap; }
+  #diagram { min-height: 380px; }
+  .number-line { grid-template-columns: 39px minmax(0, 1fr); }
+  .axis { margin-inline: 6px; }
+  .tick-label { font-size: 11px; padding-inline: 1px; }
+  #titles { display: grid; grid-template-columns: repeat(5, 1fr); }
+  #titles li { grid-template-columns: 1fr; text-align: center; }
+}

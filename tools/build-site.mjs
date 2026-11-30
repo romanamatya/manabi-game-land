@@ -75,7 +75,7 @@ for (const rel of sourceFiles) {
       text = text.replace(/(<script src="((?:\.\.\/)?)public-admin-settings\.js[^"]*"><\/script>)/,
         '$1<script src="$2fraction-public-settings.js"></script>');
     }
-    if (mode === 'preview' && config.managedVisibilityGameIds?.includes('fractionTransformInput')) {
+    if (mode === 'preview' && config.managedVisibilityGameIds?.some(id => ['fractionTransformInput', 'fractionCompare'].includes(id))) {
       text = text.replace(/(<script src="((?:\.\.\/)?)public-admin-settings\.js[^"]*"><\/script>)/,
         '$1<script src="$2fraction-input-settings.js?v=review"></script>');
     }

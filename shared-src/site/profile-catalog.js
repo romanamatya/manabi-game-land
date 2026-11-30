@@ -124,3 +124,18 @@ window.ManabiProfileCatalog.push({
     image:'assets/metal-heat-titles/'+at+'.png',
   })),
 });
+
+window.ManabiProfileCatalog.push({
+  id: 'fractionCompare', name: '分数くらべピラミッド！', subject: 'math', page: 'math-fractions.html',
+  field: 'fractionCompareBestStreak', rankingEnabled: false,
+  titles: [
+    [3, '分数くらべ見習い', 'badge_01_bronze.png'],
+    [5, '分数くらべハンター', 'badge_02_silver.png'],
+    [10, '分数くらべマスター', 'badge_03_gold.png'],
+    [15, '分数くらべの達人', 'badge_04_expert.png'],
+    [25, '分数くらべの覇王', 'badge_05_emperor.png'],
+  ].map(([at, name, file]) => ({
+    id: 'fractionCompare:' + at, at, name, standalone: true,
+    image: 'assets/fraction-compare-titles/' + file,
+  })),
+});

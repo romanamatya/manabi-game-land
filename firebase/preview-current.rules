@@ -182,10 +182,13 @@ service cloud.firestore {
       }
     }
 
-    // This single preview document controls the numeric-input game independently.
-    match /previewSpark/v1/gameSettings/fractionTransformInput {
-      allow get: if request.auth != null;
-      allow create, update: if admin()
+    // Preview games with individually managed publication.
+    match /previewSpark/v1/gameSettings/{gameId} {
+      function individualPreviewGame() {
+        return gameId in ['fractionTransformInput', 'fractionCompare'];
+      }
+      allow get: if individualPreviewGame() && request.auth != null;
+      allow create, update: if individualPreviewGame() && admin()
         && request.resource.data.keys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['published', 'preparing', 'hidden']
         && request.resource.data.updatedAt == request.time;
