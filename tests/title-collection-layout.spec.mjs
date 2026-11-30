@@ -50,7 +50,7 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(23);
+ expect(ids).toHaveLength(production ? 23 : 24);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
  for(const id of ids){

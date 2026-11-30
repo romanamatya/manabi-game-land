@@ -185,13 +185,35 @@ service cloud.firestore {
     // Preview games with individually managed publication.
     match /previewSpark/v1/gameSettings/{gameId} {
       function individualPreviewGame() {
-        return gameId in ['fractionTransformInput', 'fractionCompare'];
+        return gameId in ['fractionTransformInput', 'fractionCompare', 'fractionCalculationInput'];
       }
       allow get: if individualPreviewGame() && request.auth != null;
       allow create, update: if individualPreviewGame() && admin()
         && request.resource.data.keys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['published', 'preparing', 'hidden']
         && request.resource.data.updatedAt == request.time;
+    }
+
+    match /previewSpark/v1/fractionCalculationAnalysis/{uid} {
+      function validStep(old) {
+        let next = request.resource.data;
+        let adds = next.addTotal - old.addTotal;
+        let subs = next.subtractTotal - old.subtractTotal;
+        let correctAdds = next.addCorrect - old.addCorrect;
+        let correctSubs = next.subtractCorrect - old.subtractCorrect;
+        return next.keys().hasOnly(['addTotal', 'addCorrect', 'subtractTotal', 'subtractCorrect'])
+          && next.addTotal is int && next.addCorrect is int
+          && next.subtractTotal is int && next.subtractCorrect is int
+          && adds in [0, 1] && subs in [0, 1] && adds + subs == 1
+          && correctAdds >= 0 && correctAdds <= adds && correctSubs >= 0 && correctSubs <= subs;
+      }
+      function previewPlayer() {
+        return owner(uid) && request.auth.token.firebase.sign_in_provider == 'anonymous'
+          && get(/databases/$(database)/documents/previewSpark/v1/gameSettings/fractionCalculationInput).data.status == 'published';
+      }
+      allow list: if admin();
+      allow create: if previewPlayer() && validStep({'addTotal': 0, 'addCorrect': 0, 'subtractTotal': 0, 'subtractCorrect': 0});
+      allow update: if previewPlayer() && validStep(resource.data);
     }
 
     match /{document=**} { allow read, write: if false; }

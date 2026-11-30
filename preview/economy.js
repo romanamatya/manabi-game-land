@@ -71,7 +71,7 @@ async function flush(){
    while(true){
     const item=firstQueued();if(!item)break;
     if(item.game==='metalHeat'&&!globalThis.ManabiMetalHeatQuestions){
-     const {questionFromPrompt}=await import('./metal-heat-model.js?v=8af817ec9acf');
+     const {questionFromPrompt}=await import('./metal-heat-model.js?v=c55170447219');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
     const policy=item.policy||await campaignPolicy(item.game,item.answeredAt||0);

@@ -238,7 +238,8 @@ function next() {
 function judge(value) {
   if (phase !== 'ask' || !allowed) return;
   phase = 'feedback';
-  const correct = value === question.answer;
+  const grading = responseInput?.grade?.(question, value);
+  const correct = grading?.correct ?? (value === question.answer);
   const previousBest = celebrate ? gameProgress(game, storage).best : 0;
   if (playingChallenge) {
     settle();
@@ -287,7 +288,7 @@ function judge(value) {
     $('feedback').classList.add('wrong');
     $('feedback').innerHTML = '<strong>まちがいを確認しよう</strong><div>正しい答え：'
       + fractionHTML(question.visual?.interactive ? question.visual.k + '/' + question.visual.n : question.answer)
-      + '</div><div>' + fractionHTML(question.explanation) + '</div>'
+      + '</div><div>' + fractionHTML(grading?.explanation ?? question.explanation) + '</div>'
       + '<button type="button" id="understood">わかった！</button>';
   }
 }

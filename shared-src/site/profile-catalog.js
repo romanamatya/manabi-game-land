@@ -139,3 +139,15 @@ window.ManabiProfileCatalog.push({
     image: 'assets/fraction-compare-titles/' + file,
   })),
 });
+
+window.ManabiProfileCatalog.push({
+  id: 'fractionCalculationInput', name: '分数計算マスター！', subject: 'math', page: 'math-fractions.html',
+  field: 'fractionCalculationInputBestStreak', rankingEnabled: false,
+  titles: [
+    [3, '分数計算の見習い'],
+    [5, '分数計算の挑戦者'],
+    [10, '分数計算の名人'],
+    [15, '分数計算の達人'],
+    [25, '分数計算マスター'],
+  ].map(([at, name]) => ({ id: 'fractionCalculationInput:' + at, at, name, textOnly: true, image: null })),
+});

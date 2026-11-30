@@ -7,7 +7,7 @@ import * as F from 'firebase/firestore';
 const rules = readFileSync(new URL('../../firebase/preview-current.rules', import.meta.url), 'utf8');
 const password = { firebase: { sign_in_provider: 'password' }, auth_time: 100 };
 
-for (const [id, projectId] of [['fractionTransformInput', 'demo-fraction-input'], ['fractionCompare', 'demo-fraction-compare']]) {
+for (const [id, projectId] of [['fractionTransformInput', 'demo-fraction-input'], ['fractionCompare', 'demo-fraction-compare'], ['fractionCalculationInput', 'demo-fraction-calculation-visibility']]) {
   test('only a fresh preview administrator can change ' + id + ' publication', async () => {
     const path = 'previewSpark/v1/gameSettings/' + id;
     const env = await initializeTestEnvironment({ projectId, firestore: { rules } });
