@@ -1,6 +1,6 @@
-import { gameProgress } from './title-progress-model.js?v=398527928689';
+import { gameProgress } from './title-progress-model.js?v=8af817ec9acf';
 
-export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice } = {}) {
+export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice, onAnswer } = {}) {
 const $ = id => document.getElementById(id);
 const storage = window.manabiStorage;
 const economy = window.ManabiEconomy;
@@ -220,7 +220,7 @@ function next() {
   $('question-number').textContent = '第' + number + '問';
   $('question').innerHTML = fractionHTML(question.prompt);
   $('diagram').innerHTML = renderFigure ? renderFigure(question) : visualHTML(question.visual);
-  $('diagram').classList.toggle('empty', !question.visual);
+  $('diagram').classList.toggle('empty', !question.visual && !renderFigure);
   if (responseInput) {
     $('instruction').textContent = responseInput.show(question);
   } else {
@@ -255,6 +255,7 @@ function judge(value) {
       saveChallenge();
     }
   }
+  onAnswer?.(question, correct);
   if (responseInput) {
     $('options').hidden = true;
     $('instruction').hidden = true;

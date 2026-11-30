@@ -115,9 +115,11 @@ export function createAdminOperations(c,{auth,db},A,F) {
     }
     if (action === 'admin:players') return list('players', input.cursor);
     if (action === 'admin:fraction-input:read' || action === 'admin:fraction-input:set') {
+      const id = input.id ?? 'fractionTransformInput';
       if (contract.mode !== 'preview' || c.expectedProjectId !== 'manabi-game-landcheck'
-          || !c.managedVisibilityGameIds?.includes('fractionTransformInput')) throw error('feature-unverified');
-      const target = ref('gameSettings', 'fractionTransformInput');
+          || !['fractionTransformInput', 'fractionCompare'].includes(id)
+          || !c.managedVisibilityGameIds?.includes(id)) throw error('feature-unverified');
+      const target = ref('gameSettings', id);
       if (action === 'admin:fraction-input:read') {
         const snapshot = await F.getDocFromServer(target);
         return snapshot.data()?.status || 'hidden';
