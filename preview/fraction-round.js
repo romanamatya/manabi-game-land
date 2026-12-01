@@ -1,4 +1,4 @@
-import { gameProgress } from './title-progress-model.js?v=d4b4dc25ff10';
+import { gameProgress } from './title-progress-model.js?v=09577e755c1d';
 
 export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice, onAnswer } = {}) {
 const $ = id => document.getElementById(id);
@@ -14,6 +14,7 @@ const deck = createDeck();
 let question, scoreContext, practiceStreak = 0, number = 0, transition;
 let phase = 'idle', state, playingChallenge = false, allowed = false;
 let anchorWall = Date.now(), anchorMono = performance.now();
+let lastChallengeSave = 0;
 
 function read(key, fallback) {
   try { return JSON.parse(storage.getItem(key) || 'null') ?? fallback; }
@@ -196,12 +197,13 @@ function saveRecord(streak) {
 }
 function saveChallenge() {
   storage.setItem(challengeKey, JSON.stringify(state));
+  lastChallengeSave = Date.now();
 }
-function settle() {
+function settle(persist = true) {
   if (state.phase !== 'running') return;
   const { now, rollback } = challenge.clock(state, Date.now(), performance.now() - anchorMono, anchorWall);
   state = challenge.settle(state, now, rollback);
-  saveChallenge();
+  if (persist || state.phase === 'ended') saveChallenge();
 }
 function next() {
   clearTimeout(transition);
@@ -325,7 +327,8 @@ function renderClock() {
 }
 function tick() {
   if (!allowed || !playingChallenge || state.phase !== 'running') return;
-  settle();
+  settle(false);
+  if (state.phase === 'running' && Date.now() - lastChallengeSave >= 1000) saveChallenge();
   if (state.phase === 'ended') showGate();
   else renderClock();
 }

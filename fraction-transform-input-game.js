@@ -1,5 +1,5 @@
 import { GAME, answerFields, checkInput, createDeck } from './fraction-transform-input-model.js';
-import { startFractionGame } from './fraction-round.js?v=fraction-input-release-v1';
+import { startFractionGame } from './fraction-round.js?v=challenge-save-perf-20261201';
 
 const labels = { whole: '整数部分', top: '分子', bottom: '分母' };
 const directions = { fromImproper: '仮分数から', toImproper: '帯分数から' };
