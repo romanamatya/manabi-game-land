@@ -1,5 +1,5 @@
 import { GAME, checkInput, createDeck, gradeAnswer } from './fraction-calculation-input-model.js?v=fraction-calculation-release-v1';
-import { startFractionGame } from './fraction-round.js?v=fraction-calculation-release-v1';
+import { startFractionGame } from './fraction-round.js?v=challenge-save-perf-20261201';
 import { attachCalculationMemo } from './fraction-calculation-memo.js?v=fraction-calculation-release-v1';
 
 const labels = { whole: '整数部分', top: '分子', bottom: '分母' };
