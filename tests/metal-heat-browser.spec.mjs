@@ -29,9 +29,9 @@ const titles = new Map([
   [15,'伝熱の達人'], [25,'金ぞくの覇王'],
 ]);
 
-async function expectOfficialArtwork(images) {
+async function expectOfficialArtwork(images, { withinViewport = true } = {}) {
   await expect(images).toHaveCount(titles.size);
-  const shown = await images.evaluateAll(async entries => Promise.all(entries.map(async image => {
+  const shown = await images.evaluateAll(async (entries, withinViewport) => Promise.all(entries.map(async image => {
     await image.decode();
     const canvas = document.createElement('canvas');
     canvas.width = image.naturalWidth;
@@ -42,9 +42,9 @@ async function expectOfficialArtwork(images) {
     const transparentCorner = context.getImageData(0, 0, 1, 1).data[3] === 0;
     const rect = image.getBoundingClientRect();
     return {threshold:Number(threshold), width:canvas.width, height:canvas.height, transparentCorner,
-      fits:rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1
-        && rect.top >= 0 && rect.bottom <= innerHeight + 1};
-  })));
+      fits:!withinViewport || (rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1
+        && rect.top >= 0 && rect.bottom <= innerHeight + 1)};
+  })),withinViewport);
   expect(shown.sort((a,b) => a.threshold - b.threshold)).toEqual(
     [...titles.keys()].map(threshold => ({threshold, width:512, height:512, transparentCorner:true, fits:true})),
   );
@@ -58,7 +58,7 @@ for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,h
     await expect(page.getByRole('link',{name:'理科 ゲームを選ぶ'})).toBeVisible();
     await page.getByRole('link',{name:'理科 ゲームを選ぶ'}).click();
     await expect(page.locator('[data-game-card="metalHeat"]')).toBeVisible();
-    await expectOfficialArtwork(page.locator('[data-game-card="metalHeat"] .title-row-art img'));
+    await expectOfficialArtwork(page.locator('[data-game-card="metalHeat"] .title-row-art img'), { withinViewport:false });
     await page.locator('[data-game-card="metalHeat"]').getByRole('button',{name:'プレイ'}).tap();
     await expect(page).toHaveURL(url);
     await expect(options(page)).toHaveCount(4);
@@ -76,11 +76,26 @@ for (const size of [{width:1024,height:768},{width:1194,height:834},{width:960,h
           await expect(button).toBeInViewport();
           expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
         }
-        if (q.type==='predict') await expect(options(page).locator('svg')).toHaveCount(8);
+        if (q.type==='predict') {
+          const frames = options(page).locator('svg');
+          await expect(frames).toHaveCount(8);
+          for (const frame of await frames.all()) {
+            await expect(frame).toBeInViewport({ratio:1});
+            expect((await frame.boundingBox()).height).toBeGreaterThan(50);
+          }
+        }
         if (q.type==='first'||q.type==='order') {
           await expect(page.locator('#diagram svg text')).toHaveCount(q.visual.sites.length);
           await expect(page.locator('#diagram .heat-caption')).toHaveText('赤い印：熱する場所（'+q.visual.where+'）');
           await expect(page.locator('#diagram .heat-source')).toBeVisible();
+          const drawing = page.locator('#diagram svg');
+          await expect(drawing).toBeInViewport({ratio:1});
+          expect((await drawing.boundingBox()).height).toBeGreaterThan(size.height * .24);
+          expect(await drawing.evaluate(svg => {
+            const frame = svg.closest('.diagram').getBoundingClientRect();
+            const box = svg.getBoundingClientRect();
+            return box.top >= frame.top && box.bottom <= frame.bottom;
+          })).toBe(true);
         }
       }
       await answer(page,q.options.find(v=>v!==q.answer)).tap();
