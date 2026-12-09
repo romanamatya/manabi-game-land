@@ -123,6 +123,7 @@ test('確認用の掲載は初期非公開で、このブラウザーの公開�
   await expect(tower).toContainText('変わり方ルーキー');
   await expect(tower).toContainText('変わり方の覇王');
   await page.goto(preview + '/titles.html?game=changePatterns');
+  await page.locator('#collectionGame').selectOption('changePatterns');
   await expect(page.locator('.collection-title-grid li')).toHaveCount(5);
   await expect(page.locator('.collection-title-grid li').last()).toContainText('変わり方の覇王');
   await expect(page.locator('.collection-title-grid li img').last()).toHaveJSProperty('naturalWidth', 512);
