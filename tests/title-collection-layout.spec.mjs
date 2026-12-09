@@ -175,7 +175,10 @@ for (const id of calculationGames) test(id + ' awards illustrated titles and res
 });
 
 if(production)test('the change patterns unit opens its production game and awards a point', async({page})=>{
- await page.addInitScript(()=>{Math.random=()=>0;});
+ await page.addInitScript(()=>{
+  Math.random=()=>0;
+  localStorage.setItem('mgl_changePatterns',JSON.stringify({best:24,streak:24,titles:[]}));
+ });
  await page.goto(site+'math.html');
  await page.locator('[data-unit-id="change-patterns"] a').click();
  await expect(page).toHaveURL(site+'math-change-patterns.html');
@@ -197,8 +200,11 @@ if(production)test('the change patterns unit opens its production game and award
  await advance();
  await keys('2');
  await tap('#submit');
+ const award=page.locator('.mgl-celebration--title');
+ await expect(award.locator('h2')).toHaveText('変わり方の覇王');
+ await expect(award.locator('img')).toHaveJSProperty('naturalWidth',512);
  await expect(page.locator('#points')).toHaveText('1');
- await expect(page.locator('#best')).toHaveText('1');
+ await expect(page.locator('#best')).toHaveText('25');
  await page.locator('a[href="../math-change-patterns.html"]').click();
  await expect(page).toHaveURL(site+'math-change-patterns.html');
 });
