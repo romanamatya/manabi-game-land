@@ -9,7 +9,10 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   page.on('request', request => {
     if (/^https?:/.test(request.url())) outgoing.push(request.url());
   });
-  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+    localStorage.setItem('change-patterns-offline:mgl_changePatterns', JSON.stringify({best: 2, streak: 2, titles: []}));
+  });
   await page.goto(offline);
   const tap = selector => page.locator(selector).tap();
   const keys = async value => {
@@ -19,6 +22,7 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await expect(page.locator('#kind')).toHaveText('和が一定');
   await tap('#submit');
   await expect(page.locator('#message')).toContainText('最後まで');
+  await expect(page.locator('#streak')).toHaveText('2');
   await expect(page.locator('#next')).toBeHidden();
   await expect(page.locator('input, [contenteditable]')).toHaveCount(0);
   await keys('64');
@@ -37,6 +41,7 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await page.getByRole('button', {name: '1ずつ増える', exact: true}).tap();
   await tap('#submit');
   await expect(page.locator('#message')).toContainText('もう一度');
+  await expect(page.locator('#streak')).toHaveText('0');
   await page.getByRole('button', {name: '1ずつ減る', exact: true}).tap();
   await next();
   await expect(page.locator('#step')).toContainText('3 / 4');
@@ -57,7 +62,9 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await keys('2');
   await page.locator('#submit').evaluate(button => { button.click(); button.click(); });
   await expect(page.locator('#points')).toHaveText('1');
-  await expect(page.locator('#streak')).toHaveText('1');
+  await expect(page.locator('#streak')).toHaveText('0');
+  await expect(page.locator('#best')).toHaveText('2');
+  await expect(page.locator('.mgl-celebration--title')).toHaveCount(0);
   await tap('#next');
   await expect(page.locator('#kind')).toHaveText('差が一定');
   for (const [index, value] of [...'4567'].entries()) {
@@ -85,6 +92,13 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await page.getByRole('button', {name: '2ずつ増える', exact: true}).tap();
   await next();
   await expect(page.locator('#step')).toContainText('3 / 4');
+  await keys('□×2＝○');
+  await next();
+  await keys('12');
+  await tap('#submit');
+  await expect(page.locator('#streak')).toHaveText('1');
+  await expect(page.locator('#best')).toHaveText('2');
+  await expect(page.locator('#points')).toHaveText('3');
   assertNoHorizontalOverflow(await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
   expect(outgoing).toEqual([]);
 });
@@ -103,11 +117,23 @@ test('確認用の掲載は初期非公開で、このブラウザーの公開�
   await page.reload();
   await expect(page.locator('#playing')).toBeVisible();
   await expect(page.locator('.mq-game-home')).toHaveAttribute('href', '../index.html');
+  await page.getByText('称号タワー', {exact: true}).tap();
+  const tower = page.locator('#titles');
+  await expect(tower.locator('img')).toHaveCount(5);
+  await expect(tower).toContainText('変わり方ルーキー');
+  await expect(tower).toContainText('変わり方の覇王');
+  await page.goto(preview + '/titles.html?game=changePatterns');
+  await page.locator('#collectionGame').selectOption('changePatterns');
+  await expect(page.locator('.collection-title-grid li')).toHaveCount(5);
+  await expect(page.locator('.collection-title-grid li').last()).toContainText('変わり方の覇王');
+  await expect(page.locator('.collection-title-grid li img').last()).toHaveJSProperty('naturalWidth', 512);
+  await page.goto(preview + '/games/changePatterns.html');
   await page.evaluate(() => window.ManabiChangePatternsPreview.setPublished(false));
   await expect(page.locator('#access')).toBeVisible();
 });
 
 test('25題到達で最高称号を獲得し、120秒チャレンジを解放する', async ({page}) => {
+  await page.clock.install();
   await page.addInitScript(() => {
     Math.random = () => 0;
     localStorage.setItem('change-patterns-offline:mgl_changePatterns', JSON.stringify({best: 24, streak: 24, titles: []}));
@@ -132,7 +158,13 @@ test('25題到達で最高称号を獲得し、120秒チャレンジを解放す
   await tap('#submit');
   await expect(page.locator('#best')).toHaveText('25');
   await expect(page.locator('#titles .earned')).toHaveCount(5);
-  await expect(page.locator('#message')).toContainText('獲得');
+  await expect(page.locator('#message')).toContainText('変わり方の覇王');
+  const award = page.locator('.mgl-celebration--title');
+  await expect(award).toBeVisible();
+  await expect(award.locator('h2')).toHaveText('変わり方の覇王');
+  await expect(award.locator('img')).toHaveJSProperty('naturalWidth', 512);
+  await page.clock.fastForward(1000);
+  await expect(award).toBeHidden();
   await tap('#next');
   await expect(page.locator('#gate-title')).toHaveText('120秒チャレンジ解放');
   await tap('#challenge-start');
