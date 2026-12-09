@@ -50,10 +50,10 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(production ? 24 : 25);
+ expect(ids).toHaveLength(25);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
- for(const id of ids.filter(id=>id!=='changePatterns')){
+ for(const id of ids.filter(id=>production || id!=='changePatterns')){
   await page.goto(site+'games/'+id+'.html');
   await expect(page).toHaveURL(site+'games/'+id+'.html');
   await expect(page.locator('main').first()).toBeVisible();await expect(page.locator('body')).not.toContainText('共有ランキング');
@@ -88,8 +88,9 @@ if(production)for(const size of sizes)test('math units preserve all games and co
  await expect(unit).toContainText('5 / 10個');
  await expect(unit).toContainText('2ゲーム');
  await expect(unit.getByRole('progressbar')).not.toHaveClass('complete');
- await expect(page.locator('.math-unit-row')).toHaveCount(3);
- await clean(page);
+ await expect(page.locator('.math-unit-row')).toHaveCount(4);
+ await expect(unit.locator('+ [data-unit-id="change-patterns"]')).toContainText('変わり方調べ');
+ await clean(page,{scroll:true});
  await unit.getByRole('link').click();
  await expect(page.locator('[data-game-card]:visible')).toHaveCount(2);
  await expect(page.locator('[data-game-card="fractionCompare"]')).toBeHidden();
@@ -171,4 +172,33 @@ for (const id of calculationGames) test(id + ' awards illustrated titles and res
  await page.locator('#collectionGame').selectOption(id);
  await expect(page.locator('.collection-title-grid li.earned')).toHaveCount(5);
  await expect(page.locator('.collection-game-heading progress')).toHaveAttribute('value', '100');
+});
+
+if(production)test('the change patterns unit opens its production game and awards a point', async({page})=>{
+ await page.addInitScript(()=>{Math.random=()=>0;});
+ await page.goto(site+'math.html');
+ await page.locator('[data-unit-id="change-patterns"] a').click();
+ await expect(page).toHaveURL(site+'math-change-patterns.html');
+ await expect(page.locator('[data-game-card]:visible')).toHaveCount(1);
+ await page.locator('[data-game-card="changePatterns"] [data-game-play]').click();
+ await expect(page).toHaveURL(site+'games/changePatterns.html');
+ await expect(page.locator('#playing')).toBeVisible();
+ const tap=selector=>page.locator(selector).click();
+ const keys=async value=>{for(const key of value)await tap('[data-key="'+key+'"]');};
+ const advance=async()=>{await tap('#submit');await tap('#next');};
+ for(const [index,value] of [...'6543'].entries()){
+  await tap('[data-cell="'+index+'"]');
+  await keys(value);
+ }
+ await advance();
+ await page.getByRole('button',{name:'1ずつ減る',exact:true}).click();
+ await advance();
+ await keys('□＋○＝8');
+ await advance();
+ await keys('2');
+ await tap('#submit');
+ await expect(page.locator('#points')).toHaveText('1');
+ await expect(page.locator('#best')).toHaveText('1');
+ await page.locator('a[href="../math-change-patterns.html"]').click();
+ await expect(page).toHaveURL(site+'math-change-patterns.html');
 });

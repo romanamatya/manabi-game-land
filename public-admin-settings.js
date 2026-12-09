@@ -6,6 +6,7 @@
  for (const id of ['metalHeat','fractionCompare','fractionCalculationInput']) if(cfg.managedVisibilityGameIds?.includes(id))games.push(id);
  const settingsRoot=cfg.environment==='productionAdmin/v1'?'productionAdmin/v1':cfg.environment==='previewSpark/v1'?'previewSpark/v1':null;
  const staticLocalGames=new Set(cfg.staticLocalGameIds||[]);
+ if (staticLocalGames.has('changePatterns')) games.push('changePatterns');
  const managedGames=new Set(cfg.managedVisibilityGameIds||[]);
  const managedStatic=id=>staticLocalGames.has(id)&&managedGames.has(id);
  const staticPublished=id=>staticLocalGames.has(id)&&!managedStatic(id)&&(id!=='fractionTransform'||cfg.mode==='preview');

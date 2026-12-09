@@ -156,7 +156,7 @@ window.ManabiProfileCatalog.push({
 });
 
 window.ManabiProfileCatalog.push({
-  id: 'changePatterns', name: '変わり方調べ', subject: 'math', page: 'math-calculation.html',
+  id: 'changePatterns', name: '変わり方調べ', subject: 'math', page: 'math-change-patterns.html',
   field: 'changePatternsBestStreak', rankingEnabled: false,
   titles: [3, 5, 10, 15, 25].map((at, index) => ({
     id: 'changePatterns:' + at, at, name: '変わり方 ' + ['入門', '初級', '中級', '上級', '名人'][index], textOnly: true,

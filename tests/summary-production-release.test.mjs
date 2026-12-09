@@ -16,16 +16,20 @@ function load(file, context = { window: {}, structuredClone }) {
 test('production preserves the original games and registers the fraction games', () => {
   const before = load('tests/fixtures/profile-catalog-before-production-summary.js').ManabiProfileCatalog;
   const after = load('profile-catalog.js').ManabiProfileCatalog;
-  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare', 'fractionCalculationInput'];
+  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare', 'fractionCalculationInput', 'changePatterns'];
   const config = load('environment.js', { window: {}, location: { pathname: '/' } }).MANABI_BACKEND_CONFIG;
   const legacyMathIds = ['multiplicationProperties', 'shapeExpressions'];
   const releasedIds = [...before.map(game => game.id), ...addedIds, ...legacyMathIds].sort();
-  assert.equal(releasedIds.length, 24);
+  assert.equal(releasedIds.length, 25);
   assert.deepEqual([...config.gameIds, ...config.staticLocalGameIds].sort(), releasedIds);
   assert.deepEqual([...config.rankingGameIds].sort(), []);
   assert.ok(config.managedVisibilityGameIds.includes('fractionTransformInput'));
   assert.ok(config.managedVisibilityGameIds.includes('fractionCompare'));
   assert.ok(config.managedVisibilityGameIds.includes('fractionCalculationInput'));
+  const changePatterns = after.find(game => game.id === 'changePatterns');
+  assert.equal(changePatterns.rankingEnabled, false);
+  assert.equal(changePatterns.page, 'math-change-patterns.html');
+  assert.ok(!config.managedVisibilityGameIds.includes('changePatterns'));
   assert.equal(after.find(game => game.id === 'fractionCalculationInput').rankingEnabled, false);
   assert.equal(after.find(game => game.id === 'fractionCompare').rankingEnabled, false);
   assert.equal(after.find(game => game.id === 'fractionTransformInput').rankingEnabled, false);
