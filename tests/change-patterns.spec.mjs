@@ -133,6 +133,7 @@ test('確認用の掲載は初期非公開で、このブラウザーの公開�
 });
 
 test('25題到達で最高称号を獲得し、120秒チャレンジを解放する', async ({page}) => {
+  await page.clock.install();
   await page.addInitScript(() => {
     Math.random = () => 0;
     localStorage.setItem('change-patterns-offline:mgl_changePatterns', JSON.stringify({best: 24, streak: 24, titles: []}));
@@ -162,7 +163,8 @@ test('25題到達で最高称号を獲得し、120秒チャレンジを解放す
   await expect(award).toBeVisible();
   await expect(award.locator('h2')).toHaveText('変わり方の覇王');
   await expect(award.locator('img')).toHaveJSProperty('naturalWidth', 512);
-  await expect(award).toBeHidden({timeout: 1800});
+  await page.clock.fastForward(1000);
+  await expect(award).toBeHidden();
   await tap('#next');
   await expect(page.locator('#gate-title')).toHaveText('120秒チャレンジ解放');
   await tap('#challenge-start');
