@@ -9,6 +9,14 @@ const safeScript = code => '<script>\n' + code.replace(/<\/script/gi, '<\\/scrip
 const ctx = {window: {}};
 vm.runInNewContext(await read('profile-catalog.js'), ctx);
 const catalog = ctx.window.ManabiProfileCatalog.filter(game => game.id === 'changePatterns');
+for (const entry of catalog) {
+  for (const title of entry.titles) {
+    if (title.image) {
+      const bytes = await readFile(new URL(title.image, source));
+      title.image = 'data:image/png;base64,' + bytes.toString('base64');
+    }
+  }
+}
 const config = {
   mode: 'preview', staticLocalGameIds: ['changePatterns'], gameIds: [],
   rankingsRetired: true, campaignsEnabled: false,
@@ -38,7 +46,7 @@ window.ManabiProfileCatalog = ${JSON.stringify(catalog)};
 })();
 `;
 const modules = await Promise.all(['economy-core.js', 'storage-adapters.js', 'economy.js', 'challenge120-core.js',
-  'change-patterns-preview.js', 'change-patterns-model.js', 'change-patterns-game.js'].map(read));
+  'change-patterns-preview.js', 'celebration-effects.js', 'change-patterns-model.js', 'change-patterns-game.js'].map(read));
 const alwaysPlayable = `window.ManabiChangePatternsPreview = Object.freeze({
   ...window.ManabiChangePatternsPreview, subscribe(listener) { listener('published'); },
 });`;
@@ -49,7 +57,7 @@ let html = (await read('games/changePatterns.html'))
   .replace(/<link[^>]*>/g,'')
   .replace(/<a href="\.\.\/math-change-patterns\.html"[^>]*>[^<]*<\/a>/,'<span>オフライン確認版</span>')
   .replace(/<a class="mq-game-home"[^>]*>.*?<\/a>/,'')
-  .replace('</head>', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; connect-src \'none\'">\n<style>' +
+  .replace('</head>', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; connect-src \'none\'; img-src data:">\n<style>' +
     await read('change-patterns.css') + '</style></head>');
 html = html.replace('</body>', () => [setup, ...modules, alwaysPlayable, '(() => {\n' + model + '\n' + game + '\n})();']
   .map(safeScript).join('\n') + '</body>');

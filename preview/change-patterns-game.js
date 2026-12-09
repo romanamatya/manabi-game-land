@@ -1,4 +1,4 @@
-import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js?v=65b9095f8cf3';
+import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js?v=98b3162bacf6';
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;
@@ -32,7 +32,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
   let anchorMono = performance.now();
   const deck = createDeck();
   let problem, score, stage, input, equation, number = 0, selected = 0;
-  let visible = false, accepted = false, lastGraded = '';
+  let visible = false, accepted = false, hadWrongAnswer = false, lastGraded = '';
 
   function stats() {
     $('streak').textContent = playingChallenge ? state.streak : record.streak;
@@ -43,7 +43,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
       const li = document.createElement('li');
       if (title.image) {
         const image = document.createElement('img');
-        image.src = '../' + title.image;
+        image.src = new URL(title.image, new URL('../', location.href)).href;
         image.alt = '';
         li.append(image);
       }
@@ -140,6 +140,8 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
   function nextProblem() {
     problem = deck.next();
     score = economy.begin(GAME, problem.scorePrompt);
+    score.__mglCelebrationHandled = true;
+    hadWrongAnswer = false;
     number++;
     stage = 0;
     equation = '';
@@ -174,6 +176,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     lastGraded = attempt;
     settings?.record(problem.kind, stage, result === 'correct');
     if (result !== 'correct') {
+      hadWrongAnswer = true;
       if (playingChallenge) {
         state.streak = 0;
         saveChallenge();
@@ -188,12 +191,12 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     accepted = true;
     if (stage === 2) equation = input.equation;
     if (stage === 3) {
-      if (playingChallenge) {
+      if (playingChallenge && !hadWrongAnswer) {
         const award = challenge.answer(state, challenge.issue(state, score.id), true, state.lastWall);
         if (!award.accepted) { gate(); return; }
         state = award.state;
         saveChallenge();
-      } else record.streak++;
+      } else if (!playingChallenge && !hadWrongAnswer) record.streak++;
       const previousBest = record.best;
       record.best = Math.max(record.best, playingChallenge ? state.streak : record.streak);
       record.titles = catalog.titles.filter(title => title.at <= record.best).map(title => title.id);
@@ -202,6 +205,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
       saveRecord();
       void economy.answer(score, Number(input.value)).catch(() => {});
       const earned = catalog.titles.find(title => previousBest < title.at && title.at === record.best);
+      if (earned) window.ManabiCelebrations?.showTitle(earned);
       message(earned ? '1題クリア。' + earned.name + 'を獲得！' : '1題クリア！', true);
     } else message('正解！', true);
     for (const control of document.querySelectorAll('#table button, #response button, #keys button, #edits button')) control.disabled = true;
@@ -240,6 +244,8 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     anchorWall = Date.now();
     anchorMono = performance.now();
     state = challenge.start(state, anchorWall, attempt.id, 'local');
+    state.streak = record.streak;
+    state.attemptBest = state.streak;
     saveChallenge();
     playingChallenge = true;
     nextProblem();

@@ -158,7 +158,14 @@ window.ManabiProfileCatalog.push({
 window.ManabiProfileCatalog.push({
   id: 'changePatterns', name: '変わり方調べ', subject: 'math', page: 'math-change-patterns.html',
   field: 'changePatternsBestStreak', rankingEnabled: false,
-  titles: [3, 5, 10, 15, 25].map((at, index) => ({
-    id: 'changePatterns:' + at, at, name: '変わり方 ' + ['入門', '初級', '中級', '上級', '名人'][index], textOnly: true,
+  titles: [
+    [3, '変わり方ルーキー', 'rookie'],
+    [5, '変わり方ハンター', 'hunter'],
+    [10, '変わり方マスター', 'master'],
+    [15, '変わり方の達人', 'expert'],
+    [25, '変わり方の覇王', 'emperor'],
+  ].map(([at, name, art]) => ({
+    id: 'changePatterns:' + at, at, name, standalone: true,
+    image: 'assets/change-patterns-titles/' + art + '.png',
   })),
 });
