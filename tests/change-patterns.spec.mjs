@@ -29,17 +29,15 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   }
   await next();
   await expect(page.locator('#step')).toContainText('2 / 4');
-  const numberBox = await page.locator('#value').boundingBox();
-  const increaseBox = await page.locator('[data-direction="増える"]').boundingBox();
-  const decreaseBox = await page.locator('[data-direction="減る"]').boundingBox();
-  expect(numberBox.x + numberBox.width).toBeLessThanOrEqual(increaseBox.x);
-  expect(increaseBox.x + increaseBox.width).toBeLessThanOrEqual(decreaseBox.x);
-  expect(Math.abs(numberBox.y - decreaseBox.y)).toBeLessThan(8);
-  await tap('[data-direction="増える"]');
-  await keys('1');
+  await expect(page.locator('[data-choice]')).toHaveCount(4);
+  await expect(page.locator('#keys')).toBeHidden();
+  await expect(page.locator('#value')).toHaveCount(0);
+  await tap('#submit');
+  await expect(page.locator('#message')).toContainText('1つ選び');
+  await page.getByRole('button', {name: '1ずつ増える', exact: true}).tap();
   await tap('#submit');
   await expect(page.locator('#message')).toContainText('もう一度');
-  await tap('[data-direction="減る"]');
+  await page.getByRole('button', {name: '1ずつ減る', exact: true}).tap();
   await next();
   await expect(page.locator('#step')).toContainText('3 / 4');
   const formulaLabel = page.locator('.response-label');
@@ -67,8 +65,11 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
     await keys(value);
   }
   await next();
-  await tap('[data-direction="増える"]');
-  await keys('1');
+  await expect(page.locator('#prompt')).toContainText('いつもいくつちがいますか');
+  await page.getByRole('button', {name: '1ちがう', exact: true}).tap();
+  await tap('#submit');
+  await expect(page.locator('#message')).toContainText('もう一度');
+  await page.getByRole('button', {name: '2ちがう', exact: true}).tap();
   await next();
   await keys('○−□＝2');
   await next();
@@ -76,6 +77,14 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await next();
   await expect(page.locator('#kind')).toHaveText('倍の関係');
   await expect(page.locator('#points')).toHaveText('2');
+  for (const [index, value] of ['4', '6', '8', '10'].entries()) {
+    await tap('[data-cell="' + index + '"]');
+    await keys(value);
+  }
+  await next();
+  await page.getByRole('button', {name: '2ずつ増える', exact: true}).tap();
+  await next();
+  await expect(page.locator('#step')).toContainText('3 / 4');
   assertNoHorizontalOverflow(await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
   expect(outgoing).toEqual([]);
 });
@@ -115,8 +124,7 @@ test('25題到達で最高称号を獲得し、120秒チャレンジを解放す
     await keys(value);
   }
   await next();
-  await tap('[data-direction="減る"]');
-  await keys('1');
+  await page.getByRole('button', {name: '1ずつ減る', exact: true}).tap();
   await next();
   await keys('□＋○＝8');
   await next();

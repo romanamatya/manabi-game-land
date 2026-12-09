@@ -109,13 +109,30 @@ export function equationStatus(input, problem) {
   return 'correct';
 }
 
+const changeAnswer = problem => problem.kind === 1 ? problem.intercept : problem.slope;
+
+export function changeChoices(problem, random = Math.random) {
+  const answer = changeAnswer(problem);
+  const choices = problem.kind === 1
+    ? [answer - 1, answer, answer + 1, answer + 2]
+    : [answer, -answer, answer + Math.sign(answer), -answer - Math.sign(answer)];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  return choices.map(value => ({
+    value,
+    label: problem.kind === 1 ? value + 'ちがう'
+      : Math.abs(value) + 'ずつ' + (value > 0 ? '増える' : '減る'),
+  }));
+}
+
 export function gradeStage(problem, stage, input) {
   switch (stage) {
     case 0: return input.cells.length !== 4 || input.cells.some(value => !/^[0-9]+$/.test(value)) ? 'incomplete'
       : input.cells.every((value, i) => Number(value) === problem.table[i + 1][1]) ? 'correct' : 'wrong';
-    case 1: return !input.direction || !input.value ? 'incomplete'
-      : input.direction === (problem.slope < 0 ? '減る' : '増える')
-        && Number(input.value) === Math.abs(problem.slope) ? 'correct' : 'wrong';
+    case 1: return input.choice === null ? 'incomplete'
+      : input.choice === changeAnswer(problem) ? 'correct' : 'wrong';
     case 2: return equationStatus(input.equation, problem);
     case 3: return !input.value ? 'incomplete' : Number(input.value) === problem.answer ? 'correct' : 'wrong';
     default: throw Error('invalid-stage');

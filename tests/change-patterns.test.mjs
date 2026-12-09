@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createDeck, equationStatus, gradeStage} from '../shared-src/site/change-patterns-model.js';
+import {createDeck, changeChoices, equationStatus, gradeStage} from '../shared-src/site/change-patterns-model.js';
 
 test('3種類を順に出題し、20,001題の表と変化量と適用問題が一致する', () => {
   const deck = createDeck();
@@ -12,6 +12,11 @@ test('3種類を順に出題し、20,001題の表と変化量と適用問題が�
     const amount = problem.scorePrompt.amount;
     const value = x => [amount - x, x + amount, x * amount][problem.kind];
     assert.equal(problem.answer, value(problem.target));
+    const choices = changeChoices(problem);
+    assert.equal(new Set(choices.map(choice => choice.label)).size, 4);
+    const correct = choices.filter(({value}) => gradeStage(problem, 1, {choice: value}) === 'correct');
+    assert.deepEqual(correct.map(choice => choice.label),
+      [['1ずつ減る', amount + 'ちがう', amount + 'ずつ増える'][problem.kind]]);
     for (const [i, [x, y]] of problem.table.entries()) {
       assert.equal(x, problem.table[0][0] + i);
       assert.equal(y, value(x));
@@ -45,9 +50,9 @@ test('4段階の回答を判定し、入力途中では採点しない', () => {
   const problem = createDeck(() => 0).next();
   assert.equal(gradeStage(problem, 0, {cells: ['6', '5', '4', '']}), 'incomplete');
   assert.equal(gradeStage(problem, 0, {cells: ['6', '5', '4', '3']}), 'correct');
-  assert.equal(gradeStage(problem, 1, {direction: '減る', value: ''}), 'incomplete');
-  assert.equal(gradeStage(problem, 1, {direction: '増える', value: '1'}), 'wrong');
-  assert.equal(gradeStage(problem, 1, {direction: '減る', value: '1'}), 'correct');
+  assert.equal(gradeStage(problem, 1, {choice: null}), 'incomplete');
+  assert.equal(gradeStage(problem, 1, {choice: 1}), 'wrong');
+  assert.equal(gradeStage(problem, 1, {choice: -1}), 'correct');
   assert.equal(gradeStage(problem, 2, {equation: '○＝8−□'}), 'correct');
   assert.equal(gradeStage(problem, 3, {value: ''}), 'incomplete');
   assert.equal(gradeStage(problem, 3, {value: '3'}), 'wrong');

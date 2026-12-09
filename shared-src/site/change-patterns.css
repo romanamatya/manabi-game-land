@@ -34,7 +34,7 @@ td button { min-height: 44px; width: 100%; }
 .edits, .actions, .response-row { display: flex; gap: 8px; margin-top: 8px; }
 .edits button { flex: 1; }
 .response-row { align-items: center; }
-.response-row button { padding-inline: 10px; }
+.response-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .response-label { flex: none; font-weight: 750; }
 .actions button, .gate button:first-of-type { background: #096289; border-color: #096289; color: #fff; padding-inline: 16px; }
 .response-value { display: inline-grid; min-width: 74px; min-height: 46px; place-items: center; margin-top: 8px; border: 2px solid #337f9f; border-radius: 8px; padding: 3px 10px; font-size: 25px; }

@@ -1,4 +1,4 @@
-import { GAME, labels, steps, createDeck, gradeStage } from './change-patterns-model.js';
+import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js';
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;
@@ -98,14 +98,15 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
   function paintInput() {
     if (stage === 0) { renderTable(); return; }
     if (stage === 1) {
-      for (const control of $('response').querySelectorAll('[data-direction]')) {
-        control.setAttribute('aria-pressed', String(control.dataset.direction === input.direction));
+      for (const control of $('response').querySelectorAll('[data-choice]')) {
+        control.setAttribute('aria-pressed', String(Number(control.dataset.choice) === input.choice));
       }
+      return;
     }
     $('value').textContent = (stage === 2 ? input.equation : input.value) || '　';
   }
   function renderStage() {
-    input = {cells: ['', '', '', ''], direction: '', value: '', equation: ''};
+    input = {cells: ['', '', '', ''], choice: null, value: '', equation: ''};
     accepted = false;
     lastGraded = '';
     selected = 0;
@@ -114,17 +115,22 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     $('question-number').textContent = '第' + number + '問';
     $('story').textContent = problem.story;
     $('variables').textContent = '□ ' + problem.variables[0] + '　○ ' + problem.variables[1];
-    $('prompt').textContent = stage === 3 ? '□が' + problem.target + 'のとき、○はいくつですか？' : prompts[stage];
+    $('prompt').textContent = stage === 3 ? '□が' + problem.target + 'のとき、○はいくつですか？'
+      : stage === 1 && problem.kind === 1 ? '同じ列の□と○は、いつもいくつちがいますか？' : prompts[stage];
     renderTable();
     const field = '<output class="response-value" id="value" aria-label="' +
       (stage === 2 ? '入力した式' : '入力した数') + '">　</output>';
     let body = '';
-    if (stage === 1) body = '<div class="response-row">' + field +
-      ['増える', '減る'].map(value => button(value, 'direction', ' aria-pressed="false"')).join('') + '</div>';
+    if (stage === 1) body = '<div class="response-choices" role="group" aria-label="答えの選択肢">' +
+      changeChoices(problem).map(({value, label}) =>
+        '<button type="button" data-choice="' + value + '" aria-pressed="false">' + label + '</button>'
+      ).join('') + '</div>';
     if (stage === 2) body = '<div class="response-row"><span class="response-label">式</span>' + field + '</div>';
     if (stage === 3) body = '<p class="answer-equation"><small>第3段階　○ 正解</small> ' + equation + '</p>' + field;
     $('response').innerHTML = body;
-    $('keys').innerHTML = [...(stage === 2 ? symbols : []), ...digits].map(value => button(value, 'key')).join('');
+    $('keys').innerHTML = stage === 1 ? ''
+      : [...(stage === 2 ? symbols : []), ...digits].map(value => button(value, 'key')).join('');
+    $('keys').hidden = $('edits').hidden = stage === 1;
     for (const edit of $('edits').querySelectorAll('button')) edit.disabled = false;
     $('submit').hidden = false;
     $('next').hidden = true;
@@ -158,7 +164,10 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     clock();
     if ($('playing').hidden) return;
     const result = gradeStage(problem, stage, input);
-    if (result === 'incomplete') { message('答えを最後まで入れましょう。'); return; }
+    if (result === 'incomplete') {
+      message(stage === 1 ? '答えを1つ選びましょう。' : '答えを最後まで入れましょう。');
+      return;
+    }
     const attempt = JSON.stringify(input);
     if (attempt === lastGraded) return;
     lastGraded = attempt;
@@ -205,8 +214,8 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     if (cell && !accepted) { selected = Number(cell.dataset.cell); paintInput(); }
   });
   $('response').addEventListener('click', event => {
-    const direction = event.target.closest('[data-direction]');
-    if (direction && !accepted) { input.direction = direction.dataset.direction; paintInput(); message(); }
+    const choice = event.target.closest('[data-choice]');
+    if (choice && !accepted) { input.choice = Number(choice.dataset.choice); paintInput(); message(); }
   });
   $('keys').addEventListener('click', event => {
     const key = event.target.closest('[data-key]');
