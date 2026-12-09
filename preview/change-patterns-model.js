@@ -20,7 +20,7 @@ export function createDeck(random = Math.random) {
         : (last[kind] + roll(1, choices.length - 1)) % choices.length;
       last[kind] = pick;
       const [left, right, unit] = choices[pick];
-      const first = roll(1, 5);
+      const first = kind === 2 ? 1 : roll(1, 5);
       const target = first + roll(5, 9);
       const amount = kind === 0 ? target + roll(2, 9) : kind === 1 ? roll(2, 8)
         : pick === 1 ? 3 : roll(2, 6);

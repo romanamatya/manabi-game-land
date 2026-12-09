@@ -8,6 +8,7 @@ test('3種類を順に出題し、20,001題の表と変化量と適用問題が�
     const problem = deck.next();
     assert.equal(problem.kind, index % 3);
     assert.equal(problem.table.length, 5);
+    if (problem.kind === 2) assert.deepEqual(problem.table.map(([x]) => x), [1, 2, 3, 4, 5]);
     assert.ok(problem.target > problem.table[4][0]);
     const amount = problem.scorePrompt.amount;
     const value = x => [amount - x, x + amount, x * amount][problem.kind];

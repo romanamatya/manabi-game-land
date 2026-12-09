@@ -1,4 +1,4 @@
-import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js?v=961751dd9727';
+import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js?v=113829f0a849';
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;
