@@ -3,6 +3,7 @@ import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './ch
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;
 const settings = window.ManabiChangePatternsPreview;
+const production = config?.mode === 'production';
 const storage = window.manabiStorage;
 const economy = window.ManabiEconomy;
 const challenge = window.ManabiChallenge120Core;
@@ -20,7 +21,7 @@ const read = (key, fallback) => {
   catch { return fallback; }
 };
 
-if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && settings && economy && challenge && catalog) {
+if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && economy && challenge && catalog) {
   const record = read(recordKey, {best: 0, streak: 0, titles: []});
   const threshold = challenge.highest[GAME];
   let state = read(challengeKey, null);
@@ -171,7 +172,7 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     const attempt = JSON.stringify(input);
     if (attempt === lastGraded) return;
     lastGraded = attempt;
-    settings.record(problem.kind, stage, result === 'correct');
+    settings?.record(problem.kind, stage, result === 'correct');
     if (result !== 'correct') {
       if (playingChallenge) {
         state.streak = 0;
@@ -251,7 +252,7 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     nextProblem();
   });
   window.addEventListener('manabi-economy-change', stats);
-  settings.subscribe(status => {
+  function setVisibility(status) {
     visible = status === 'published';
     $('access').hidden = visible;
     if (!visible) {
@@ -261,6 +262,8 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
       if (state.unlocked && !playingChallenge) gate();
       else { nextProblem(); clock(); }
     }
-  });
+  }
+  if (production) setVisibility('published');
+  else settings.subscribe(setVisibility);
   setInterval(clock, 250);
 }

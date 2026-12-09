@@ -47,7 +47,7 @@ const model = modules.pop().replace(/^export /gm,'');
 let html = (await read('games/changePatterns.html'))
   .replace(/<script[^>]*><\/script>/g,'')
   .replace(/<link[^>]*>/g,'')
-  .replace(/<a href="\.\.\/math-calculation\.html"[^>]*>[^<]*<\/a>/,'<span>オフライン確認版</span>')
+  .replace(/<a href="\.\.\/math-change-patterns\.html"[^>]*>[^<]*<\/a>/,'<span>オフライン確認版</span>')
   .replace(/<a class="mq-game-home"[^>]*>.*?<\/a>/,'')
   .replace('</head>', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; connect-src \'none\'">\n<style>' +
     await read('change-patterns.css') + '</style></head>');

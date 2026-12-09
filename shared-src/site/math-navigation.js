@@ -5,9 +5,9 @@ if(window.MANABI_BACKEND_CONFIG?.gameIds?.includes('verticalParallel'))units.fin
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('quadrilateral'))units.find(unit=>unit.id==='geometry').games.push('quadrilateral');
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('heikouPair'))units.find(unit=>unit.id==='geometry').games.push('heikouPair');
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('shikakkeSecrets'))units.find(unit=>unit.id==='geometry').games.push('shikakkeSecrets');
-if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('changePatterns'))units.find(unit=>unit.id==='calculation').games.push('changePatterns');
 const fractions=['fractionBasics','fractionTransform','fractionTransformInput','fractionCompare','fractionCalculationInput'].filter(id=>window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes(id));
 if(fractions.length)units.push({id:'fractions',name:'分数',description:'分数のきほんと変換を練習しよう',page:'math-fractions.html',games:fractions});
+if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('changePatterns'))units.push({id:'change-patterns',name:'変わり方調べ',description:'表や式を使って、2つの数の関係を調べよう',page:'math-change-patterns.html',games:['changePatterns']});
 window.ManabiMathUnits=Object.freeze(units);const root=document.getElementById('mathCards'),unitId=document.body.dataset.unit,inUnit=units.some(u=>u.id===unitId);
 function card(title,description,href,rank){const article=document.createElement('article');article.className='unit-card';const a=document.createElement('a');a.className='game-start';a.href=testLink(href);const h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=description;a.append(h,p);article.append(a);if(rank){const link=document.createElement('a');link.className='rank-button';link.href=testLink(rank);link.textContent='ゲーム最高連続ランキング（この端末）';article.append(link)}return article}
 if(!inUnit){

@@ -20,6 +20,8 @@ test('parallelPair files and settings match the reviewed release candidate', asy
         .replace("if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('heikouPair'))units.find(unit=>unit.id==='geometry').games.push('heikouPair');\r\n", '')
         .replace("if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('shikakkeSecrets'))units.find(unit=>unit.id==='geometry').games.push('shikakkeSecrets');\r\n", '')
         .replace(/if\(window\.MANABI_BACKEND_CONFIG\?\.staticLocalGameIds\?\.includes\('fractionBasics'\)\)units\.push\([^\n]+\r?\n/, '')
+        .replace(/if\(window\.MANABI_BACKEND_CONFIG\?\.staticLocalGameIds\?\.includes\('changePatterns'\)\)units\.push\([^\n]+\r?\n/, '')
+        .replace("changePatterns:'表を完成させて、2つの数の関係を式に表そう',", '')
         .replace(" if(['fractionTransform','fractionTransformInput','fractionCompare','fractionCalculationInput'].includes(id)&&window.MANABI_ENV?.environment!=='preview')item.hidden=true;\n", '')
         .replace("fractionCalculationInput:'分母の同じ分数をたしたり、ひいたりしよう',", '')
         .replace("fractionCompare:'数直線を使って分数の大きさをくらべよう',", '')
@@ -70,7 +72,7 @@ test('parallelPair files and settings match the reviewed release candidate', asy
   settings.parallelPairRankingEnabled=true;
   settings.rankingGameIds=['keisan','pref-name','pref-place','alphabet','distribution','distribution2','exchangeAssociation','kotowaza','multiplicationProperties','shapeExpressions','keisanSummary','suichoku','parallelPair','missingAlphabet'];
   assert.equal(settings.staticLocalGameIds.filter(id=>id==='verticalParallel').length,1);
-  settings.staticLocalGameIds=settings.staticLocalGameIds.filter(id=>!['verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput'].includes(id));
+  settings.staticLocalGameIds=settings.staticLocalGameIds.filter(id=>!['verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput','changePatterns'].includes(id));
   for (const key of ['gameIds','rankingGameIds']) {
     assert.equal(settings[key].filter(id=>id==='missingAlphabet').length,1);
     settings[key]=settings[key].filter(id=>id!=='missingAlphabet');

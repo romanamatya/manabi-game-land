@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>変わり方調べ｜マナビクエスト</title>
+<link rel="stylesheet" href="../game-home.css">
+<link rel="stylesheet" href="../change-patterns.css">
+<script src="../environment.js?v=change-patterns-release-v1"></script>
+<script src="../environment-runtime.js"></script>
+<script src="../profile-catalog.js?v=change-patterns-release-v1"></script>
+<script src="../economy-core.js?v=change-patterns-release-v1"></script>
+<script src="../storage-adapters.js"></script>
+<script src="../economy.js"></script>
+<script src="../challenge120-core.js?v=change-patterns-release-v1"></script>
+<script type="module" src="../change-patterns-game.js?v=change-patterns-release-v1"></script>
+</head>
+<body data-score-game="changePatterns">
+<div class="change-app">
+<header class="change-header">
+  <a href="../math-change-patterns.html" class="back">← 算数へ</a>
+  <h1>変わり方調べ</h1>
+  <a class="mq-game-home" href="../index.html" aria-label="マナビクエストのホームへ戻る"><img src="../assets/title.png" alt="マナビクエスト"></a>
+</header>
+<p id="access" role="status">ゲームの公開状態を確認できません。</p>
+<div class="change-layout" id="playing" hidden>
+<main class="board">
+  <div class="progress"><span id="step"></span><span id="kind"></span><span id="question-number"></span></div>
+  <p id="story" class="story"></p>
+  <p id="variables" class="variables"></p>
+  <h2 id="prompt"></h2>
+  <div id="table"></div>
+  <div id="response"></div>
+  <p id="message" role="status" class="message"></p>
+  <div class="actions">
+    <button id="submit" type="button">これで決定！</button>
+    <button id="next" type="button" hidden>次の段階へ</button>
+  </div>
+</main>
+<aside class="sidebar" aria-label="入力と記録">
+  <p id="clock" role="timer" class="clock">練習・時間制限なし</p>
+  <div id="keys" class="keys" aria-label="数字と記号"></div>
+  <div id="edits" class="edits">
+    <button type="button" data-edit="delete">1文字消す</button>
+    <button type="button" data-edit="clear">全消去</button>
+  </div>
+  <dl class="stats">
+    <div><dt>連続正解</dt><dd id="streak">0</dd></div>
+    <div><dt>自己最高</dt><dd id="best">0</dd></div>
+    <div><dt>算数ポイント</dt><dd id="points">0</dd></div>
+  </dl>
+  <button id="challenge-menu" type="button" hidden>120秒チャレンジへ</button>
+  <details class="titles"><summary>称号タワー</summary><ol id="titles"></ol></details>
+</aside>
+</div>
+<section class="board gate" id="gate" hidden aria-labelledby="gate-title">
+  <h2 id="gate-title">120秒チャレンジ</h2>
+  <p id="gate-message"></p>
+  <button type="button" id="challenge-start">120秒チャレンジを始める</button>
+  <button type="button" id="practice">練習に戻る</button>
+</section>
+</div>
+</body>
+</html>
