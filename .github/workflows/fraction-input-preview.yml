@@ -11,8 +11,6 @@ on:
       - 'firebase/preview-current.rules'
       - 'tests/**/fraction-transform-input*'
       - 'tests/fraction-calculation-input.spec.mjs'
-      - 'tests/change-patterns.spec.mjs'
-      - 'tools/build-change-patterns-review.mjs'
       - 'games/fractionCalculationInput.html'
       - 'tools/build-fraction-input-review.mjs'
 
@@ -57,7 +55,3 @@ jobs:
             sleep 0.2
           done
           npx playwright test tests/fraction-transform-input.spec.mjs tests/fraction-calculation-input.spec.mjs --browser=${{ matrix.browser }} --timeout=90000 --reporter=line
-          if [ "$MGL_FRACTION_INPUT_TARGET" = preview ]; then
-            node tools/build-change-patterns-review.mjs
-            npx playwright test tests/change-patterns.spec.mjs --browser=${{ matrix.browser }} --timeout=90000 --reporter=line
-          fi

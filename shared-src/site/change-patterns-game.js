@@ -116,12 +116,13 @@ if (config?.mode === 'preview' && config.staticLocalGameIds?.includes(GAME) && s
     $('variables').textContent = '□ ' + problem.variables[0] + '　○ ' + problem.variables[1];
     $('prompt').textContent = stage === 3 ? '□が' + problem.target + 'のとき、○はいくつですか？' : prompts[stage];
     renderTable();
-    let body = '';
-    if (stage === 1) body = '<div class="direction">' +
-      ['増える', '減る'].map(value => button(value, 'direction', ' aria-pressed="false"')).join('') + '</div>';
-    if (stage === 3) body = '<p class="answer-equation"><small>第3段階　○ 正解</small> ' + equation + '</p>';
-    if (stage > 0) body += '<output class="response-value" id="value" aria-label="' +
+    const field = '<output class="response-value" id="value" aria-label="' +
       (stage === 2 ? '入力した式' : '入力した数') + '">　</output>';
+    let body = '';
+    if (stage === 1) body = '<div class="response-row">' + field +
+      ['増える', '減る'].map(value => button(value, 'direction', ' aria-pressed="false"')).join('') + '</div>';
+    if (stage === 2) body = '<div class="response-row"><span class="response-label">式</span>' + field + '</div>';
+    if (stage === 3) body = '<p class="answer-equation"><small>第3段階　○ 正解</small> ' + equation + '</p>' + field;
     $('response').innerHTML = body;
     $('keys').innerHTML = [...(stage === 2 ? symbols : []), ...digits].map(value => button(value, 'key')).join('');
     for (const edit of $('edits').querySelectorAll('button')) edit.disabled = false;

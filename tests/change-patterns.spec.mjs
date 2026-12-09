@@ -29,6 +29,12 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   }
   await next();
   await expect(page.locator('#step')).toContainText('2 / 4');
+  const numberBox = await page.locator('#value').boundingBox();
+  const increaseBox = await page.locator('[data-direction="増える"]').boundingBox();
+  const decreaseBox = await page.locator('[data-direction="減る"]').boundingBox();
+  expect(numberBox.x + numberBox.width).toBeLessThanOrEqual(increaseBox.x);
+  expect(increaseBox.x + increaseBox.width).toBeLessThanOrEqual(decreaseBox.x);
+  expect(Math.abs(numberBox.y - decreaseBox.y)).toBeLessThan(8);
   await tap('[data-direction="増える"]');
   await keys('1');
   await tap('#submit');
@@ -36,6 +42,11 @@ test('オフラインで4段階を順にタップし、最後だけ加点して3
   await tap('[data-direction="減る"]');
   await next();
   await expect(page.locator('#step')).toContainText('3 / 4');
+  const formulaLabel = page.locator('.response-label');
+  await expect(formulaLabel).toHaveText('式');
+  const labelBox = await formulaLabel.boundingBox();
+  const formulaBox = await page.locator('#value').boundingBox();
+  expect(labelBox.x + labelBox.width).toBeLessThanOrEqual(formulaBox.x);
   await keys('□＋○＝9');
   await tap('#submit');
   await expect(page.locator('#next')).toBeHidden();

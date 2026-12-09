@@ -1,4 +1,4 @@
-import { GAME, SHAPES, createDeck } from './shikakke-secrets-model.js?v=8462c31684ee';
+import { GAME, SHAPES, createDeck } from './shikakke-secrets-model.js?v=464c61f79b7a';
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;

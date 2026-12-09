@@ -31,10 +31,14 @@ td button { min-height: 44px; width: 100%; }
 .clock { margin: 0 0 8px; font-weight: 800; color: #22546d; }
 .keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .keys button { min-height: 48px; font-size: 22px; }
-.edits, .actions, .direction { display: flex; gap: 8px; margin-top: 8px; }
-.edits button, .direction button { flex: 1; }
+.edits, .actions, .response-row { display: flex; gap: 8px; margin-top: 8px; }
+.edits button { flex: 1; }
+.response-row { align-items: center; }
+.response-row button { padding-inline: 10px; }
+.response-label { flex: none; font-weight: 750; }
 .actions button, .gate button:first-of-type { background: #096289; border-color: #096289; color: #fff; padding-inline: 16px; }
 .response-value { display: inline-grid; min-width: 74px; min-height: 46px; place-items: center; margin-top: 8px; border: 2px solid #337f9f; border-radius: 8px; padding: 3px 10px; font-size: 25px; }
+.response-row .response-value { min-width: min(74px, 28%); margin-top: 0; overflow-wrap: anywhere; }
 .answer-equation { display: block; min-height: 44px; padding: 3px 9px; background: #e8f6ed; color: #194e31; border-radius: 8px; font-size: clamp(23px, 4vw, 36px); font-weight: 850; overflow-wrap: anywhere; }
 .message { min-height: 1.4em; margin: 6px 0 0; color: #934317; font-weight: 750; }
 .message[data-correct="true"] { color: #26663c; }

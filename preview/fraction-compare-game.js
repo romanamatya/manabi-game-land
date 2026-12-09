@@ -1,5 +1,5 @@
-import { createDeck, DENOMINATORS, GAME, position } from './fraction-compare-model.js?v=8462c31684ee';
-import { startFractionGame } from './fraction-round.js?v=8462c31684ee';
+import { createDeck, DENOMINATORS, GAME, position } from './fraction-compare-model.js?v=464c61f79b7a';
+import { startFractionGame } from './fraction-round.js?v=464c61f79b7a';
 
 function renderNumberLines() {
   return DENOMINATORS.map(denominator => {
