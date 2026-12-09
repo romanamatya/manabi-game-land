@@ -50,10 +50,10 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(24);
+ expect(ids).toHaveLength(production ? 24 : 25);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
- for(const id of ids){
+ for(const id of ids.filter(id=>id!=='changePatterns')){
   await page.goto(site+'games/'+id+'.html');
   await expect(page).toHaveURL(site+'games/'+id+'.html');
   await expect(page.locator('main').first()).toBeVisible();await expect(page.locator('body')).not.toContainText('共有ランキング');
@@ -67,7 +67,7 @@ for(const size of sizes)test('all subject lists retain ordered title rows '+size
  await page.setViewportSize(size);
  for(const [route,count] of [['japanese',1],['social',2],['language',2],['math-calculation',7]]){
   await page.goto(site+route+'.html');
-  await expect(page.locator('.title-game-row')).toHaveCount(count);
+  await expect(page.locator('.title-game-row:visible')).toHaveCount(count);
   await clean(page,{scroll:true});
   const problems=await page.locator('.title-game-row:visible').evaluateAll(cards=>cards.flatMap(card=>{
    const selectors=['.game-summary','.title-row-art','.title-row-percent','.title-row-best','.game-actions'];

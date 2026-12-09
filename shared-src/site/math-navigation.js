@@ -5,6 +5,7 @@ if(window.MANABI_BACKEND_CONFIG?.gameIds?.includes('verticalParallel'))units.fin
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('quadrilateral'))units.find(unit=>unit.id==='geometry').games.push('quadrilateral');
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('heikouPair'))units.find(unit=>unit.id==='geometry').games.push('heikouPair');
 if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('shikakkeSecrets'))units.find(unit=>unit.id==='geometry').games.push('shikakkeSecrets');
+if(window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes('changePatterns'))units.find(unit=>unit.id==='calculation').games.push('changePatterns');
 const fractions=['fractionBasics','fractionTransform','fractionTransformInput','fractionCompare','fractionCalculationInput'].filter(id=>window.MANABI_BACKEND_CONFIG?.staticLocalGameIds?.includes(id));
 if(fractions.length)units.push({id:'fractions',name:'分数',description:'分数のきほんと変換を練習しよう',page:'math-fractions.html',games:fractions});
 window.ManabiMathUnits=Object.freeze(units);const root=document.getElementById('mathCards'),unitId=document.body.dataset.unit,inUnit=units.some(u=>u.id===unitId);
@@ -24,11 +25,11 @@ if(!inUnit){
  return;
 }
 const displayNames={parallelPair:'平行な2本を見つけよう！',keisan:'計算の順番',multiplicationProperties:'掛け算の性質',shapeExpressions:'図形と式',suichoku:'垂直を見つけよう！',keisanSummary:'2分間チャレンジ'};
-const descriptions={fractionCalculationInput:'分母の同じ分数をたしたり、ひいたりしよう',fractionCompare:'数直線で2つの分数の大きさをくらべよう',fractionTransformInput:'答えの形を考え、数字を入れて分数を直そう',fractionTransform:'仮分数・帯分数・整数をへんしんさせよう',fractionBasics:'テープ・ピザ・数直線を使って、3年生の分数を復習しよう',shikakkeSecrets:'対角線・垂直・平行のひみつを見つけよう',heikouPair:'角の大きさと場所をくらべて、平行な直線を見つけよう',quadrilateral:'平行四辺形とひし形の辺の長さや角を見つけよう',verticalParallel:'赤い基準線を見て、垂直・平行な線を選ぼう',parallelPair:'7本の直線から平行な2本を見つけよう',keisan:'計算する順番を考えよう',distribution:'100を使って式を変え、計算しよう',distribution2:'共通する数をまとめて計算しよう',exchangeAssociation:'計算しやすい組み合わせを見つけよう',multiplicationProperties:'かける数が変わると、積はどう変わる？',shapeExpressions:'図の囲み方を式に表そう',suichoku:'2本の直線が垂直に交わる組を見つけよう',keisanSummary:'7つの問題形式で総復習。30問連続で最高称号！'};
+const descriptions={changePatterns:'表を完成させて、2つの数の関係を式に表そう',fractionCalculationInput:'分母の同じ分数をたしたり、ひいたりしよう',fractionCompare:'数直線で2つの分数の大きさをくらべよう',fractionTransformInput:'答えの形を考え、数字を入れて分数を直そう',fractionTransform:'仮分数・帯分数・整数をへんしんさせよう',fractionBasics:'テープ・ピザ・数直線を使って、3年生の分数を復習しよう',shikakkeSecrets:'対角線・垂直・平行のひみつを見つけよう',heikouPair:'角の大きさと場所をくらべて、平行な直線を見つけよう',quadrilateral:'平行四辺形とひし形の辺の長さや角を見つけよう',verticalParallel:'赤い基準線を見て、垂直・平行な線を選ぼう',parallelPair:'7本の直線から平行な2本を見つけよう',keisan:'計算する順番を考えよう',distribution:'100を使って式を変え、計算しよう',distribution2:'共通する数をまとめて計算しよう',exchangeAssociation:'計算しやすい組み合わせを見つけよう',multiplicationProperties:'かける数が変わると、積はどう変わる？',shapeExpressions:'図の囲み方を式に表そう',suichoku:'2本の直線が垂直に交わる組を見つけよう',keisanSummary:'7つの問題形式で総復習。30問連続で最高称号！'};
 for(const id of (units.find(u=>u.id===unitId)?.games||[])){
  const g=window.ManabiProfileCatalog.find(g=>g.id===id),title=displayNames[id]||g?.name||id;
  const item=document.createElement('article');item.className='unit-card game-card';item.dataset.gameCard=id;
- if(id==='fractionCalculationInput'||id==='fractionCompare'||id==='fractionTransformInput'||(id==='fractionTransform'&&window.MANABI_ENV?.environment!=='preview'))item.hidden=true;
+ if(id==='changePatterns'||id==='fractionCalculationInput'||id==='fractionCompare'||id==='fractionTransformInput'||(id==='fractionTransform'&&window.MANABI_ENV?.environment!=='preview'))item.hidden=true;
  if(id==='keisanSummary')item.classList.add('summary-card');
  const summary=document.createElement('div');summary.className='game-summary';const h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=descriptions[id]||'';summary.append(h,p);
  const badge=document.createElement('span');badge.className='game-status-badge';badge.dataset.gameStatus='';badge.setAttribute('role','status');badge.setAttribute('aria-live','polite');badge.hidden=true;
