@@ -74,6 +74,7 @@ function assertNoHorizontalOverflow([width, viewportWidth]) {
 }
 
 test('確認用の掲載は初期非公開で、このブラウザーの公開設定で切り替わる', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('manabi_public_preview:mgl_nickname', 'かくにん'));
   await page.goto(preview + '/games/changePatterns.html');
   await expect(page.locator('#access')).toBeVisible();
   await expect(page.locator('#playing')).toBeHidden();
@@ -84,4 +85,39 @@ test('確認用の掲載は初期非公開で、このブラウザーの公開�
   await expect(page.locator('.mq-game-home')).toHaveAttribute('href', '../index.html');
   await page.evaluate(() => window.ManabiChangePatternsPreview.setPublished(false));
   await expect(page.locator('#access')).toBeVisible();
+});
+
+test('25題到達で最高称号を獲得し、120秒チャレンジを解放する', async ({page}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+    localStorage.setItem('change-patterns-offline:mgl_changePatterns', JSON.stringify({best: 24, streak: 24, titles: []}));
+  });
+  await page.goto(offline);
+  const tap = selector => page.locator(selector).tap();
+  const keys = async value => {
+    for (const key of value) await tap('[data-key="' + key + '"]');
+  };
+  const next = async () => { await tap('#submit'); await tap('#next'); };
+  await expect(page.locator('#challenge-menu')).toBeHidden();
+  for (const [index, value] of [...'6543'].entries()) {
+    await tap('[data-cell="' + index + '"]');
+    await keys(value);
+  }
+  await next();
+  await tap('[data-direction="減る"]');
+  await keys('1');
+  await next();
+  await keys('□＋○＝8');
+  await next();
+  await keys('2');
+  await tap('#submit');
+  await expect(page.locator('#best')).toHaveText('25');
+  await expect(page.locator('#titles .earned')).toHaveCount(5);
+  await expect(page.locator('#message')).toContainText('獲得');
+  await tap('#next');
+  await expect(page.locator('#gate-title')).toHaveText('120秒チャレンジ解放');
+  await tap('#challenge-start');
+  await expect(page.locator('#clock')).toContainText('残り');
+  const state = await page.evaluate(() => JSON.parse(window.manabiStorage.getItem('mgl_challenge120_v1:changePatterns')));
+  expect(state.deadline - state.startedAt).toBe(120000);
 });
