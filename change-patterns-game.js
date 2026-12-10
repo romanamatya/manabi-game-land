@@ -1,8 +1,18 @@
-import { GAME, labels, steps, createDeck, changeChoices, gradeStage } from './change-patterns-model.js?v=change-patterns-release-v1';
+import { GAME, labels, steps, createDeck, changeChoices, gradeStage, stageHint } from './change-patterns-model.js?v=change-overhaul-v1';
+
+globalThis.ManabiChangePatternsQuestions = {gradeStage};
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;
 const settings = window.ManabiChangePatternsPreview;
+const recordLocalAnalysis=(kind,stage,correct)=>{
+  try{
+    const key='changePatterns:analysis',data=JSON.parse(window.manabiStorage.getItem(key)||'{}')||{};
+    const row=data[kind+':'+stage]??={attempts:0,correct:0};
+    row.attempts++;row.correct+=Number(correct);
+    window.manabiStorage.setItem(key,JSON.stringify(data));
+  }catch{}
+};
 const production = config?.mode === 'production';
 const storage = window.manabiStorage;
 const economy = window.ManabiEconomy;
@@ -24,22 +34,31 @@ const read = (key, fallback) => {
 if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && economy && challenge && catalog) {
   const record = read(recordKey, {best: 0, streak: 0, titles: []});
   const threshold = challenge.highest[GAME];
+  record.titles = Array.isArray(record.titles) ? record.titles : [];
+  record.streak = Number(record.streak) || 0;
+  record.best = Number(record.best) || 0;
+  record.titles = [...new Set([...record.titles,...catalog.titles.filter(title=>title.at<=record.best).map(title=>title.id)])];
+  if (economy.core.genkiEligible(record) && !record.genkiUnlocked) {
+    record.genkiUnlocked = true;
+    storage.setItem(recordKey, JSON.stringify(record));
+  }
   let state = read(challengeKey, null);
   if (state?.game !== GAME || state.protocol !== challenge.PROTOCOL) state = challenge.fresh(GAME);
-  state = challenge.unlock(state, record.best >= threshold);
+  state = challenge.unlock(state, record.best >= threshold || record.titles.includes(GAME+':25'));
   let playingChallenge = state.phase === 'running';
   let anchorWall = Date.now();
   let anchorMono = performance.now();
   const deck = createDeck();
   let problem, score, stage, input, equation, number = 0, selected = 0;
-  let visible = false, accepted = false, hadWrongAnswer = false, lastGraded = '';
+  let visible = false, accepted = false, locked = false, lastGraded = '', misses = 0;
+  let hint = null, generation = 0;
 
   function stats() {
     $('streak').textContent = playingChallenge ? state.streak : record.streak;
     $('best').textContent = record.best;
     $('points').textContent = economy.balance(GAME);
     $('challenge-menu').hidden = !state.unlocked || playingChallenge;
-    $('titles').replaceChildren(...catalog.titles.map(title => {
+    $('titles').replaceChildren(...[...catalog.titles].reverse().map(title => {
       const li = document.createElement('li');
       if (title.image) {
         const image = document.createElement('img');
@@ -47,7 +66,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
         image.alt = '';
         li.append(image);
       }
-      li.append(title.name + '（' + title.at + '題）');
+      li.append(title.name + '（' + title.at + '問）');
       li.classList.toggle('earned', record.titles.includes(title.id));
       return li;
     }));
@@ -76,12 +95,14 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     }
   }
   function gate() {
+    generation++;
+    $('verdict').hidden = true;
     $('playing').hidden = true;
     $('gate').hidden = false;
     const ended = state.phase === 'ended';
     $('gate-title').textContent = ended ? '120秒チャレンジ終了' : '120秒チャレンジ解放';
-    $('gate-message').textContent = ended ? '今回の最高は ' + state.attemptBest + ' 題連続正解です。'
-      : '最高称号を獲得しました。120秒で何題クリアできるかな？';
+    $('gate-message').textContent = ended ? '今回の最高は ' + state.attemptBest + ' 問連続正解です。'
+      : '最高称号を獲得しました。120秒で何問正解できるかな？';
   }
   function renderTable() {
     if (stage > 2) { $('table').replaceChildren(); return; }
@@ -90,11 +111,18 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
       if (i === 0 || stage > 0) return '<td>' + y + '</td>';
       return '<td><button type="button" data-cell="' + (i - 1) +
         '" aria-pressed="' + (selected === i - 1) + '" aria-label="' + (i + 1) + 'つ目の○：' +
-        (input.cells[i - 1] || '空欄') + '"' + (accepted ? ' disabled' : '') + '>' +
+        (input.cells[i - 1] || '空欄') + '"' +
+        (hint?.bad.includes(i-1) && Number(input.cells[i-1])!==y ? ' data-wrong="true"' : '') +
+        (accepted || locked ? ' disabled' : '') + '>' +
         (input.cells[i - 1] || '　') + '</button></td>';
     }).join('');
+    const arrows = hint?.arrow;
+    const vertical = arrows?.direction === 'vertical' ? '<tr class="hint-arrows"><td></td>'+
+      problem.table.map(()=>'<td>↓ '+arrows.label+'</td>').join('')+'</tr>' : '';
+    const horizontal = arrows?.direction === 'horizontal' ? '<tr class="hint-arrows"><td></td>'+
+      problem.table.map((_,i)=>'<td>'+(i<4?'→ '+arrows.label:'')+'</td>').join('')+'</tr>' : '';
     $('table').innerHTML = '<table aria-label="□と○の表"><tbody><tr><th scope="row">□</th>' + top +
-      '</tr><tr><th scope="row">○</th>' + bottom + '</tr></tbody></table>';
+      '</tr>'+vertical+'<tr><th scope="row">○</th>' + bottom + '</tr>'+horizontal+'</tbody></table>';
   }
   function paintInput() {
     if (stage === 0) { renderTable(); return; }
@@ -108,8 +136,16 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
   }
   function renderStage() {
     input = {cells: ['', '', '', ''], choice: null, value: '', equation: ''};
-    accepted = false;
+    generation++;
+    accepted = locked = false;
     lastGraded = '';
+    misses = 0;
+    hint = null;
+    $('hint').hidden = true;
+    $('hint').replaceChildren();
+    $('verdict').hidden = true;
+    score = economy.begin(GAME,{...problem.scorePrompt,first:problem.table[0][0],stage});
+    score.__mglCelebrationHandled = true;
     selected = 0;
     $('step').textContent = (stage + 1) + ' / 4　' + steps[stage];
     $('kind').textContent = labels[problem.kind];
@@ -134,14 +170,12 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     $('keys').hidden = $('edits').hidden = stage === 1;
     for (const edit of $('edits').querySelectorAll('button')) edit.disabled = false;
     $('submit').hidden = false;
-    $('next').hidden = true;
+    $('submit').disabled = false;
+    $('challenge-menu').disabled=false;
     message();
   }
   function nextProblem() {
     problem = deck.next();
-    score = economy.begin(GAME, problem.scorePrompt);
-    score.__mglCelebrationHandled = true;
-    hadWrongAnswer = false;
     number++;
     stage = 0;
     equation = '';
@@ -152,7 +186,7 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     stats();
   }
   function edit(key, mode) {
-    if (accepted || !visible || $('playing').hidden) return;
+    if (locked || accepted || !visible || $('playing').hidden) return;
     const field = stage === 0 ? input.cells : input;
     const name = stage === 0 ? selected : stage === 2 ? 'equation' : 'value';
     const current = field[name];
@@ -162,8 +196,38 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     paintInput();
     message();
   }
+  function disableControls(disabled) {
+    locked = disabled;
+    for(const control of document.querySelectorAll('#table button,#response button,#keys button,#edits button,#submit,#challenge-menu')) control.disabled=disabled;
+  }
+  function showVerdict(correct) {
+    $('verdict').textContent = correct ? '○' : '×';
+    $('verdict').classList.toggle('wrong', !correct);
+    $('verdict').hidden = false;
+  }
+  function afterDelay(ms, callback) {
+    const token = generation;
+    setTimeout(() => {
+      if (token !== generation || !visible || $('playing').hidden) return;
+      clock();
+      if (token === generation && !$('playing').hidden) callback();
+    }, ms);
+  }
+  function advance() {
+    if (stage < 3) { stage++; renderStage(); }
+    else nextProblem();
+  }
+  function showHint() {
+    hint = stageHint(problem,stage,misses,input);
+    const paragraphs = [hint.text,hint.detail].filter(Boolean).map(text=>{
+      const p=document.createElement('p');p.textContent=text;return p;
+    });
+    $('hint').replaceChildren(...paragraphs);
+    $('hint').hidden = false;
+    renderTable();
+  }
   function submit() {
-    if (accepted || !visible || $('playing').hidden) return;
+    if (locked || accepted || !visible || $('playing').hidden) return;
     clock();
     if ($('playing').hidden) return;
     const result = gradeStage(problem, stage, input);
@@ -174,9 +238,10 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     const attempt = JSON.stringify(input);
     if (attempt === lastGraded) return;
     lastGraded = attempt;
-    settings?.record(problem.kind, stage, result === 'correct');
+    if(production)recordLocalAnalysis(problem.kind, stage, result === 'correct');
+    else settings?.record(problem.kind, stage, result === 'correct');
     if (result !== 'correct') {
-      hadWrongAnswer = true;
+      misses++;
       if (playingChallenge) {
         state.streak = 0;
         saveChallenge();
@@ -185,42 +250,62 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
         saveRecord();
       }
       stats();
-      message(result === 'invalid' ? '数字・記号・＝の並びを見直しましょう。' : 'もう一度、考えてみましょう。');
+      disableControls(true);
+      showVerdict(false);
+      message('答えを見直そう。');
+      afterDelay(450, () => {
+        $('verdict').hidden = true;
+        disableControls(false);
+        showHint();
+        lastGraded = '';
+      });
       return;
     }
+    if (playingChallenge) {
+      const award = challenge.answer(state, challenge.issue(state, score.id), true, state.lastWall);
+      if (!award.accepted) { gate(); return; }
+      state = award.state;
+    } else record.streak++;
     accepted = true;
     if (stage === 2) equation = input.equation;
-    if (stage === 3) {
-      if (playingChallenge && !hadWrongAnswer) {
-        const award = challenge.answer(state, challenge.issue(state, score.id), true, state.lastWall);
-        if (!award.accepted) { gate(); return; }
-        state = award.state;
-        saveChallenge();
-      } else if (!playingChallenge && !hadWrongAnswer) record.streak++;
-      const previousBest = record.best;
-      record.best = Math.max(record.best, playingChallenge ? state.streak : record.streak);
-      record.titles = catalog.titles.filter(title => title.at <= record.best).map(title => title.id);
-      state = challenge.unlock(state, record.best >= threshold);
-      if (!playingChallenge && previousBest < threshold && record.best >= threshold) saveChallenge();
-      saveRecord();
-      void economy.answer(score, Number(input.value)).catch(() => {});
-      const earned = catalog.titles.find(title => previousBest < title.at && title.at === record.best);
-      if (earned) window.ManabiCelebrations?.showTitle(earned);
-      message(earned ? '1題クリア。' + earned.name + 'を獲得！' : '1題クリア！', true);
-    } else message('正解！', true);
-    for (const control of document.querySelectorAll('#table button, #response button, #keys button, #edits button')) control.disabled = true;
-    $('submit').hidden = true;
-    $('next').textContent = stage === 3 ? '次の問題へ' : '次の段階へ';
-    $('next').hidden = false;
+    const previousBest = record.best, streak = playingChallenge ? state.streak : record.streak;
+    const previousTitles = new Set(record.titles);
+    record.best = Math.max(record.best, streak);
+    record.titles = [...new Set([...record.titles,...catalog.titles.filter(title=>title.at<=record.best).map(title=>title.id)])];
+    const unlock = !economy.core.genkiEligible({...record,best:previousBest,titles:[...previousTitles]}) && streak >= threshold;
+    if (unlock) record.genkiUnlocked = true;
+    state = challenge.unlock(state, record.best >= threshold || record.titles.includes(GAME+':25'));
+    saveChallenge();
+    record.scoringUnit='stage';
+    saveRecord();
+    const policy=settings?.campaignPolicy?.(Date.now());
+    if(policy)score.policy=policy;
+    void economy.answer(score, input).catch(()=>{});
+    const earned=catalog.titles.find(title=>!previousTitles.has(title.id)&&title.at===streak);
+    message('正解！',true);
+    disableControls(true);
+    showVerdict(true);
+    $('hint').hidden=true;
+    if(earned||unlock){
+      afterDelay(500,()=>{
+        $('verdict').hidden=true;
+        if(earned)window.ManabiCelebrations?.showTitle(earned);
+        afterDelay(earned?1000:0,()=>{
+          if(unlock){
+            $('unlock-dialog').showModal();
+          }else advance();
+        });
+      });
+    }else afterDelay(500,advance);
   }
 
   $('table').addEventListener('click', event => {
     const cell = event.target.closest('[data-cell]');
-    if (cell && !accepted) { selected = Number(cell.dataset.cell); paintInput(); }
+    if (cell && !accepted && !locked) { selected = Number(cell.dataset.cell); paintInput(); }
   });
   $('response').addEventListener('click', event => {
     const choice = event.target.closest('[data-choice]');
-    if (choice && !accepted) { input.choice = Number(choice.dataset.choice); paintInput(); message(); }
+    if (choice && !accepted && !locked) { input.choice = Number(choice.dataset.choice); paintInput(); message(); }
   });
   $('keys').addEventListener('click', event => {
     const key = event.target.closest('[data-key]');
@@ -231,13 +316,13 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     if (control) edit('', control.dataset.edit);
   });
   $('submit').addEventListener('click', submit);
-  $('next').addEventListener('click', () => {
-    if (!accepted || !visible || $('playing').hidden) return;
-    if (stage < 3) { stage++; renderStage(); }
-    else if (!playingChallenge && state.unlocked && record.streak === threshold) gate();
-    else nextProblem();
+  $('unlock-dialog').addEventListener('cancel',event=>event.preventDefault());
+  $('unlock-continue').addEventListener('click',()=>{
+    $('unlock-dialog').close();
+    clock();
+    if(visible&&!$('playing').hidden&&accepted)advance();
   });
-  $('challenge-menu').addEventListener('click', () => { if (visible && !playingChallenge && state.unlocked) gate(); });
+  $('challenge-menu').addEventListener('click', () => { if (visible && !locked && !playingChallenge && state.unlocked) gate(); });
   $('challenge-start').addEventListener('click', () => {
     if (!visible || $('gate').hidden || !['waiting', 'ended'].includes(state.phase)) return;
     const attempt = economy.begin(GAME, {});
@@ -262,6 +347,9 @@ if (config?.staticLocalGameIds?.includes(GAME) && (production || settings) && ec
     visible = status === 'published';
     $('access').hidden = visible;
     if (!visible) {
+      generation++;
+      $('unlock-dialog').close();
+      $('verdict').hidden=true;
       $('playing').hidden = true;
       $('gate').hidden = true;
     } else if ($('playing').hidden && $('gate').hidden) {

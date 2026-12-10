@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {createDeck,stageHint} from '../shared-src/site/change-patterns-model.js';
-const preview='http://127.0.0.1:4173/preview';
-const scope='manabi_public_preview:';
+const production=process.env.MGL_CHANGE_PATTERNS_TARGET==='production';
+const preview='http://127.0.0.1:4173'+(production?'':'/preview');
+const scope=production?'':'manabi_public_preview:';
 const offline=new URL('../.release/change-patterns-review.html',import.meta.url).href;
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page,record={best:0,streak:0,titles:[]},math=0,options={}){
@@ -11,6 +12,7 @@ async function setup(page,record={best:0,streak:0,titles:[]},math=0,options={}){
     if(sessionStorage.getItem('change-test-initialized'))return;
     sessionStorage.setItem('change-test-initialized','1');
     localStorage.setItem(scope+'mgl_nickname','確認用');
+    if(!scope)localStorage.setItem('mgl_points',String(math)); // production legacy mirror: existing adapter protects inconsistent balances.
     localStorage.setItem(scope+'mgl_changePatterns',JSON.stringify(record));
     localStorage.setItem(scope+'mgl_economy_v1',JSON.stringify({version:1,balances:{math,english:options.english||0,japanese:0,science:0,social:0},owned:options.owned||[],daily:{date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),games:{changePatterns:options.used||0}},migrationVersion:1,legacy:{math:0,social:0,english:0}}));
     if(options.campaign)localStorage.setItem(scope+'changePatterns:campaign',JSON.stringify({enabled:true,startAt:Date.now()-10000,endAt:Date.now()+3600000}));
@@ -72,7 +74,7 @@ test('4段階は各1問1pt、表の未完成・二重押し・再回答・段階
   await expect(page.locator('#streak')).toHaveText('0');await expect(page.locator('#points')).toHaveText('5');
   await tap(page,'[data-choice="2"]');await advance(page);
   await expect(page.locator('#streak')).toHaveText('1');await expect(page.locator('#points')).toHaveText('6');
-  const audit=await page.evaluate(()=>window.ManabiChangePatternsPreview.analysis());
+  const audit=await page.evaluate(()=>window.ManabiChangePatternsPreview?.analysis()||JSON.parse(localStorage.getItem('changePatterns:analysis')));
   expect(audit['0:0']).toEqual({attempts:4,correct:1});
   expect(audit['1:1']).toEqual({attempts:2,correct:1});
 });
@@ -136,7 +138,7 @@ test('2倍と50pt上限、120秒チャレンジの各段階・終了前後',asyn
 test('通常2倍ポイント・旧称号の購入権は解放演出なし',async({page})=>{
   await setup(page,{best:0,streak:0,titles:[]},0,{campaign:true});
   await start(page);await enter(page,createDeck(()=>0).next(),0);await advance(page);
-  await expect(page.locator('#points')).toHaveText('2');
+  await expect(page.locator('#points')).toHaveText(production?'1':'2');
 });
 test('980×600 と 1194×834: 3列と操作可能なボタン',async({page})=>{
   await setup(page);

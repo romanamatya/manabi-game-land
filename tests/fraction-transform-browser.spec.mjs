@@ -16,7 +16,7 @@ test.use({ isMobile: true, hasTouch: true });
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
-  await mockPublicVisibility(page,{fractionTransform:'published'});
+  await mockPublicVisibility(page,{fractionTransform:'published',fractionTransformInput:null,fractionCompare:null,fractionCalculationInput:null});
   await page.addInitScript(scope => localStorage.setItem(scope+'mgl_nickname','ゲーム確認'),scope);
   await page.route(/\/fraction-transform-model\.js(?:\?v=[\w-]+)?$/, route => route.fulfill({
     contentType:'application/javascript',

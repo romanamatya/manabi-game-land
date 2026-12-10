@@ -174,7 +174,7 @@ for (const id of calculationGames) test(id + ' awards illustrated titles and res
  await expect(page.locator('.collection-game-heading progress')).toHaveAttribute('value', '100');
 });
 
-if(production)test('the change patterns unit opens its production game and awards a point', async({page})=>{
+if(production)test('the change patterns unit opens its production game and awards a point for each stage', async({page})=>{
  await page.addInitScript(()=>{
   Math.random=()=>0;
   localStorage.setItem('mgl_changePatterns',JSON.stringify({best:24,streak:24,titles:[]}));
@@ -188,23 +188,28 @@ if(production)test('the change patterns unit opens its production game and award
  await expect(page.locator('#playing')).toBeVisible();
  const tap=selector=>page.locator(selector).click();
  const keys=async value=>{for(const key of value)await tap('[data-key="'+key+'"]');};
- const advance=async()=>{await tap('#submit');await tap('#next');};
  for(const [index,value] of [...'6543'].entries()){
   await tap('[data-cell="'+index+'"]');
   await keys(value);
  }
- await advance();
- await page.getByRole('button',{name:'1ずつ減る',exact:true}).click();
- await advance();
- await keys('□＋○＝8');
- await advance();
- await keys('2');
  await tap('#submit');
  const award=page.locator('.mgl-celebration--title');
  await expect(award.locator('h2')).toHaveText('変わり方の覇王');
  await expect(award.locator('img')).toHaveJSProperty('naturalWidth',512);
  await expect(page.locator('#points')).toHaveText('1');
  await expect(page.locator('#best')).toHaveText('25');
+ await expect(page.locator('#unlock-dialog')).toBeVisible();
+ await tap('#unlock-continue');
+ await page.getByRole('button',{name:'1ずつ減る',exact:true}).click();
+ await tap('#submit');
+ await expect(page.locator('#step')).toContainText('3 / 4');
+ await keys('□＋○＝8');
+ await tap('#submit');
+ await expect(page.locator('#step')).toContainText('4 / 4');
+ await keys('2');
+ await tap('#submit');
+ await expect(page.locator('#points')).toHaveText('4');
+ await expect(page.locator('#best')).toHaveText('28');
  await page.locator('a[href="../math-change-patterns.html"]').click();
  await expect(page).toHaveURL(site+'math-change-patterns.html');
 });
