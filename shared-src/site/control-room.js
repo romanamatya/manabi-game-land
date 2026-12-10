@@ -21,6 +21,12 @@ function availabilityTab(){const n=panel('ゲームの公開設定');changePatte
 function changePatternsSettings(host) {
  const settings = window.ManabiChangePatternsPreview;
  if (!settings) return;
+ const activeCampaign = settings.campaignPolicy(Date.now()).multiplier===2;
+ const campaignControls=node('div');
+ campaignControls.append(node('p',activeCampaign?'確認用：2倍キャンペーン実施中':'確認用：通常ポイント'),
+  btn('2倍キャンペーンを1時間開始',()=>ask('確認用キャンペーン','変わり方調べの、このブラウザーだけのポイント2倍を開始します。',()=>settings.setCampaign(true))),
+  btn('2倍キャンペーンを終了',()=>ask('確認用キャンペーン','変わり方調べの2倍設定を終了します。',()=>settings.setCampaign(false))));
+ host.append(campaignControls);
  const published = settings.status() === 'published';
  const label = published ? '非公開にする' : 'このブラウザーで公開する';
  host.append(node('p','変わり方調べの設定は、この確認用ブラウザーにのみ適用されます。'));

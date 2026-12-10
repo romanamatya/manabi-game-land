@@ -3,6 +3,10 @@
   if (config?.mode !== 'preview' || !config.staticLocalGameIds?.includes('changePatterns')) return;
   const visibilityKey = 'manabi_public_preview:changePatterns:visibility';
   const analysisKey = 'manabi_public_preview:changePatterns:analysis';
+  const campaignKey = 'manabi_public_preview:changePatterns:campaign';
+  if (new URL(location.href).searchParams.get('review')==='1') {
+    try { localStorage.setItem(visibilityKey,'published'); } catch {}
+  }
   const status = () => {
     try { return localStorage.getItem(visibilityKey) === 'published' ? 'published' : 'hidden'; }
     catch { return 'hidden'; }
@@ -20,6 +24,16 @@
   };
   window.ManabiChangePatternsPreview = Object.freeze({
     status, subscribe,
+    setCampaign(enabled,startAt=Date.now(),endAt=Date.now()+3600000) {
+      if(enabled&&(!Number.isSafeInteger(startAt)||!Number.isSafeInteger(endAt)||startAt>=endAt))throw Error('invalid-campaign');
+      localStorage.setItem(campaignKey,JSON.stringify({enabled,startAt,endAt}));
+    },
+    campaignPolicy(at) {
+      try {
+        const campaign=JSON.parse(localStorage.getItem(campaignKey)||'null');
+        return {multiplier:campaign?.enabled&&campaign.startAt<=at&&at<campaign.endAt?2:1,cap:50};
+      } catch { return {multiplier:1,cap:50}; }
+    },
     setPublished(published) {
       if (published) localStorage.setItem(visibilityKey, 'published');
       else localStorage.removeItem(visibilityKey);

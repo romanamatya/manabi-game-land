@@ -59,3 +59,49 @@ test('4段階の回答を判定し、入力途中では採点しない', () => {
   assert.equal(gradeStage(problem, 3, {value: '3'}), 'wrong');
   assert.equal(gradeStage(problem, 3, {value: '2'}), 'correct');
 });
+
+test('3パターンの各段階でヒント・矢印・具体式が出題数値と一致する',async()=>{
+ const {stageHint}=await import('../shared-src/site/change-patterns-model.js');
+ const deck=createDeck();
+ for(let i=0;i<300;i++){
+  const p=deck.next(),amount=p.scorePrompt.amount;
+  for(let stage=0;stage<4;stage++){
+   const input={cells:['0','0','0','0']};
+   const first=stageHint(p,stage,1,input),second=stageHint(p,stage,2,input),third=stageHint(p,stage,3,input);
+   assert.ok(first.text);assert.equal(first.arrow,null);assert.ok(second.detail);assert.ok(third.detail);
+   if(stage!==3){
+    const horizontal=p.kind===0||p.kind===2&&stage===1;
+    assert.equal(second.arrow.direction,horizontal?'horizontal':'vertical');
+    assert.equal(second.arrow.label,p.kind===0?'−1':p.kind===1?'＋'+amount:horizontal?'＋'+amount:'×'+amount);
+   }else assert.ok(third.detail.endsWith('＝'+p.answer));
+   if(stage===0)assert.deepEqual(first.bad,[0,1,2,3]);
+  }
+ }
+});
+test('購入権、教科別決済、二重購入、旧方式・小問単位の共通採点',async()=>{
+ await import('../shared-src/site/economy-core.js');
+ const core=globalThis.ManabiEconomyCore;
+ globalThis.ManabiChangePatternsQuestions={gradeStage};
+ const item=core.catalog.find(x=>x.id==='genki-kun'),wallet=core.initial();
+ wallet.balances.math=499;wallet.balances.english=500;
+ assert.equal(core.genkiEligible({best:24},wallet),false);
+ assert.equal(core.genkiEligible({titles:['changePatterns:25']},wallet),true);
+ assert.throws(()=>core.purchase(wallet,item,'math',true),/insufficient-points/);
+ assert.throws(()=>core.purchase(wallet,item,'english',true),/not-for-sale/);
+ wallet.balances.math=500;
+ assert.throws(()=>core.purchase(wallet,item,'math'),/not-for-sale/);
+ const bought=core.purchase(wallet,item,'math',true);
+ assert.equal(bought.balances.math,0);assert.ok(bought.owned.includes(item.id));
+ assert.throws(()=>core.purchase(bought,item,'math',true),/already-owned/);
+ const deck=createDeck(()=>0);
+ for(let i=0;i<3;i++){
+  const p=deck.next();
+  const answers=[{cells:p.table.slice(1).map(([,y])=>String(y))},{choice:p.kind===1?p.intercept:p.slope},{equation:['□＋○＝'+p.intercept,'□＋'+p.intercept+'＝○','□×'+p.slope+'＝○'][p.kind]},{value:String(p.answer)}];
+  for(let stage=0;stage<4;stage++){
+   const prompt=core.canonicalPrompt('changePatterns',{...p.scorePrompt,first:p.table[0][0],stage});
+   assert.ok(core.correct('changePatterns',prompt,answers[stage]));
+   assert.equal(core.correct('changePatterns',prompt,{}),false);
+  }
+  assert.ok(core.correct('changePatterns',p.scorePrompt,p.answer));
+ }
+});
