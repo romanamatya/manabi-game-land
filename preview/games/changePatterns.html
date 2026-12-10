@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>変わり方調べ｜マナビクエスト</title>
-<link rel="stylesheet" href="../game-home.css?v=98b3162bacf6">
-<link rel="stylesheet" href="../change-patterns.css?v=98b3162bacf6">
-<script src="../environment.js?v=98b3162bacf6"></script>
-<script src="../environment-runtime.js?v=98b3162bacf6"></script>
-<script src="../profile-catalog.js?v=98b3162bacf6"></script>
-<script src="../economy-core.js?v=98b3162bacf6"></script><script src="../storage-adapters.js?v=98b3162bacf6"></script>
-<script src="../storage-adapters.js?v=98b3162bacf6"></script>
-<script src="../economy.js?v=98b3162bacf6"></script>
-<script src="../challenge120-core.js?v=98b3162bacf6"></script>
-<script src="../celebration-effects.js?v=98b3162bacf6"></script>
-<script src="../change-patterns-preview.js?v=98b3162bacf6"></script>
-<script type="module" src="../change-patterns-game.js?v=98b3162bacf6"></script>
+<link rel="stylesheet" href="../game-home.css?v=272b86ec7093">
+<link rel="stylesheet" href="../change-patterns.css?v=272b86ec7093">
+<script src="../environment.js?v=272b86ec7093"></script>
+<script src="../environment-runtime.js?v=272b86ec7093"></script>
+<script src="../profile-catalog.js?v=272b86ec7093"></script>
+<script src="../economy-core.js?v=272b86ec7093"></script><script src="../storage-adapters.js?v=272b86ec7093"></script>
+<script src="../storage-adapters.js?v=272b86ec7093"></script>
+<script src="../economy.js?v=272b86ec7093"></script>
+<script src="../challenge120-core.js?v=272b86ec7093"></script>
+<script src="../celebration-effects.js?v=272b86ec7093"></script>
+<script src="../change-patterns-preview.js?v=272b86ec7093"></script>
+<script type="module" src="../change-patterns-game.js?v=272b86ec7093"></script>
 </head>
 <body data-score-game="changePatterns">
 <div class="change-app">
@@ -27,6 +27,15 @@
 </header>
 <p id="access" role="status">このゲームは確認用です。管理室でこのブラウザーの公開設定を切り替えると遊べます。</p>
 <div class="change-layout" id="playing" hidden>
+<aside class="sidebar record-panel" aria-label="記録">
+  <dl class="stats">
+    <div><dt>連続正解</dt><dd id="streak">0</dd></div>
+    <div><dt>自己最高</dt><dd id="best">0</dd></div>
+    <div><dt>算数ポイント</dt><dd id="points">0</dd></div>
+  </dl>
+  <p id="clock" role="timer" class="clock">練習・時間制限なし</p>
+  <button id="challenge-menu" type="button" hidden>120秒チャレンジへ</button>
+</aside>
 <main class="board">
   <div class="progress"><span id="step"></span><span id="kind"></span><span id="question-number"></span></div>
   <p id="story" class="story"></p>
@@ -35,26 +44,15 @@
   <div id="table"></div>
   <div id="response"></div>
   <p id="message" role="status" class="message"></p>
-  <div class="actions">
-    <button id="submit" type="button">これで決定！</button>
-    <button id="next" type="button" hidden>次の段階へ</button>
-  </div>
-</main>
-<aside class="sidebar" aria-label="入力と記録">
-  <p id="clock" role="timer" class="clock">練習・時間制限なし</p>
+  <div id="hint" class="hint-panel" hidden aria-live="polite"></div>
   <div id="keys" class="keys" aria-label="数字と記号"></div>
   <div id="edits" class="edits">
     <button type="button" data-edit="delete">1文字消す</button>
     <button type="button" data-edit="clear">全消去</button>
   </div>
-  <dl class="stats">
-    <div><dt>連続正解</dt><dd id="streak">0</dd></div>
-    <div><dt>自己最高</dt><dd id="best">0</dd></div>
-    <div><dt>算数ポイント</dt><dd id="points">0</dd></div>
-  </dl>
-  <button id="challenge-menu" type="button" hidden>120秒チャレンジへ</button>
-  <details class="titles"><summary>称号タワー</summary><ol id="titles"></ol></details>
-</aside>
+  <div class="actions"><button id="submit" type="button">これで決定！</button></div>
+</main>
+<aside class="sidebar titles" aria-label="称号タワー"><h2>称号タワー</h2><ol id="titles"></ol></aside>
 </div>
 <section class="board gate" id="gate" hidden aria-labelledby="gate-title">
   <h2 id="gate-title">120秒チャレンジ</h2>
@@ -62,6 +60,14 @@
   <button type="button" id="challenge-start">120秒チャレンジを始める</button>
   <button type="button" id="practice">練習に戻る</button>
 </section>
+<div id="verdict" class="stage-verdict" aria-hidden="true" hidden></div>
+<dialog id="unlock-dialog" class="unlock-dialog" aria-labelledby="unlock-title">
+  <p>25問連続正解達成！</p>
+  <h2 id="unlock-title">限定アイコン解放！</h2>
+  <img id="unlock-image" alt="げんきくん" src="../assets/avatars/genki-kun.png">
+  <h3>げんきくん</h3><p>ショップで買えるようになったよ！</p><p>算数500ポイント</p>
+  <div class="actions"><a id="unlock-shop" href="../shop.html#genki-kun">ショップへ行く</a><button type="button" id="unlock-continue">ゲームを続ける</button></div>
+</dialog>
 </div>
 </body>
 </html>

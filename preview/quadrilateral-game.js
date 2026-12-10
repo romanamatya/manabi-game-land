@@ -1,5 +1,5 @@
-import { mountChallengeRanking } from './challenge-ranking.js?v=98b3162bacf6';
-import { createQuestionDeck, GAME, WIDTH, HEIGHT } from './quadrilateral-model.js?v=98b3162bacf6';
+import { mountChallengeRanking } from './challenge-ranking.js?v=272b86ec7093';
+import { createQuestionDeck, GAME, WIDTH, HEIGHT } from './quadrilateral-model.js?v=272b86ec7093';
 
 const $ = id => document.getElementById(id);
 const config = window.MANABI_BACKEND_CONFIG;

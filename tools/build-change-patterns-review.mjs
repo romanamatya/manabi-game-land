@@ -52,14 +52,16 @@ const alwaysPlayable = `window.ManabiChangePatternsPreview = Object.freeze({
 });`;
 const game = modules.pop().replace(/^import [^\n]*\n/, '');
 const model = modules.pop().replace(/^export /gm,'');
+const iconData = 'data:image/png;base64,'+(await readFile(new URL('assets/avatars/genki-kun.png',source))).toString('base64');
 let html = (await read('games/changePatterns.html'))
+  .replace('../assets/avatars/genki-kun.png', iconData)
   .replace(/<script[^>]*><\/script>/g,'')
   .replace(/<link[^>]*>/g,'')
   .replace(/<a href="\.\.\/math-change-patterns\.html"[^>]*>[^<]*<\/a>/,'<span>オフライン確認版</span>')
   .replace(/<a class="mq-game-home"[^>]*>.*?<\/a>/,'')
   .replace('</head>', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; connect-src \'none\'; img-src data:">\n<style>' +
     await read('change-patterns.css') + '</style></head>');
-html = html.replace('</body>', () => [setup, ...modules, alwaysPlayable, '(() => {\n' + model + '\n' + game + '\n})();']
+html = html.replace('</body>', () => [setup, '(() => {\n'+model+'\nglobalThis.ManabiChangePatternsQuestions={gradeStage};})();', ...modules, alwaysPlayable, '(() => {\n' + model + '\n' + game + '\n})();']
   .map(safeScript).join('\n') + '</body>');
 await mkdir(path.dirname(output), {recursive:true});
 await writeFile(output, html);
