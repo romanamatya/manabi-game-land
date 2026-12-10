@@ -138,3 +138,31 @@ export function gradeStage(problem, stage, input) {
     default: throw Error('invalid-stage');
   }
 }
+
+// Hints derive from the same parameters as the table and grader.
+export function stageHint(problem, stage, misses, input) {
+  const {kind, slope, intercept, target, answer, table} = problem;
+  const amount = kind === 2 ? slope : intercept;
+  const formula = ['□＋○＝'+amount, '□＋'+amount+'＝○', '□×'+amount+'＝○'][kind];
+  const operation = kind === 0 ? x => amount+'−'+x : kind === 1 ? x => x+'＋'+amount : x => x+'×'+amount;
+  const basics = [
+    ['□と○を合わせると'+amount+'になるよ。'+amount+'から□の数を引いてみよう。','○の数を横に見よう。いくつずつ減っているかな？','□と○をたすと、いつでも'+amount+'になるよ。','□が'+target+'だから、'+operation(target)+'を計算してみよう。'],
+    ['□の数に'+amount+'をたすと、○になるよ。','表の上と下の数を比べよう。下はいくつ大きいかな？','□に'+amount+'をたすと○になるよ。','□が'+target+'だから、'+operation(target)+'を計算してみよう。'],
+    ['□の数を'+amount+'倍すると、○になるよ。','○の数を横に見よう。いくつずつ増えているかな？','□を'+amount+'倍すると○になるよ。','□が'+target+'だから、'+operation(target)+'を計算してみよう。'],
+  ];
+  const bad = stage===0 ? table.slice(1).flatMap(([x,y],i)=>Number(input.cells[i])!==y?[i]:[]) : [];
+  let detail = '';
+  if(stage===0&&bad.length){
+    const [x,y]=table[bad[0]+1];
+    detail= '□が'+x+'の列は、'+operation(x)+(misses>=3?'＝'+y:'を計算しよう。');
+  }else if(misses>=2&&stage===1){
+    detail=kind===1?table[0][1]+'−'+table[0][0]+'＝'+amount:table[0][1]+'から'+table[1][1]+'へ、'+Math.abs(slope)+'ずつ'+(slope<0?'減る':'増える')+'。';
+  }else if(misses>=2&&stage===2){
+    detail=misses>=3?formula:kind===0?'□＋○＝…':kind===1?'□＋…＝○':'□×…＝○';
+  }else if(misses>=2&&stage===3){
+    detail=operation(target)+(misses>=3?'＝'+answer:'＝…');
+  }
+  const horizontal=kind===0||kind===2&&stage===1;
+  return {text:basics[kind][stage], detail, bad,
+    arrow:misses>=2&&stage!==3?{direction:horizontal?'horizontal':'vertical',label:kind===0?'−1':kind===1?'＋'+amount:horizontal?'＋'+amount:'×'+amount}:null};
+}
