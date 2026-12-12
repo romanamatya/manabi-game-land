@@ -19,15 +19,17 @@ export function divisionSteps(n,d){
  return rows.flatMap((row,j)=>['q','product','r'].map((part,k)=>({id:'step'+(j*3+k),label:['たてる','かける','ひく'][k],type:'number',answer:row[part],row:j,part,...row})));
 }
 export function divisionDiagram(n,d,steps,completed=steps.length,active=-1){
- const digits=[...String(n)],rows=steps.filter(s=>s.part==='q'),x=204,dx=26,first=x-dx*(digits.length-1),h=78+rows.length*76;
+ const digits=[...String(n)],rows=steps.filter(s=>s.part==='q'),x=204,dx=27,first=x-dx*(digits.length-1),h=85+rows.length*62;
  const aligned=(xx,y,v,c='#172b49')=>[...String(v)].map((digit,i,a)=>txt(xx-dx*(a.length-1-i),y,digit,c)).join('');
- let body=aligned(first-29,45,d)+line(first-14,24,first-14,55)+line(first-14,24,x+14,24)+aligned(x,45,n);
- for(const [j,r] of rows.entries()){const xx=first+r.i*dx,y=69+j*76;
-  if(j&&completed>=j*3)body+=aligned(xx,y-18,r.v)+txt(xx+25,y-18,'↓');
-  for(const [k,yy] of [[0,19],[1,y],[2,y+25]]){const i=j*3+k;if(i>completed)continue;const val=steps[i].answer;
-   body+=i<completed?aligned(xx,yy,val):rect(xx-16*(String(val).length-1)-12,yy-17,24+dx*(String(val).length-1),22,'#fff0ac')+txt(xx,yy,'？');
-   if(i===active)body+=txt(290,yy,steps[i].label,'#a44c12');
-  }if(completed>=j*3+1)body+=line(xx-52,y+5,xx+12,y+5);
+ let body=aligned(first-30,49,d)+line(first-14,29,first-14,62)+line(first-14,29,x+14,29)+aligned(x,49,n);
+ function blank(xx,yy,val){const width=dx*(String(val).length-1)+22,left=xx-dx*(String(val).length-1)-11;return rect(left,yy-17,width,23,'#fff0ac')+txt(left+width/2,yy,'？')}
+ for(const [j,r] of rows.entries()){const xx=first+r.i*dx,y=76+j*62;
+  // The new digit is brought down directly beside the previous remainder, in its original column.
+  if(j&&completed>=j*3){body+=txt(xx,y-33,digits[r.i],'#1674c5');body+='<path d="M '+xx+' 54 V '+(y-48)+'" fill="none" stroke="#1674c5" stroke-width="1.5" stroke-dasharray="3 3"/>';body+=line(xx,y-48,xx-4,y-54,'#1674c5',1.5)+line(xx,y-48,xx+4,y-54,'#1674c5',1.5)}
+  for(const [k,yy] of [[0,22],[1,y],[2,y+29]]){const i=j*3+k;if(i>completed)continue;const val=steps[i].answer;
+   body+=i<completed?aligned(xx,yy,val):blank(xx,yy,val);
+   if(i===active)body+=txt(285,k===0?22:yy,steps[i].label,'#a44c12');
+  }if(completed>=j*3+1){const width=dx*(String(r.v).length-1);body+=line(xx-width-12,y+8,xx+12,y+8);}
  }
  return svg(body,350,h);
 }
@@ -41,13 +43,13 @@ function fractionalTape(a,b,d,add){
 }
 function polygon(a,b,angle,rotation,ask,known=0,highlight=false,rh=false){
  const rad=angle*Math.PI/180,t=rotation*Math.PI/180,pts=[[0,0],[a,0],[a+b*Math.cos(rad),b*Math.sin(rad)],[b*Math.cos(rad),b*Math.sin(rad)]].map(([x,y])=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)]);
- const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),scale=Math.min(220/(Math.max(...xs)-Math.min(...xs)),118/(Math.max(...ys)-Math.min(...ys)));
- const P=pts.map(([x,y])=>[180+(x-(Math.max(...xs)+Math.min(...xs))/2)*scale,95+(y-(Math.max(...ys)+Math.min(...ys))/2)*scale]);
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),scale=Math.min(255/(Math.max(...xs)-Math.min(...xs)),144/(Math.max(...ys)-Math.min(...ys)));
+ const P=pts.map(([x,y])=>[180+(x-(Math.max(...xs)+Math.min(...xs))/2)*scale,105+(y-(Math.max(...ys)+Math.min(...ys))/2)*scale]);
  let body='<polygon points="'+P.map(p=>p.join(',')).join(' ')+'" fill="#e7f5ff" stroke="#245680" stroke-width="2.5"/>';
- const target=(known+2)%4;
- if(ask==='length'||rh){for(const i of rh?[0]:[known,target]){const [x,y]=P[i],[X,Y]=P[(i+1)%4],mx=(x+X)/2,my=(y+Y)/2,dx=mx-180,dy=my-95,L=Math.hypot(dx,dy);if(highlight&&ask==='length')body+=line(x,y,X,Y,'#1674c5',4);body+=txt(mx+dx/L*20,my+dy/L*20+4,!rh&&i===target?'ア':(i%2?b:a)+'cm');}}
- if(ask==='angle'){for(const i of [known,target]){const v=P[i],p=P[(i+3)%4],q=P[(i+1)%4],u=p.map((n,k)=>n-v[k]),z=q.map((n,k)=>n-v[k]),L=Math.hypot(...u),M=Math.hypot(...z),r=17,S=[v[0]+u[0]/L*r,v[1]+u[1]/L*r],E=[v[0]+z[0]/M*r,v[1]+z[1]/M*r];body+='<path d="M'+S.join(' ')+' A'+r+' '+r+' 0 0 0 '+E.join(' ')+'" fill="none" stroke="'+(highlight?'#1674c5':'#e68532')+'" stroke-width="'+(highlight?4:2)+'"/>';const dx=v[0]-180,dy=v[1]-95,D=Math.hypot(dx,dy);body+=txt(v[0]+dx/D*21,v[1]+dy/D*21+4,i===target?'ア':(i%2?180-angle:angle)+'°');}}
- return svg(body,360,190);
+ const target=(known+2)%4,neighbor=(known+1)%4;
+ if(ask==='length'){for(const i of [known,neighbor,target]){const [x,y]=P[i],[X,Y]=P[(i+1)%4],mx=(x+X)/2,my=(y+Y)/2;let dx=Y-y,dy=x-X,L=Math.hypot(dx,dy);if((mx-180)*dx+(my-105)*dy<0){dx=-dx;dy=-dy}const color=highlight&&i!==neighbor?'#1674c5':'#172b49';if(highlight&&i!==neighbor)body+=line(x,y,X,Y,color,4);body+=txt(mx+dx/L*19,my+dy/L*19+4,i===target?'ア':(i%2?b:a)+'cm',color);}}
+ if(ask==='angle'){for(const i of [known,neighbor,target]){const v=P[i],p=P[(i+3)%4],q=P[(i+1)%4],u=p.map((n,k)=>n-v[k]),z=q.map((n,k)=>n-v[k]),L=Math.hypot(...u),M=Math.hypot(...z),r=18,S=[v[0]+u[0]/L*r,v[1]+u[1]/L*r],E=[v[0]+z[0]/M*r,v[1]+z[1]/M*r],color=highlight&&i!==neighbor?'#1674c5':'#e68532';body+='<path d="M'+S.join(' ')+' A'+r+' '+r+' 0 0 0 '+E.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+(highlight&&i!==neighbor?4:2)+'"/>';const dx=u[0]/L+z[0]/M,dy=u[1]/L+z[1]/M,D=Math.hypot(dx,dy),dist=Math.min(45,Math.min(L,M)*.43);body+=txt(v[0]+dx/D*dist,v[1]+dy/D*dist+4,i===target?'ア':(i%2?180-angle:angle)+'°',highlight&&i!==neighbor?'#1674c5':'#172b49');}}
+ return svg(body,360,210);
 }
 // Whitelisted arithmetic parser: no eval; normalize only mathematically valid rearrangements of + and ×.
 export function parseExpression(raw,fractionDen=null){
@@ -69,10 +71,15 @@ export function makeQuestion(prompt){
  const set=(fields,answers,text,hints,diagram='',hintDiagram='',meta={})=>Object.assign(p,{fields,answers,text,hints,diagram,hintDiagram,meta});
  if(kind===0||kind===6){
   const d=rand(11,hard?30:22),q=rand(1,hard?15:12),r=rand(0,1)?rand(1,Math.min(d-1,9)):0,n=d*q+r;
-  const story=pick([['リボン','cm','本'],['色紙','枚','組'],['おかし','個','箱'],['人数','人','組']]);
-  const text=kind===0?n+' ÷ '+d:story[0]+'が'+n+story[1]+'あります。'+d+story[1]+'ずつに分けると何'+story[2]+'できるか、式を書きましょう。';
+  const story=pick([
+   ['長さ'+n+'cmのリボンがあります。'+d+'cmずつ切ると、何本できますか。','全部の長さ','1本の長さ','ずつ切る'],
+   ['色紙が'+n+'枚あります。'+d+'枚ずつ束にすると、何束できますか。','全部の枚数','1束の枚数','ずつ束にする'],
+   ['おかしが'+n+'個あります。1箱に'+d+'個ずつ入れると、何箱できますか。','全部の個数','1箱の個数','ずつ入れる'],
+   [n+'人の児童がいます。'+d+'人ずつのグループに分けると、何グループできますか。','全部の人数','1グループの人数','ずつのグループに分ける']
+  ]);
+  const text=kind===0?n+' ÷ '+d:story[0]+' 答えを求める式を書きましょう。';
   const steps=divisionSteps(n,d),practice=kind===0&&!hard;
-  set(kind===6?[eq()]:practice?steps.map(({id,label,type})=>({id,label,type})):[num('q','商'),num('r','あまり')],kind===6?{expression:n+':'+d}:practice?Object.fromEntries(steps.map(s=>[s.id,s.answer])):{q,r},text,['全部の量を1つ分でわる。'+n+'を'+d+'でわろう。','筆算で'+d+'をかけた数を引く。あまりは'+d+'より小さい。',kind===6?'式：'+n+'÷'+d:'商 '+q+'、あまり '+r], '',kind===6?tape(d*q,r,q+'組 × '+d,r+' あまり'):divisionDiagram(n,d,steps),{n,d,q,r,steps,practice});
+  set(kind===6?[eq()]:practice?steps.map(({id,label,type})=>({id,label,type})):[num('q','商'),num('r','あまり')],kind===6?{expression:n+':'+d}:practice?Object.fromEntries(steps.map(s=>[s.id,s.answer])):{q,r},text,[kind===6?'「'+story[3]+'」に注目しよう。'+story[1]+'÷'+story[2]+'。':'全部の量を1つ分でわる。'+n+'を'+d+'でわろう。',kind===6?story[1]+'は'+n+'、'+story[2]+'は'+d+'だよ。':'筆算で'+d+'をかけた数を引く。あまりは'+d+'より小さい。',kind===6?'式：'+n+'÷'+d:'商 '+q+'、あまり '+r], '',kind===6?tape(d*q,r,q+'組 × '+d,r+' あまり'):divisionDiagram(n,d,steps),{n,d,q,r,steps,practice,focus:kind===6?[story[3]]:[]});
  }else if(kind===1){
   const a=rand(hard?60:30,hard?100:60),b=rand(2,9),c=rand(2,hard?6:4),d=rand(2,9),x=rand(1,4),m=rand(2,9);
   const variants=[[a+'-('+b*c+'+'+d+')',a-b*c-d,'（ ）の中 '+b*c+'＋'+d+' を先に'],[a+'+'+b*c+':'+b,a+c,b*c+'÷'+b+' を先に'],[b*c+':'+b+'+'+d+'*'+m,c+d*m,'÷ と × を先に'],[a+'-('+b*c+':'+b+'+'+d+'*'+x+')',a-c-d*x,'かっこの中の ÷ と × を先に']];
@@ -80,30 +87,42 @@ export function makeQuestion(prompt){
  }else if(kind===2||kind===8){
   const d=rand(3,9),add=rand(0,1)===0;let a=hard?rand(d+1,2*d-1):rand(1,d-1),b=hard?rand(1,2*d-1):rand(1,d-1);
   if(a%d===0&&b%d===0)b=1;if(!add&&a<b)[a,b]=[b,a];const n=add?a+b:a-b,op=add?'+':'-',A=f(a,d,hard?rand(0,1):1),B=f(b,d,1),expression=A+op+B;
-  const s=pick([['赤いリボン','青いリボン','m'],['ゆうたさんが読んだ時間','はるとさんが読んだ時間','時間'],['1つ目の水の量','2つ目の水の量','L']]);let text=kind===2?display(expression):s[0]+'は'+A+s[2]+'、'+s[1]+'は'+B+s[2]+'です。'+(add?'合わせた量':'前の量と後の量のちがい')+'を求める式を書きましょう。';
-  set(kind===8?[eq()]:[frac()],kind===8?{expression}:{answer:f(n,d)},text,['分母 '+d+' はそのまま。'+(add?'合わせるのでたし算。':'ちがいなのでひき算。'),'1＝'+d+'/'+d+'。整数と分数を同じ分母にすると '+a+'/'+d+' '+display(op)+' '+b+'/'+d+'。',kind===8?'式：'+display(expression):a+' '+display(op)+' '+b+'＝'+n+'。答えは '+f(n,d,1)],'',fractionalTape(a,b,d,add),{d,a,b,n,add,expression});
+  const story=pick([['赤いリボンの長さは','青いリボンの長さは','m','2本のリボンの長さ'],['ゆうたさんが本を読んだ時間は','はるとさんが本を読んだ時間は','時間','2人が本を読んだ時間'],['1つ目の容器に入っている水は','2つ目の容器に入っている水は','L','水の量']]);
+  const text=kind===2?display(expression):story[0]+A+story[2]+'です。'+story[1]+B+story[2]+'です。'+story[3]+(add?'を合わせると、何':'のちがいは何')+story[2]+'ですか。答えを求める式を書きましょう。';
+  const operands=[...new Set([A,B])];
+  set(kind===8?[{...eq(),tokens:[...operands,'＋','－','×','÷','（','）']}]:[frac()],kind===8?{expression}:{answer:f(n,d)},text,[kind===8?(add?'「合わせると」に注目しよう。たし算を使うよ。':'「ちがい」に注目しよう。ひき算を使うよ。'):'分母 '+d+' はそのまま。'+(add?'合わせるのでたし算。':'ちがいなのでひき算。'),'1＝'+d+'/'+d+'。整数と分数を同じ分母にすると '+a+'/'+d+' '+display(op)+' '+b+'/'+d+'。',kind===8?'式：'+display(expression):a+' '+display(op)+' '+b+'＝'+n+'。答えは '+f(n,d,1)],'',fractionalTape(a,b,d,add),{d,a,b,n,add,expression,focus:kind===8?[add?'合わせると':'ちがい']:[]});
  }else if(kind===3){
   let n=rand(hard?10000:1000,hard?99999:9999);const type=pick(hard?[0,1,2,3]:[0,2,3]),place=type===0?1000:type===1?10000:10**Math.max(1,String(n).length-(type===2?1:2)),answer=Math.floor((n+place/2)/place)*place;const ds=String(n).padStart(String(place).length,'0'),pos=ds.length-String(place).length;
-  let diagram=svg([...ds].map((v,i)=>rect(15+i*330/ds.length,30,330/ds.length,37,i===pos?'#b9ddff':i===pos+1?'#ffb6b6':i>pos+1?'#e7eaf0':'#fff')+txt(15+(i+.5)*330/ds.length,53,v)).join('')+txt(180,95,'青＝残す位　赤＝判断する位'),360,110);
-  set([num('answer')],{answer},n+' を四捨五入して、'+['千の位まで','万の位まで','上から1けた','上から2けた'][type]+'のがい数にしましょう。',['残す位の1つ下の数字を見る。0〜4は切りすて、5〜9は切り上げ。','判断する数字は '+Math.floor(n/(place/10))%10+'。下の位を0にしよう。','答え '+answer],'',diagram,{n,place,answer});
+  let diagram=svg([...ds].map((v,i)=>rect(15+i*330/ds.length,30,330/ds.length,37,i===pos?'#b9ddff':i===pos+1?'#ffb6b6':i>pos+1?'#e7eaf0':'#fff')+txt(15+(i+.5)*330/ds.length,53,v)).join('')+txt(180,16,'上から '+(pos+1)+'けた目 → '+(pos+2)+'けた目')+txt(180,95,'青＝残す位　赤＝四捨五入する位'),360,110);
+  set([num('answer')],{answer},n+' を四捨五入して、'+['千の位まで','万の位まで','上から1けた','上から2けた'][type]+'のがい数にしましょう。',['上から'+(pos+1)+'けた目（青）まで残すよ。その1つ右、上から'+(pos+2)+'けた目（赤）を四捨五入しよう。0〜4は切りすて、5〜9は切り上げ。','赤い数字は '+Math.floor(n/(place/10))%10+'。'+(Math.floor(n/(place/10))%10>=5?'青の位を1つ増やし':'青の位はそのままにして')+'、その右の数字はすべて0にしよう。','答え '+answer],'',diagram,{n,place,answer});
  }else if(kind===4||kind===5){
-  const rh=kind===5,a=rand(4,9),b=rh?a:rand(3,7),angle=pick(hard?[40,50,60,65,70,75,80]:[45,60,70,80]),rotation=hard?rand(-40,40):0,known=rand(0,3),ask=rh||rand(0,1)?'angle':'length',answer=ask==='angle'?(known%2?180-angle:angle):(known%2?b:a),unit=ask==='angle'?'°':'cm';
-  const prop=ask==='angle'?'向かい合う角の大きさは等しい。':'向かい合う辺の長さは等しい。';
-  set([num('answer')],{answer},ask==='angle'?'角アは何度ですか。':'辺アの長さは何cmですか。',[prop,'色が同じ向かい合う'+(ask==='angle'?'角':'辺')+'を比べよう。図の '+answer+unit+' と同じだよ。','答え '+answer+unit],polygon(a,b,angle,rotation,ask,known,false,rh),polygon(a,b,angle,rotation,ask,known,true,rh),{a,b,angle,rotation,known,rh,ask});
+  const rh=kind===5,a=rand(4,9),b=rh?a:pick([4,5,6,7,8,9].filter(v=>v!==a)),angle=pick(hard?[50,60,65,70,75,80]:[60,65,70,75,80]),rotation=rand(hard?-40:-18,hard?40:18),known=rand(0,3),ask=rh||rand(0,1)?'angle':'length',answer=ask==='angle'?(known%2?180-angle:angle):(known%2?b:a),unit=ask==='angle'?'°':'cm';
+  const other=ask==='angle'?180-answer:(known%2?a:b),options=[answer+unit,other+unit];if(rand(0,1))options.reverse();
+  const prop=(rh?'ひし形':'平行四辺形')+'は、向かい合う'+(ask==='angle'?'角の大きさ':'辺の長さ')+'が等しいよ。';
+  set([{id:'answer',label:'答えを選ぼう',type:'choice',options}],{answer:answer+unit},ask==='angle'?'角アは何度ですか。':'辺アの長さは何cmですか。',[prop,'色が同じ向かい合う'+(ask==='angle'?'角':'辺')+'を比べよう。図の '+answer+unit+' と同じだよ。','答え '+answer+unit],polygon(a,b,angle,rotation,ask,known,false,rh),polygon(a,b,angle,rotation,ask,known,true,rh),{a,b,angle,rotation,known,rh,ask,answer,other});
  }else if(kind===7){
   const a=rand(hard?2:1,hard?9:5)*10,b=rand(2,5),c=rand(1,5)*10,total=a*b+c,money=Math.ceil(total/100)*100+rand(1,4)*100;const type=rand(0,hard?3:2),n=rand(2,9),remaining=rand(3,20)*n;
-  const rows=[['1個'+a+'円の商品を'+b+'個買い、さらに'+c+'円の商品を買いました。代金の合計は何円ですか。',a+'*'+b+'+'+c,total],['1個'+a+'円の商品を'+b+'個と'+c+'円の商品を買いました。'+money+'円出すとおつりは何円ですか。',money+'-('+a+'*'+b+'+'+c+')',money-total],['色紙が'+(remaining+c)+'枚あります。'+c+'枚使い、残りを'+n+'人で同じ数ずつ分けます。1人何枚ですか。','('+(remaining+c)+'-'+c+'): '+n,remaining/n],['1冊'+a+'円のノート'+b+'冊と'+c+'円の筆箱1個を買います。'+money+'円出すとおつりはいくらですか。',money+'-('+a+'*'+b+'+'+c+')',money-total]];
-  const [text,expression,answer]=rows[type];set([eq()],{expression},text+' 答えを求める式を書きましょう。',['先に1つ分×個数、または使った量を引く。次に合計・おつり・等分を考える。',type===2?'まず '+(remaining+c)+'－'+c+' を考え、残りを '+n+' 人に分けよう。':type===0?a+'×'+b+' に '+c+' をたそう。':a+'×'+b+' と '+c+' を合わせ、その代金を '+money+' から引こう。','式：'+display(expression)],'',type===2?tape(remaining,c,'残り','使った量'):tape(a*b,c,'代金 '+a+'×'+b,'追加'),{expression,answer});
+  const rows=[['1個'+a+'円の消しゴムを'+b+'個と、'+c+'円の鉛筆を1本買いました。全部で何円ですか。',a+'*'+b+'+'+c,total],['1個'+a+'円の消しゴムを'+b+'個と、'+c+'円の鉛筆を1本買いました。'+money+'円出すと、おつりは何円ですか。',money+'-('+a+'*'+b+'+'+c+')',money-total],['色紙が'+(remaining+c)+'枚あります。'+c+'枚使い、残りを'+n+'人で同じ数ずつ分けます。1人何枚ですか。','('+(remaining+c)+'-'+c+'): '+n,remaining/n],['1冊'+a+'円のノートを'+b+'冊と、'+c+'円の筆箱を1個買いました。'+money+'円出すと、おつりはいくらですか。',money+'-('+a+'*'+b+'+'+c+')',money-total]];
+  const [text,expression,answer]=rows[type];set([eq()],{expression},text+' 答えを求める式を書きましょう。',[type===2?'「残り」「同じ数ずつ分ける」に注目しよう。言葉の式：（全部の枚数－使った枚数）÷人数':type===0?'「全部で」に注目しよう。言葉の式：1個の代金×個数＋鉛筆の代金':'「おつり」に注目しよう。言葉の式：出すお金－（1つの代金×個数＋もう1つの代金）',type===2?'まず '+(remaining+c)+'－'+c+' を考え、残りを '+n+' 人に分けよう。':type===0?a+'×'+b+' に '+c+' をたそう。':a+'×'+b+' と '+c+' を合わせ、その代金を '+money+' から引こう。','式：'+display(expression)],'',type===2?tape(remaining,c,'残り','使った量'):tape(a*b,c,'代金 '+a+'×'+b,'追加'),{expression,answer,focus:type===2?['残り','同じ数ずつ分け']:type===0?['全部で']:['おつり']});
  }else if(kind===9){
-  let a=rand(2,hard?12:6),k=rand(2,hard?8:5),b=a*k,type=rand(0,2),u=pick(['m','kg','円','個']);let text,expression,answer;
-  if(type===0){text=a+u+'の'+k+'倍は何'+u+'ですか。';expression=a+'*'+k;answer=b}
-  else if(type===1){text=b+u+'は'+a+u+'の何倍ですか。';expression=b+':'+a;answer=k}
-  else{text=b+u+'は何'+u+'の'+k+'倍ですか。';expression=b+':'+k;answer=a}
-  set([eq()],{expression},text+' 答えを求める式を書きましょう。',['もと×倍＝比べる量。比べる量÷もと＝倍。比べる量÷倍＝もと。', [a+'を'+k+'倍する。',b+'を'+a+'でわる。',b+'を'+k+'でわる。'][type],'式：'+display(expression)],'',numberLine(a,k),{a,k,b,type});
+  let a=rand(2,hard?12:6),k=rand(2,hard?8:5),b=a*k,type=rand(0,2),u=pick(['m','kg','円','個']);const obj=({m:['リボンの長さ','テープの長さ'],kg:['小さい箱の重さ','大きい箱の重さ'],円:['鉛筆の代金','ノートの代金'],個:['赤い玉の数','青い玉の数']})[u];let text,expression,answer;
+  if(type===0){text=obj[0]+'は'+a+u+'です。'+obj[1]+'はその'+k+'倍です。'+obj[1]+'は何'+u+'ですか。';expression=a+'*'+k;answer=b}
+  else if(type===1){text=obj[0]+'は'+a+u+'、'+obj[1]+'は'+b+u+'です。'+obj[1]+'は'+obj[0]+'の何倍ですか。';expression=b+':'+a;answer=k}
+  else{text=obj[1]+'は'+b+u+'で、'+obj[0]+'の'+k+'倍です。'+obj[0]+'は何'+u+'ですか。';expression=b+':'+k;answer=a}
+  set([eq()],{expression},text+' 答えを求める式を書きましょう。',[['「その'+k+'倍」に注目。もとにする量×倍。','「何倍」に注目。比べる量÷もとにする量。','「の'+k+'倍」に注目。比べる量÷倍。'][type], [a+'を'+k+'倍する。',b+'を'+a+'でわる。',b+'を'+k+'でわる。'][type],'式：'+display(expression)],'',numberLine(a,k),{a,k,b,type,focus:[type===0?'その'+k+'倍':type===1?'何倍':'の'+k+'倍']});
  }else{
-  let parallel=rand(0,1)===0,base=hard?rand(0,179):pick([0,30,45,60]),angles=[base,(base+(parallel?0:90))%180,(base+23)%180,(base+49)%180,(base+67)%180],names=['ア','イ','ウ','エ','オ'];for(let i=4;i>0;i--){let j=rand(0,i);[names[i],names[j]]=[names[j],names[i]]}
-  let body='';angles.forEach((angle,i)=>{let rad=angle*Math.PI/180,x=60+i*60,y=83,dx=Math.cos(rad)*28,dy=Math.sin(rad)*28;body+=line(x-27,y,x+27,y,'#c3cbd5',1)+line(x-dx,y-dy,x+dx,y+dy,'#224e78',3)+(angle===90?'<path d="M '+(x+12)+' '+y+' v12 h-12" fill="none" stroke="#cc742f" stroke-width="1.5"/>':angle?'<path d="M'+(x+15)+' '+y+' A15 15 0 0 1 '+(x+15*Math.cos(rad))+' '+(y+15*Math.sin(rad))+'" fill="none" stroke="#cc742f" stroke-width="1.5"/>':'')+txt(x,125,names[i])+txt(x,25,angle+'°')});
-  set([{id:'answer',label:'2本を選ぼう',type:'pair',options:names}],{answer:names.slice(0,2).sort().join('')},(parallel?'平行':'垂直')+'な直線を2本選びましょう。角度は水平線からの向きです。',[parallel?'向きが同じ2本を探そう。':'向きの差が90°の2本を探そう。','表示された角度を比べる。'+(parallel?'差が0°。':'差が90°。'),'答え '+names.slice(0,2).join('・')],svg(body,360,140),svg(body+angles.slice(0,2).map((angle,i)=>{const rad=angle*Math.PI/180,x=60+i*60,y=83,dx=Math.cos(rad)*28,dy=Math.sin(rad)*28;return line(x-dx,y-dy,x+dx,y+dy,'#d26b20',5)}).join('')+txt(180,138,parallel?'同じ向きの2本':'90°ちがう2本'),360,155),{angles,names,parallel});
+  const names=['ア','イ','ウ','エ'],base=pick([79,81,83,85,95,97,99,101]),delta=hard?2:3,pair=[rand(0,3)];pair.push(pick([0,1,2,3].filter(i=>i!==pair[0])));pair.sort((a,b)=>a-b);
+  const others=[base-delta,base+delta];if(rand(0,1))others.reverse();const angles=names.map((_,i)=>pair.includes(i)?base:others.shift()),flip=rand(0,1),sectors=angles.map((_,i)=>i===pair[0]?flip:i===pair[1]?1-flip:rand(0,1));
+  // Each visible label refers to its actual sector. All four labels are distinct.
+  const given=angles.map((v,i)=>sectors[i]?180-v:v),tilt=rand(-5,5)*Math.PI/180;
+  const cross=[Math.cos(tilt),Math.sin(tilt)],center=[180,95],plus=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l];
+  const draw=highlight=>{let body=line(...plus(center,cross,-170),...plus(center,cross,170),'#758aa1',2);
+   for(let i=0;i<4;i++){const p=plus(center,cross,-123+i*82),rad=tilt+angles[i]*Math.PI/180,v=[Math.cos(rad),Math.sin(rad)],u=sectors[i]?cross.map(x=>-x):cross,from=plus(p,u,18),to=plus(p,v,18),turn=Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]),bis=[u[0]+v[0],u[1]+v[1]],L=Math.hypot(...bis),label=plus(p,bis,34/L),end=plus(p,v,-71),color=highlight&&pair.includes(i)?'#d26b20':'#224e78';
+    body+=line(...plus(p,v,-62),...plus(p,v,62),color,3)+txt(end[0],end[1],names[i])+ '<path d="M '+from.join(' ')+' A 18 18 0 0 '+Number(turn>0)+' '+to.join(' ')+'" fill="none" stroke="#cc742f" stroke-width="1.5"/>'+txt(label[0],label[1]+4,given[i]+'°',color);
+   }return svg(body,360,185)};
+  const answer=pair.map(i=>names[i]).sort().join(''),v0=given[pair[0]],v1=given[pair[1]];
+  set([{id:'answer',label:'平行な2本を選ぼう',type:'pair',options:names}],{answer},'平行な直線を2本選びましょう。',['角度が書いてある場所に注目。同じ側の角にそろえて比べよう。となり合う角は合わせて180°だよ。',names.map((name,i)=>name+'：'+(sectors[i]?'180°－'+given[i]+'°＝':'')+angles[i]+'°').join('、')+'。同じ大きさの角を探そう。','答え '+pair.map(i=>names[i]).join('・')+'。'+v0+'°と'+v1+'°は合わせて180°。同じ側の角に直すと等しいよ。'],draw(false),draw(true),{angles,names,parallel:true,given,sectors,pair});
+
  }
  return p;
 }
