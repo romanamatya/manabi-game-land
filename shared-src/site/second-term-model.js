@@ -114,14 +114,14 @@ export function makeQuestion(prompt){
   const names=['ア','イ','ウ','エ'],base=pick([79,81,83,85,95,97,99,101]),delta=hard?2:3,pair=[rand(0,3)];pair.push(pick([0,1,2,3].filter(i=>i!==pair[0])));pair.sort((a,b)=>a-b);
   const others=[base-delta,base+delta];if(rand(0,1))others.reverse();const angles=names.map((_,i)=>pair.includes(i)?base:others.shift()),flip=rand(0,1),sectors=angles.map((_,i)=>i===pair[0]?flip:i===pair[1]?1-flip:rand(0,1));
   // Each visible label refers to its actual sector. All four labels are distinct.
-  const given=angles.map((v,i)=>sectors[i]?180-v:v),tilt=rand(-5,5)*Math.PI/180;
+  const opposite=angles.map(()=>rand(0,1)),given=angles.map((v,i)=>sectors[i]?180-v:v),tilt=rand(-5,5)*Math.PI/180;
   const cross=[Math.cos(tilt),Math.sin(tilt)],center=[180,95],plus=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l];
   const draw=highlight=>{let body=line(...plus(center,cross,-170),...plus(center,cross,170),'#758aa1',2);
-   for(let i=0;i<4;i++){const p=plus(center,cross,-123+i*82),rad=tilt+angles[i]*Math.PI/180,v=[Math.cos(rad),Math.sin(rad)],u=sectors[i]?cross.map(x=>-x):cross,from=plus(p,u,18),to=plus(p,v,18),turn=Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]),bis=[u[0]+v[0],u[1]+v[1]],L=Math.hypot(...bis),label=plus(p,bis,34/L),end=plus(p,v,-71),color=highlight&&pair.includes(i)?'#d26b20':'#224e78';
+   for(let i=0;i<4;i++){const p=plus(center,cross,-123+i*82),rad=tilt+angles[i]*Math.PI/180,v=[Math.cos(rad),Math.sin(rad)],u=(sectors[i]!==opposite[i])?cross.map(x=>-x):cross,w=opposite[i]?v.map(x=>-x):v,from=plus(p,u,18),to=plus(p,w,18),turn=Math.atan2(u[0]*w[1]-u[1]*w[0],u[0]*w[0]+u[1]*w[1]),bis=[u[0]+w[0],u[1]+w[1]],L=Math.hypot(...bis),label=plus(p,bis,34/L),end=plus(p,v,-71),color=highlight&&pair.includes(i)?'#d26b20':'#224e78';
     body+=line(...plus(p,v,-62),...plus(p,v,62),color,3)+txt(end[0],end[1],names[i])+ '<path d="M '+from.join(' ')+' A 18 18 0 0 '+Number(turn>0)+' '+to.join(' ')+'" fill="none" stroke="#cc742f" stroke-width="1.5"/>'+txt(label[0],label[1]+4,given[i]+'°',color);
    }return svg(body,360,185)};
   const answer=pair.map(i=>names[i]).sort().join(''),v0=given[pair[0]],v1=given[pair[1]];
-  set([{id:'answer',label:'平行な2本を選ぼう',type:'pair',options:names}],{answer},'平行な直線を2本選びましょう。',['角度が書いてある場所に注目。同じ側の角にそろえて比べよう。となり合う角は合わせて180°だよ。',names.map((name,i)=>name+'：'+(sectors[i]?'180°－'+given[i]+'°＝':'')+angles[i]+'°').join('、')+'。同じ大きさの角を探そう。','答え '+pair.map(i=>names[i]).join('・')+'。'+v0+'°と'+v1+'°は合わせて180°。同じ側の角に直すと等しいよ。'],draw(false),draw(true),{angles,names,parallel:true,given,sectors,pair});
+  set([{id:'answer',label:'平行な2本を選ぼう',type:'pair',options:names}],{answer},'平行な直線を2本選びましょう。',['角度が書いてある場所に注目。同じ位置の角にそろえて比べよう。向かい合う角は等しく、となり合う角は合わせて180°だよ。',names.map((name,i)=>name+'：'+(sectors[i]?'180°－'+given[i]+'°＝':'')+angles[i]+'°').join('、')+'。同じ大きさの角を探そう。','答え '+pair.map(i=>names[i]).join('・')+'。'+v0+'°と'+v1+'°は合わせて180°。同じ側の角に直すと等しいよ。'],draw(false),draw(true),{angles,names,parallel:true,given,sectors,opposite,pair});
 
  }
  return p;
@@ -138,4 +138,4 @@ export function grade(p,input){
  }
  return {status:bad.length?'wrong':'correct',bad};
 }
-export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,Math.max(0,misses-1));return {text:[...p.hints.slice(0,level+1),...(!hard&&misses===1?[p.kind===1?'先に計算する場所をもう一度確かめよう。':p.kind===2||p.kind===8?'図の1ますは 1/'+p.meta.d+'。青と色のついた部分を比べよう。':p.kind===3?'残す位から右へ1つ進んだ数字に注目しよう。':p.kind===4||p.kind===5?'図のアと向かい合う場所の数を読もう。':p.kind===6?'全部の '+p.meta.n+' と1つ分の '+p.meta.d+' を式に入れよう。':p.kind===7?'問題文の数を使い、かけ算やわり算を先にする場所を考えよう。':p.kind===9?'もとの量・比べる量・倍のどれを求めるか確かめよう。':p.kind===10?'2本の向きの角度を比べよう。':'商とあまりを分けて考えよう。']:[])],diagram:(!hard||misses>=2)?p.hintDiagram:''}}
+export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,Math.max(0,misses-1));return {text:[...p.hints.slice(0,level+1),...(!hard&&misses===1?[p.kind===1?'先に計算する場所をもう一度確かめよう。':p.kind===2||p.kind===8?'図の1ますは 1/'+p.meta.d+'。青と色のついた部分を比べよう。':p.kind===3?'残す位から右へ1つ進んだ数字に注目しよう。':p.kind===4||p.kind===5?'図のアと向かい合う場所の数を読もう。':p.kind===6?'全部の '+p.meta.n+' と1つ分の '+p.meta.d+' を式に入れよう。':p.kind===7?'問題文の数を使い、かけ算やわり算を先にする場所を考えよう。':p.kind===9?'もとの量・比べる量・倍のどれを求めるか確かめよう。':p.kind===10?'2本の向きの角度を比べよう。':'商とあまりを分けて考えよう。']:[])],diagram:(p.kind===10?misses>=3:[4,5].includes(p.kind)?misses>=2:(!hard||misses>=2))?p.hintDiagram:''}}
