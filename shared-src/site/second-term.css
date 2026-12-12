@@ -12,3 +12,13 @@
 .diagram svg{max-height:245px}.answer-row button{max-width:100%}
 @media(max-width:850px){.review-layout{grid-template-columns:90px minmax(0,1fr) 105px}.board{grid-template-columns:minmax(0,1fr) minmax(115px,28%);gap:6px;padding:6px}.keys button{font-size:14px}}
 @media(max-width:650px){.board{grid-template-columns:1fr}.memo{position:static}.memo canvas{width:65%;max-width:240px}}
+
+/* No long-press text menu or selection while writing on the memo. */
+.memo,.memo *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.memo canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+.fraction-token-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fraction-token-keys button{min-height:54px;font-size:20px}
+.options button{min-height:56px;min-width:86px;font-size:22px}
+
+#story mark{background:#fff0a5;color:inherit;border-radius:3px;padding:0 .08em;text-decoration:underline;text-decoration-color:#ce7116;text-underline-offset:3px}

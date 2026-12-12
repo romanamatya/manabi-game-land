@@ -71,12 +71,12 @@ async function flush(){
    while(true){
     const item=firstQueued();if(!item)break;
     if(item.game==='metalHeat'&&!globalThis.ManabiMetalHeatQuestions){
-     const {questionFromPrompt}=await import('./metal-heat-model.js?v=a940b489323d');
+     const {questionFromPrompt}=await import('./metal-heat-model.js?v=e37f5e75c0df');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
-    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=a940b489323d');}
+    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=e37f5e75c0df');}
     if(item.game==='changePatterns'&&item.prompt?.stage!==undefined&&!globalThis.ManabiChangePatternsQuestions){
-     const module=await import('./change-patterns-model.js?v=a940b489323d');
+     const module=await import('./change-patterns-model.js?v=e37f5e75c0df');
      globalThis.ManabiChangePatternsQuestions=module;
     }
     const policy=item.policy||await campaignPolicy(item.game,item.answeredAt||0);
