@@ -1,4 +1,4 @@
-import { GAME, labels, steps, createDeck, changeChoices, gradeStage, stageHint } from './change-patterns-model.js?v=89472459ac3c';
+import { GAME, labels, steps, createDeck, changeChoices, gradeStage, stageHint } from './change-patterns-model.js?v=a940b489323d';
 
 globalThis.ManabiChangePatternsQuestions = {gradeStage};
 

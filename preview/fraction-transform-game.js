@@ -1,4 +1,4 @@
-import { GAME, createDeck } from './fraction-transform-model.js?v=89472459ac3c';
-import { startFractionGame } from './fraction-round.js?v=89472459ac3c';
+import { GAME, createDeck } from './fraction-transform-model.js?v=a940b489323d';
+import { startFractionGame } from './fraction-round.js?v=a940b489323d';
 
 startFractionGame(GAME, createDeck, { celebrate: true });
