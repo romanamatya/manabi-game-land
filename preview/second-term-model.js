@@ -16,7 +16,7 @@ function longDivision(n,d){
  let digits=String(n).split('').map(Number),r=0,rows=[],start=false;
  for(let i=0;i<digits.length;i++){let v=r*10+digits[i],q=Math.floor(v/d);r=v%d;if(q||start||i===digits.length-1){start=true;rows.push({i,v,q,product:q*d,r});}}
  const x=248,step=25,left=x-step*digits.length+10, h=72+rows.length*66;
- const aligned=(x,y,n,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="end" font-size="18" font-family="monospace" fill="'+c+'">'+n+'</text>';
+ const aligned=(x,y,n,c)=>[...String(n)].map((digit,i,a)=>'<text x="'+(x-step*(a.length-1-i))+'" y="'+y+'" text-anchor="end" font-size="18" font-family="monospace" fill="'+c+'">'+digit+'</text>').join('');
  return svg(aligned(left-8,42,d,'#172b49')+line(left,20,left,h-11)+line(left,20,x+8,20)+digits.map((digit,i)=>aligned(x-step*(digits.length-1-i),42,digit,'#172b49')).join('')+rows.map((r,j)=>{let xx=x-step*(digits.length-1-r.i),y=64+66*j;return (j?aligned(xx,y-22,r.v,'#172b49'):'')+aligned(xx,y,r.product,'#1464ba')+line(xx-54,y+4,xx+2,y+4)+aligned(xx,y+25,r.r,'#ad4b21')+txt(302,y,r.q+' × '+d)+(j<rows.length-1?txt(326,y+26,'↓'):'');}).join(''),360,h);
 }
 function polygon(a,b,angle,rotation,labels,ask,known,unit,highlight=false,rh=false){
@@ -39,7 +39,7 @@ export function parseExpression(raw,fractionDen=null){
  function expr(){let a=term();while(['+','-'].includes(tokens[i])){const op=tokens[i++];a=[op,a,term()]}return a}
  try{const x=expr();return i===tokens.length?x:null}catch{return null}
 }
-function canon(n){if(n[0]==='n')return n.join('/');if(['+','*'].includes(n[0])){let parts=[];const visit=x=>x[0]===n[0]?(visit(x[1]),visit(x[2])):parts.push(canon(x));visit(n);return n[0]+'('+parts.sort().join(',')+')'}return n[0]+'('+canon(n[1])+','+canon(n[2])+')'}
+function canon(n){if(n[0]==='n')return n.join('/');if(['+','-'].includes(n[0])){const parts=[];const walk=(x,sign)=>x[0]==='+'?(walk(x[1],sign),walk(x[2],sign)):x[0]==='-'?(walk(x[1],sign),walk(x[2],-sign)):parts.push((sign===1?'+':'-')+canon(x));walk(n,1);return 'sum('+parts.sort().join(',')+')'}if(n[0]==='*'){const parts=[];const visit=x=>x[0]==='*'?(visit(x[1]),visit(x[2])):parts.push(canon(x));visit(n);return '*('+parts.sort().join(',')+')'}return n[0]+'('+canon(n[1])+','+canon(n[2])+')'}
 const normal=(s,d)=>{const p=parseExpression(s,d);return p?canon(p):null};
 const valueFrac=(s,d)=>{let m=/^(?:(\d+)と)?(\d+)\/(\d+)$/.exec(s);if(!m)return /^\d+$/.test(s)?+s*d:null;if(+m[3]!==d||+m[2]===0||m[1]&&(+m[1]===0||+m[2]>=d))return null;return (+m[1]||0)*d+ +m[2]};
 export function makeQuestion(prompt){
@@ -56,7 +56,7 @@ export function makeQuestion(prompt){
  }else if(kind===1){
   const a=rand(hard?100:40,hard?450:180),b=rand(2,9),c=rand(2,hard?18:9),d=rand(2,9),x=rand(1,4),m=rand(2,9);
   const variants=[[a+'-('+b*c+'+'+d+')',a-b*c-d,'（ ）の中 '+b*c+'＋'+d+' を先に'],[a+'+'+b*c+':'+b,a+c,b*c+'÷'+b+' を先に'],[b*c+':'+b+'+'+d+'*'+m,c+d*m,'÷ と × を先に'],[a+'-('+b*c+':'+b+'+'+d+'*'+x+')',a-c-d*x,'かっこの中の ÷ と × を先に']];
-  const [expression,answer,first]=pick(variants.filter(v=>v[1]>=0));set([num('answer')],{answer},display(expression),['（ ）→ ×・÷ → ＋・－ の順。同じ順は左から。',first+' 計算しよう。',display(expression)+'＝'+answer],'','',{expression,answer});
+  const [expression,answer,first]=pick(variants.filter(v=>v[1]>=0));set([num('answer')],{answer},display(expression),['（ ）→ ×・÷ → ＋・－ の順。同じ順は左から。'+first+'。',first+' 計算しよう。',display(expression)+'＝'+answer],'','',{expression,answer});
  }else if(kind===2||kind===8){
   const d=rand(2,9),add=rand(0,1)===0;let a=hard?rand(d,3*d):rand(1,2*d),b=hard?rand(1,2*d):rand(1,d-1);
   if(a%d===0&&b%d===0)b=1;if(!add&&a<b)[a,b]=[b,a];const n=add?a+b:a-b,op=add?'+':'-',A=f(a,d,hard?rand(0,1):1),B=f(b,d,1),expression=A+op+B;
@@ -104,4 +104,4 @@ export function grade(p,input){
  }
  return {status:bad.length?'wrong':'correct',bad};
 }
-export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,hard?misses-1:misses);return {text:p.hints.slice(0,level+1+(hard?0:level===0?1:0)),diagram:(!hard||level>=1)?p.hintDiagram:''}}
+export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,hard?misses-1:misses);return {text:p.hints.slice(0,level+1),diagram:(!hard||level>=1)?p.hintDiagram:''}}
