@@ -76,7 +76,7 @@ export function makeQuestion(prompt){
  }else if(kind===1){
   const a=rand(hard?60:30,hard?100:60),b=rand(2,9),c=rand(2,hard?6:4),d=rand(2,9),x=rand(1,4),m=rand(2,9);
   const variants=[[a+'-('+b*c+'+'+d+')',a-b*c-d,'（ ）の中 '+b*c+'＋'+d+' を先に'],[a+'+'+b*c+':'+b,a+c,b*c+'÷'+b+' を先に'],[b*c+':'+b+'+'+d+'*'+m,c+d*m,'÷ と × を先に'],[a+'-('+b*c+':'+b+'+'+d+'*'+x+')',a-c-d*x,'かっこの中の ÷ と × を先に']];
-  const [expression,answer,first]=pick(variants.filter(v=>v[1]>=0));set([num('answer')],{answer},display(expression),['（ ）→ ×・÷ → ＋・－ の順。同じ順は左から。'+first+'。',first+' 計算しよう。',display(expression)+'＝'+answer],'','',{expression,answer});
+  const [expression,answer,first]=pick(variants.filter(v=>v[1]>=0));const index=variants.findIndex(v=>v[0]===expression),intermediate=[a+'－'+(b*c+d),a+'＋'+c,c+'＋'+(d*m),a+'－('+c+'＋'+(d*x)+')'][index];set([num('answer')],{answer},display(expression),['（ ）→ ×・÷ → ＋・－ の順。同じ順は左から。'+first+'。','先に計算すると '+intermediate+' になるよ。続きの計算をしよう。',display(expression)+'＝'+answer],'','',{expression,answer});
  }else if(kind===2||kind===8){
   const d=rand(3,9),add=rand(0,1)===0;let a=hard?rand(d+1,2*d-1):rand(1,d-1),b=hard?rand(1,2*d-1):rand(1,d-1);
   if(a%d===0&&b%d===0)b=1;if(!add&&a<b)[a,b]=[b,a];const n=add?a+b:a-b,op=add?'+':'-',A=f(a,d,hard?rand(0,1):1),B=f(b,d,1),expression=A+op+B;
@@ -119,4 +119,4 @@ export function grade(p,input){
  }
  return {status:bad.length?'wrong':'correct',bad};
 }
-export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,Math.max(0,misses-1));return {text:[...p.hints.slice(0,level+1),...(!hard&&misses===1?['入力した答えを、図・問題の数と見くらべよう。']:[])],diagram:(!hard||misses>=2)?p.hintDiagram:''}}
+export function hint(p,misses=0,hard=p.prompt.hard){if(hard&&!misses)return null;let level=Math.min(2,Math.max(0,misses-1));return {text:[...p.hints.slice(0,level+1),...(!hard&&misses===1?[p.kind===1?'先に計算する場所をもう一度確かめよう。':p.kind===2||p.kind===8?'図の1ますは 1/'+p.meta.d+'。青と色のついた部分を比べよう。':p.kind===3?'残す位から右へ1つ進んだ数字に注目しよう。':p.kind===4||p.kind===5?'図のアと向かい合う場所の数を読もう。':p.kind===6?'全部の '+p.meta.n+' と1つ分の '+p.meta.d+' を式に入れよう。':p.kind===7?'問題文の数を使い、かけ算やわり算を先にする場所を考えよう。':p.kind===9?'もとの量・比べる量・倍のどれを求めるか確かめよう。':p.kind===10?'2本の向きの角度を比べよう。':'商とあまりを分けて考えよう。']:[])],diagram:(!hard||misses>=2)?p.hintDiagram:''}}

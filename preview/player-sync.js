@@ -1,6 +1,6 @@
-import './spark-config.js?v=ecc9f43692c5';
-import {browserClient} from './player-sync-api.js?v=ecc9f43692c5';
-import {capture,read,zero,number,localBalances,union,GAMES,error,observeBalances} from './player-sync-model.js?v=ecc9f43692c5';
+import './spark-config.js?v=a940b489323d';
+import {browserClient} from './player-sync-api.js?v=a940b489323d';
+import {capture,read,zero,number,localBalances,union,GAMES,error,observeBalances} from './player-sync-model.js?v=a940b489323d';
 const META='mgl_sync_v2',BACKUP='mgl_sync_original_v2';
 const watched=new Set(['mgl_nickname','mgl_economy_v1','mgl_profile','mgl_best','mq_pref_name','mq_pref_place',...GAMES.map(g=>'mgl_'+g),'mgl_limited_icons_v1','mgl_limited_frames_v1']);
 export async function start(){
