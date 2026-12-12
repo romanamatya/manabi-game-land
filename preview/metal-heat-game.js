@@ -1,5 +1,5 @@
-import { GAME, createDeck, questionFromPrompt } from './metal-heat-model.js?v=89472459ac3c';
-import { startFractionGame } from './fraction-round.js?v=89472459ac3c';
+import { GAME, createDeck, questionFromPrompt } from './metal-heat-model.js?v=ecc9f43692c5';
+import { startFractionGame } from './fraction-round.js?v=ecc9f43692c5';
 
 const shapeNames={rod:'金ぞくのぼう',plate:'金ぞくの板'};
 const board = shape => shape === 'rod'

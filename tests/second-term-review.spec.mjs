@@ -12,14 +12,14 @@ const keyMap={'+':'＋','-':'－','*':'×',':':'÷','(':'（',')':'）'};
 async function fill(page,p,override={}){
  for(const f of p.fields){let v=String(override[f.id]??p.answers[f.id]);if(f.type==='choice'||f.type==='pair'){for(const c of f.type==='pair'?[...v]:[v])await click(page,'[data-choice="'+c+'"]');continue}
  const parts=f.type==='fraction'? (v.includes('/')?((v.includes('と')?[v.split('と')[0],...v.split('と')[1].split('/')]:['',...v.split('/')]).map((x,i)=>[f.id+['-w','-n','-d'][i],x])):[[f.id+'-w',v]]):[[f.id,v]];
- for(const [id,value] of parts){if(!value)continue;await click(page,'[data-field="'+id+'"]');await click(page,'#clear');for(const c of value)if(c!==' ')await click(page,'[data-key="'+(keyMap[c]||c)+'"]')}
+ for(const [id,value] of parts){if(!value)continue;if(p.meta.practice&&!(await page.locator('[data-field="'+id+'"]').count()))continue;await click(page,'[data-field="'+id+'"]');await click(page,'#clear');for(const c of value)if(c!==' ')await click(page,'[data-key="'+(keyMap[c]||c)+'"]');if(p.meta.practice&&f.id!==p.fields.at(-1).id&&override[f.id]===undefined)await click(page,'#submit')}
  }
 }
 for(const [i,game] of IDS.entries())test('11 categories, hints, scoring, memo and cycle '+game,async({page},info)=>{
  await setup(page,game);await page.goto(base+'games/'+game+'.html?review=1');await expect(page.locator('#playing')).toBeVisible();
  await expect(page.locator('#titles li')).toHaveCount(5);
  const boxes=await Promise.all(['.record-panel','.board','.titles'].map(s=>page.locator(s).boundingBox()));expect(boxes[0].x+boxes[0].width).toBeLessThan(boxes[1].x);expect(boxes[1].x+boxes[1].width).toBeLessThan(boxes[2].x);
- const deck=createDeck(!!i,()=>0);for(let n=0;n<11;n++){const p=deck.next();await expect(page.locator('#topic')).toContainText((n+1)+' / 11');if(i)await expect(page.locator('#hint')).toBeHidden();else await expect(page.locator('#hint')).toBeVisible();await page.screenshot({path:info.outputPath('q-'+(n+1)+'.png'),fullPage:true});if(n===0){const memo=page.locator('#memo');await memo.scrollIntoViewIfNeeded();await memo.evaluate(c=>{const r=c.getBoundingClientRect();for(const [type,x,y] of [['pointerdown',20,20],['pointermove',70,60],['pointerup',70,60]])c.dispatchEvent(new PointerEvent(type,{pointerId:1,button:0,clientX:r.x+x,clientY:r.y+y,bubbles:true}));});expect(await memo.evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).some((v,i)=>i%4===3&&v>0))).toBe(true);await click(page,'#submit');await expect(page.locator('#streak')).toHaveText('0');await fill(page,p,{q:'999'});await click(page,'#submit');await page.clock.fastForward(500);await expect(page.locator('#hint')).toBeVisible();await expect(page.locator('#points')).toHaveText('0');expect(await memo.evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).some((v,i)=>i%4===3&&v>0))).toBe(true);await page.screenshot({path:info.outputPath('hint.png'),fullPage:true})}await fill(page,p);await page.locator('#submit').evaluate(b=>{b.click();b.click()});await expect(page.locator('#points')).toHaveText(String(n+1));await page.clock.fastForward(1600)}
+ const deck=createDeck(!!i,()=>0);for(let n=0;n<11;n++){const p=deck.next();await expect(page.locator('#topic')).toContainText((n+1)+' / 11');if(i)await expect(page.locator('#hint')).toBeHidden();else await expect(page.locator('#hint')).toBeVisible();await page.screenshot({path:info.outputPath('q-'+(n+1)+'.png'),fullPage:true});if(n===0){const memo=page.locator('#memo');await memo.scrollIntoViewIfNeeded();await memo.evaluate(c=>{const r=c.getBoundingClientRect();for(const [type,x,y] of [['pointerdown',20,20],['pointermove',70,60],['pointerup',70,60]])c.dispatchEvent(new PointerEvent(type,{pointerId:1,button:0,clientX:r.x+x,clientY:r.y+y,bubbles:true}));});expect(await memo.evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).some((v,i)=>i%4===3&&v>0))).toBe(true);await click(page,'#submit');await expect(page.locator('#streak')).toHaveText('0');await fill(page,p.meta.practice?{...p,fields:[p.fields[0]],meta:{...p.meta,practice:false}}:p,{[p.fields[0].id]:'999'});await click(page,'#submit');await page.clock.fastForward(500);await expect(page.locator('#hint')).toBeVisible();await expect(page.locator('#points')).toHaveText('0');expect(await memo.evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data).some((v,i)=>i%4===3&&v>0))).toBe(true);await page.screenshot({path:info.outputPath('hint.png'),fullPage:true})}await fill(page,p);await page.locator('#submit').evaluate(b=>{b.click();b.click()});await expect(page.locator('#points')).toHaveText(String(n+1));await page.clock.fastForward(1600)}
  await expect(page.locator('#topic')).toContainText('1 / 11');await expect(page.locator('#best')).toHaveText('11');
 });
 for(const [i,game] of IDS.entries())test('25 reward unlock and exclusive purchase '+game,async({page},info)=>{
@@ -33,4 +33,27 @@ test('both rewards hidden without unlock, direct purchase rejected, unit availab
 });
 test('independent cap, campaign and clock',async({page})=>{
  await setup(page,IDS[0],25,0,{campaign:true});await page.goto(base+'games/'+IDS[0]+'.html?review=1');await click(page,'#challenge-menu');await click(page,'#challenge-start');await fill(page,createDeck(false,()=>0).next());await click(page,'#submit');await expect(page.locator('#points')).toHaveText('2');await page.clock.fastForward(120000);await expect(page.locator('#gate-title')).toContainText('終了');
+});
+
+for(const [i,game] of IDS.entries())test('three progressive hints in every category and one title animation per threshold '+game,async({page},info)=>{
+ await setup(page,game);await page.goto(base+'games/'+game+'.html?review=1');
+ await page.evaluate(()=>{window.titleShows=[];const observer=new MutationObserver(records=>{for(const r of records)for(const e of r.addedNodes)if(e.nodeType===1&&e.classList.contains('mgl-celebration__title-card'))window.titleShows.push(e.querySelector('h2').textContent)});observer.observe(document.querySelector('.mgl-celebration'),{childList:true});});
+ const deck=createDeck(!!i,()=>0);
+ async function quick(p,wrong=false){
+  const fields=p.meta.practice?p.fields.filter(f=>true):p.fields;
+  for(const f of fields){const v=String(wrong?(f.type==='pair'?f.options.filter(c=>!p.answers[f.id].includes(c)).slice(0,2).join(''):f.type==='expression'?'1＋0':f.type==='fraction'?'999':'999'):p.answers[f.id]);
+   const parts=f.type==='fraction'?(v.includes('/')?[['answer-n',v.split('/')[0]],['answer-d',v.split('/')[1]]]:[['answer-w',v]]):[[f.id,v]];
+   const exists=await page.locator('[data-field="'+f.id+'"]').count();
+   if(p.meta.practice&&!exists)continue;
+   await page.evaluate(({f,v,parts,keyMap})=>{const click=s=>document.querySelector(s)?.click();if(f.type==='pair'||f.type==='choice'){document.querySelectorAll('[data-choice][aria-pressed=true]').forEach(b=>b.click());for(const c of f.type==='pair'?[...v]:[v])click('[data-choice="'+c+'"]');return}if(f.type==='fraction')for(const id of ['answer-w','answer-n','answer-d']){click('[data-field="'+id+'"]');click('#clear')}for(const [id,val] of parts){click('[data-field="'+id+'"]');click('#clear');for(const c of val)if(c!==' ')click('[data-key="'+(keyMap[c]||c)+'"]')}},{f,v,parts,keyMap});
+   if(p.meta.practice){if(wrong)return;if(f.id!==p.fields.at(-1).id)await click(page,'#submit')}
+  }
+ }
+ for(let n=0;n<11;n++){const p=deck.next();await expect(page.locator('#topic')).toContainText((p.kind+1)+' / 11');for(let j=1;j<=3;j++){await quick(p,true);await click(page,'#submit');await page.clock.fastForward(500);await expect(page.locator('#hint')).toBeVisible();await expect(page.locator('#hint-text p')).toHaveCount(p.meta.practice?j+1:j+(i===0&&j===1?1:0));}
+  await page.screenshot({path:info.outputPath('hint3-'+(n+1)+'.png'),fullPage:true});await quick(p);await click(page,'#submit');await page.clock.runFor(1700);await expect(page.locator('#points')).toHaveText(String(n+1));
+ }
+ // Wrong answers reset streak, so no title should have fired in the preceding cycle.
+ expect(await page.evaluate(()=>titleShows.length)).toBe(0);
+ for(let n=0;n<25;n++){const p=deck.next();await expect(page.locator('#topic')).toContainText((p.kind+1)+' / 11');await quick(p);await click(page,'#submit');await page.clock.runFor(1800);if(await page.locator('#unlock-dialog').isVisible())await click(page,'#unlock-continue')}
+ expect(await page.evaluate(()=>titleShows.length)).toBe(5);
 });

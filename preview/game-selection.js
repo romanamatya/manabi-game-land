@@ -1,5 +1,5 @@
-import {bindGameAvailability,renderGameState} from './game-selection-model.js?v=89472459ac3c';
-import {openLineQuizRanking} from './line-quiz-online.js?v=89472459ac3c';
+import {bindGameAvailability,renderGameState} from './game-selection-model.js?v=ecc9f43692c5';
+import {openLineQuizRanking} from './line-quiz-online.js?v=ecc9f43692c5';
 const initialized=new WeakSet();
 function addMissingAlphabetCard(){
  const config=window.MANABI_BACKEND_CONFIG;

@@ -2,18 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {makeQuestion,createDeck,grade,hint,parseExpression,IDS} from '../shared-src/site/second-term-model.js';
+import {makeQuestion,createDeck,grade,hint,parseExpression,divisionSteps,IDS} from '../shared-src/site/second-term-model.js';
 const fields=p=>Object.fromEntries(p.fields.map(f=>[f.id,String(p.answers[f.id])]));
 for(const hard of [false,true])for(let kind=0;kind<11;kind++)test((hard?'hard':'learn')+' category '+(kind+1)+' — 1000 questions',()=>{
  const unique=new Set();
  for(let i=0;i<1000;i++){
   const p=makeQuestion({kind,hard,seed:Math.imul(i+1,2654435761)>>>0}),a=fields(p),m=p.meta;unique.add(p.text+p.diagram);assert.equal(grade(p,a).status,'correct',p.text);assert.equal(grade(p,{}).status,'incomplete');assert.equal(!hint(p,0),hard);for(let j=1;j<=3;j++)assert.ok(hint(p,j).text.length);
-  if(kind===0||kind===6){assert.equal(m.n,m.d*m.q+m.r);assert.ok(m.r>=0&&m.r<m.d&&m.d>=10&&m.d<=99&&m.n<=999)}
-  if(kind===2||kind===8){assert.equal(m.n,m.add?m.a+m.b:m.a-m.b);assert.ok(m.n>=0&&m.d>=2&&m.d<=9);if(m.n%m.d){assert.equal(grade(p,{...a,answer:m.n+'/'+(m.d+1)}).status,'wrong');if(m.n>m.d)assert.equal(grade(p,{...a,answer:Math.floor(m.n/m.d)+'と'+m.n%m.d+'/'+m.d}).status,'correct')}}
+  if(kind===0||kind===6){assert.equal(m.n,m.d*m.q+m.r);assert.ok(m.r>=0&&m.r<m.d&&m.d>=11&&m.d<=30&&m.n<=459);if(kind===0&&!hard){assert.equal(p.fields.length,m.steps.length);for(const v of m.steps)assert.equal(v.v,v.product+v.r)}}
+  if(kind===2||kind===8){assert.equal(m.n,m.add?m.a+m.b:m.a-m.b);assert.ok(m.n>=0&&m.d>=2&&m.d<=9);if(kind===2&&m.n%m.d){assert.equal(grade(p,{...a,answer:m.n+'/'+(m.d+1)}).status,'wrong');if(m.n>m.d)assert.equal(grade(p,{...a,answer:Math.floor(m.n/m.d)+'と'+m.n%m.d+'/'+m.d}).status,'correct')}}
   if(kind===3)assert.equal(+a.answer,Math.round(m.n/m.place)*m.place);
-  if(kind===4||kind===5){assert.ok(m.angle>0&&m.angle<180);if(kind===5)assert.equal(m.a,m.b);assert.ok(p.diagram.includes('polygon'))}
-  if(kind===7||kind===9){assert.ok(parseExpression(a.expression));assert.equal(grade(p,{...a,expression:a.answer}).status,'wrong');assert.equal(grade(p,{...a,expression:'('+a.expression+')'}).status,'correct')}
-  if(kind===9)assert.equal(m.b,m.a*m.k);
+  if(kind===4||kind===5){assert.ok(m.angle>0&&m.angle<180);if(kind===5){assert.equal(m.a,m.b);assert.equal(m.ask,'angle')}assert.equal(+a.answer,m.ask==='angle'?(m.known%2?180-m.angle:m.angle):(m.known%2?m.b:m.a));assert.ok(p.diagram.includes('ア'));assert.ok(p.diagram.includes('polygon'))}
+  if(kind===7||kind===9){assert.ok(parseExpression(a.expression));assert.equal(grade(p,{...a,expression:String(p.meta.answer??p.meta.b)}).status,'wrong');assert.equal(grade(p,{...a,expression:'('+a.expression+')'}).status,'correct')}
+  if(kind===9)assert.equal(m.b,m.a*m.k);if([6,7,8,9].includes(kind)){assert.equal(p.fields.length,1);assert.equal(p.fields[0].type,'expression');assert.equal(grade(p,{expression:'1+0'}).status,'wrong')}
   if(kind===10){const pairs=[];for(let j=0;j<5;j++)for(let k=j+1;k<5;k++)if(Math.abs(m.angles[j]-m.angles[k])===(m.parallel?0:90))pairs.push([m.names[j],m.names[k]].sort().join(''));assert.deepEqual(pairs,[p.answers.answer])}
  }assert.ok(unique.size>20);
 });
@@ -25,4 +25,6 @@ test('economy: verify canonical responses, independent caps, restricted price an
  assert.equal(wallet.balances.math,100);wallet.balances.math=1500;const a=core.catalog.find(i=>i.id==='manabi-dragon'),b=core.catalog.find(i=>i.id==='math-dragon');assert.equal(core.achievementEligible(a,{best:24}),false);assert.equal(core.achievementEligible(a,{best:25}),true);assert.throws(()=>core.purchase(wallet,a,'math',false));assert.throws(()=>core.purchase(wallet,{...a,price:1},'math',true));assert.throws(()=>core.purchase(wallet,a,'english',true));wallet=core.purchase(wallet,a,'math',true);assert.equal(wallet.balances.math,1000);assert.throws(()=>core.purchase(wallet,a,'math',true));wallet=core.purchase(wallet,b,'math',true);assert.equal(wallet.balances.math,0);
 });
 
-test('story subtraction accepts sequential subtraction but not an accidental equal value',()=>{for(let seed=0;seed<10000;seed+=101){const p=makeQuestion({kind:7,hard:true,seed});const expr=p.answers.expression;const m=/^(\d+)-\((\d+\*\d+)\+(\d+)\)$/.exec(expr);if(m){assert.equal(grade(p,{...fields(p),expression:m[1]+'-'+m[2]+'-'+m[3]}).status,'correct');assert.equal(grade(p,{...fields(p),expression:p.answers.answer.toString()+'+0'}).status,'wrong');return}}assert.fail('no subtraction scenario')});
+test('story subtraction accepts sequential subtraction but not an accidental equal value',()=>{for(let seed=0;seed<10000;seed+=101){const p=makeQuestion({kind:7,hard:true,seed});const expr=p.answers.expression;const m=/^(\d+)-\((\d+\*\d+)\+(\d+)\)$/.exec(expr);if(m){assert.equal(grade(p,{...fields(p),expression:m[1]+'-'+m[2]+'-'+m[3]}).status,'correct');assert.equal(grade(p,{...fields(p),expression:p.meta.answer.toString()+'+0'}).status,'wrong');return}}assert.fail('no subtraction scenario')});
+
+test('long division steps including zero quotient digit and remainder',()=>{for(const [n,d,expected] of [[132,12,[1,12,1,1,12,0]],[125,12,[1,12,0,0,0,5]],[85,20,[4,80,5]],[256,24,[1,24,1,0,0,16]]])assert.deepEqual(divisionSteps(n,d).map(s=>s.answer),expected)});
