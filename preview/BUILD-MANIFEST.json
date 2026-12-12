@@ -1,5 +1,5 @@
 {
-  "buildId": "272b86ec7093",
+  "buildId": "6c728be60490",
   "environment": "preview",
   "projectId": "manabi-game-landcheck",
   "runtimeBlocked": false,
@@ -102,7 +102,7 @@
     {
       "path": "admin.html",
       "sourceSHA256": "dc4a83b743855364e9b8407afce07103869a963ac43b9283061eed8e24c77348",
-      "outputSHA256": "bf9f8f16e181fdf571b05c7fefc887cfa5885df5e894eaa0ed6532f42703c118"
+      "outputSHA256": "383462e631758801061744877961c9a622b78728fe9e5f02ae77e87933607c04"
     },
     {
       "path": "alphabet-audio.js",
@@ -123,6 +123,16 @@
       "path": "assets/avatars/genki-kun.png",
       "sourceSHA256": "58fa5d2848f3b9d47c891a59c4a1bf5d8ced607afbf5731a2b99b46dd56ae6f5",
       "outputSHA256": "58fa5d2848f3b9d47c891a59c4a1bf5d8ced607afbf5731a2b99b46dd56ae6f5"
+    },
+    {
+      "path": "assets/avatars/manabi_dragon.png",
+      "sourceSHA256": "e94a1a387765c53374a95a775d1f7f8dbd2fbf17a6fe9b5cd43a010f6e6c7353",
+      "outputSHA256": "e94a1a387765c53374a95a775d1f7f8dbd2fbf17a6fe9b5cd43a010f6e6c7353"
+    },
+    {
+      "path": "assets/avatars/math_dragon.png",
+      "sourceSHA256": "99d148332a23b5c096848649e10cbc20c54d5edfb40cfcce0c1e06b43775c61e",
+      "outputSHA256": "99d148332a23b5c096848649e10cbc20c54d5edfb40cfcce0c1e06b43775c61e"
     },
     {
       "path": "assets/calculation-titles/multiplicationProperties-05.png",
@@ -455,6 +465,56 @@
       "outputSHA256": "341a91fe3206eeacaaebdb923f3aec31972f6d25e85f89aec8af3d0b4f637534"
     },
     {
+      "path": "assets/second-term-titles/hard-10.png",
+      "sourceSHA256": "cedb06465e5396b5c5477567f1ac199f0fc7a47344062f1942710e863f54dd62",
+      "outputSHA256": "cedb06465e5396b5c5477567f1ac199f0fc7a47344062f1942710e863f54dd62"
+    },
+    {
+      "path": "assets/second-term-titles/hard-15.png",
+      "sourceSHA256": "b7e6897a4b4f82644fdcd2d28fc82b0a27d56c3c2c6dcb4876333aea6186a969",
+      "outputSHA256": "b7e6897a4b4f82644fdcd2d28fc82b0a27d56c3c2c6dcb4876333aea6186a969"
+    },
+    {
+      "path": "assets/second-term-titles/hard-25.png",
+      "sourceSHA256": "dad11e173b50501845bec9bdd777bee4d1ed5a89b4885e005b5d602fc2c8ab8c",
+      "outputSHA256": "dad11e173b50501845bec9bdd777bee4d1ed5a89b4885e005b5d602fc2c8ab8c"
+    },
+    {
+      "path": "assets/second-term-titles/hard-3.png",
+      "sourceSHA256": "4e3e21538f5cc1359c5e2fbd5ee5db9240170e76268ca7d17612eaf793f33531",
+      "outputSHA256": "4e3e21538f5cc1359c5e2fbd5ee5db9240170e76268ca7d17612eaf793f33531"
+    },
+    {
+      "path": "assets/second-term-titles/hard-5.png",
+      "sourceSHA256": "6ddc0bda09e40c6ac2898d6215d6ec61c7832e025b29e73b79f91414d15720c5",
+      "outputSHA256": "6ddc0bda09e40c6ac2898d6215d6ec61c7832e025b29e73b79f91414d15720c5"
+    },
+    {
+      "path": "assets/second-term-titles/learn-10.png",
+      "sourceSHA256": "eb8c24d1d027785264f77d755e90002ea06db2ffdc3fe903be4afd9103f14437",
+      "outputSHA256": "eb8c24d1d027785264f77d755e90002ea06db2ffdc3fe903be4afd9103f14437"
+    },
+    {
+      "path": "assets/second-term-titles/learn-15.png",
+      "sourceSHA256": "4673d7ebe8e1bbec8b3ed18a201a5d98fe538c0320152a332b2b64f43cd38756",
+      "outputSHA256": "4673d7ebe8e1bbec8b3ed18a201a5d98fe538c0320152a332b2b64f43cd38756"
+    },
+    {
+      "path": "assets/second-term-titles/learn-25.png",
+      "sourceSHA256": "3ae58bdc6ebd213ec97de924fb0a45fa40c88ce3fe39f9df90ba359d10964f68",
+      "outputSHA256": "3ae58bdc6ebd213ec97de924fb0a45fa40c88ce3fe39f9df90ba359d10964f68"
+    },
+    {
+      "path": "assets/second-term-titles/learn-3.png",
+      "sourceSHA256": "1b4878d8d73f9c3147b59bfa84eb8846b5f1a3b385180b895d29cc08ee2c17a9",
+      "outputSHA256": "1b4878d8d73f9c3147b59bfa84eb8846b5f1a3b385180b895d29cc08ee2c17a9"
+    },
+    {
+      "path": "assets/second-term-titles/learn-5.png",
+      "sourceSHA256": "48e9780232bcf589e68c156e3a7001cf127a1787389f61b1a17121f867afbc89",
+      "outputSHA256": "48e9780232bcf589e68c156e3a7001cf127a1787389f61b1a17121f867afbc89"
+    },
+    {
       "path": "assets/shikakke-titles/01_tankentai_1254.png",
       "sourceSHA256": "9a4dc1f364255b5c1fedb21399d43dbdfebc104709af48cf508e7dd84900acf8",
       "outputSHA256": "9a4dc1f364255b5c1fedb21399d43dbdfebc104709af48cf508e7dd84900acf8"
@@ -592,12 +652,12 @@
     {
       "path": "challenge-ranking.js",
       "sourceSHA256": "46280bfbc217715e39cd126890b505f3bdf0be14d007abda351a257be328fb98",
-      "outputSHA256": "252796fd9511e66e82b546d0027f7a76be8ea69458abae887890fab8b747777c"
+      "outputSHA256": "129a201359ee226260a774a466e3aedfacfb53aa7a1aaff4affdda5ffd15eee8"
     },
     {
       "path": "challenge120-core.js",
-      "sourceSHA256": "4119d792fe2be24717d9173e87d8a71f06aebb03599033949299271b073f6e59",
-      "outputSHA256": "4119d792fe2be24717d9173e87d8a71f06aebb03599033949299271b073f6e59"
+      "sourceSHA256": "dac02823000964ad988225e6d0b8a311e024b804347b6395ac9c5a6f222fdecc",
+      "outputSHA256": "dac02823000964ad988225e6d0b8a311e024b804347b6395ac9c5a6f222fdecc"
     },
     {
       "path": "challenge120-runtime.js",
@@ -622,7 +682,7 @@
     {
       "path": "change-patterns-game.js",
       "sourceSHA256": "37f72d53dc3cb932f1d9e7a54ca87d890cf479c9557926ee0005638114f63cee",
-      "outputSHA256": "091f0056be1e7bad31a9d705167c172c53ba6ec95a5fe58bb4ef2a53ece1d530"
+      "outputSHA256": "05c606ec084ce06d566ad6f60968ff9ed6ecf87d48b19bdad5e9ed51dec39ee3"
     },
     {
       "path": "change-patterns-model.js",
@@ -651,13 +711,13 @@
     },
     {
       "path": "control-room.html",
-      "sourceSHA256": "5881fbb181f5ce4ad7dddda563873087b325cc008b95294daf77938194bcbdbd",
-      "outputSHA256": "25991fbd06900b8b8d9327927048c5aea0733b9e857ddaf4f7e0406ccff6b034"
+      "sourceSHA256": "e3681c026944c1ad301d0520a12cd2b3290e07d7f44479ae08bb97e1451bc5e6",
+      "outputSHA256": "ef1f6efaed1074f266bff7d32df9e06b53b9218636fbb9e26b8b1ef796194aa6"
     },
     {
       "path": "control-room.js",
-      "sourceSHA256": "d538c58c78b80a3bed5b45d3fe2f619269422f322af33424bdd373bac2b67351",
-      "outputSHA256": "b213078d981b29512518effe6ac7f1800f9c4a5477d5824ee2641b4f5adf0d11"
+      "sourceSHA256": "2fcc72ad65315fc07ad746dd846a6d1436f69ed2cb3f29b708178ea2c48abd62",
+      "outputSHA256": "72fd8deb60aa75c44c44c1a14a54edc041f60ea639b9ceade78c179f50490a50"
     },
     {
       "path": "data-contract.js",
@@ -677,7 +737,7 @@
     {
       "path": "distribution-review.html",
       "sourceSHA256": "90bcf4f73dbe12efe56776613a0eace411b726c8870d87755d8afb5c4fa6973f",
-      "outputSHA256": "02e716d30ac039859cce2e9ae5e36bf5f67da6bbfde5653dc7d893b8f8ab4844"
+      "outputSHA256": "16bd36c6cb53d1ce2181d27534b1b0dec9a6a7ad38db194e8f4aec30e4a652f8"
     },
     {
       "path": "distribution.css",
@@ -686,33 +746,33 @@
     },
     {
       "path": "economy-core.js",
-      "sourceSHA256": "1ab49490a9f45909703a44369d58021d75bc5d52b137f125903b5ab18c6547d3",
-      "outputSHA256": "1ab49490a9f45909703a44369d58021d75bc5d52b137f125903b5ab18c6547d3"
+      "sourceSHA256": "6ac740153317733ce30932fef71f86d3f0e1024bfa2ea40e8db6883c13968c84",
+      "outputSHA256": "6ac740153317733ce30932fef71f86d3f0e1024bfa2ea40e8db6883c13968c84"
     },
     {
       "path": "economy.js",
-      "sourceSHA256": "d1422542caebeff3278822bd9210d1e0da82132e645d20e3dfc457661a0e01b6",
-      "outputSHA256": "4c8a7ca528aeb12c79fc3228c869e9555eff0cdaaa365baab7151a9f50c34ea0"
+      "sourceSHA256": "49b73202e07f71386a49e6bc45afb88ff32db9385a535ecab67ae26e11605a82",
+      "outputSHA256": "6e64dc7b6eac2ac181fe1c63420d7595a05a701be408e968d82c919ba5effc74"
     },
     {
       "path": "environment-runtime.js",
       "sourceSHA256": "fb2212323378264422d166de437b0db4e0bec8dd28c661f51a0bac8733b96a41",
-      "outputSHA256": "44a5360f874d3c2ebfa3f1f5dee72b9cfc10a7c8d17acbe66a19d6ca9a7ad387"
+      "outputSHA256": "9fd643d81ec7f2d282b386aa963cdd53e7e5727aa011b21380556f1d1713af2f"
     },
     {
       "path": "environment.js",
       "sourceSHA256": "618a1cc4c229a6a0bcec708f745d6ecc949bd359d964bd6c913713caba0e5f55",
-      "outputSHA256": "6520cdf7616d385991565dc62112a2c6649bb8dcb6bc3aefb13b520ae0bb7283"
+      "outputSHA256": "6ac8189feec8866ffcecdc144a96810e26c036dfa8cb32870e6bf67ee07f3c3b"
     },
     {
       "path": "firebase-store.js",
       "sourceSHA256": "a2108560ab3f313b1145d97c7f102af1799d882f56c9f9ecdb4f7aba3d91e79a",
-      "outputSHA256": "7ca6b6c0ef822d984291c5febe6fe811cd11f95565fc846af9518a497cff86e1"
+      "outputSHA256": "f5009371a1d66cbe84ed2a486d51acd341e1e3ff7de3b301294a871723f75fff"
     },
     {
       "path": "fraction-calculation-input-game.js",
       "sourceSHA256": "2eda19b14cbac1081cd9124d18bb540b7cc1f66952921c3ca5119943896fe1c3",
-      "outputSHA256": "0184f2ec9a496c4dbf06444539020d059b05328759805c94d313e88b7eb8f7fc"
+      "outputSHA256": "e891cb97bb60f2bdcac6cbc759df26a64d5fb9e7f6e0f3bb19aced20ebe8526d"
     },
     {
       "path": "fraction-calculation-input-model.js",
@@ -732,7 +792,7 @@
     {
       "path": "fraction-compare-game.js",
       "sourceSHA256": "7ea4e8be019cc38e5c18406b6efc1dddcd114c265da602a47d344bda8fa89aad",
-      "outputSHA256": "726888ed9e5e76db98a8d6a95305a64c01e1375b69112aa4090daea61d27e1d6"
+      "outputSHA256": "a69fb756063644742f27115df84655bd480bc3c77e6be8d25f50aa5a065fe725"
     },
     {
       "path": "fraction-compare-model.js",
@@ -752,17 +812,17 @@
     {
       "path": "fraction-round.js",
       "sourceSHA256": "8956ee371546fd5544d3b152d39e1f34e3516d205cc7a08c0c9ad36c373e8fc2",
-      "outputSHA256": "676e72e15eaf198f57ea9590182d2f64b85cf1f0d063e84e154640d07480fbd5"
+      "outputSHA256": "8eab461c044dda5ccb976ba1ae92452bb8660e1894526d2adcd18cdf41330196"
     },
     {
       "path": "fraction-transform-game.js",
       "sourceSHA256": "38f132fa1e6a7b93a904c46db46e64adb960a1713fb49280cad8212a29adf55c",
-      "outputSHA256": "ce8d6bd33e731326be0c87399185a97af291a04cca8cbf85679e5b39b7c6dcfb"
+      "outputSHA256": "8a9e25b67c68edc3791c902bb24ae095bf138f10001cafa7103353afab815eb0"
     },
     {
       "path": "fraction-transform-input-game.js",
       "sourceSHA256": "e6aaa47c041cfc54e6367ef6364c4186b76e58f7ffea2ed054218b5e9a48220c",
-      "outputSHA256": "026ba709a87acaaf12e72f67890b76de60f4e7a78d62f1157b3ab8d0be6a80bc"
+      "outputSHA256": "eb92248c9fa23dd9e28cdfa02f6a3cc2dd2813d258533f902a6f0a50f3ea56c3"
     },
     {
       "path": "fraction-transform-input-model.js",
@@ -796,133 +856,143 @@
     },
     {
       "path": "game-selection.js",
-      "sourceSHA256": "395a286a2a0d9be0af69322cde373f9b10e3bce895911ef9d72dc487d3fb41be",
-      "outputSHA256": "f3bf40cf71ec8585a8510af80e637dd33ef6d258cb4f589e42fab74271c0bde0"
+      "sourceSHA256": "51831500588df745a48494b50a55ac4c952b217db6b767c3a84e1982cfbad40e",
+      "outputSHA256": "3ac9abfbb9e90811a0241b5f1af70c7501512abd33d38eae74873a16fe7d1945"
     },
     {
       "path": "games/alphabet.html",
       "sourceSHA256": "21c498e49614dc9c9f47fc65da5120e04f090d29db847b26af2e99262ad10292",
-      "outputSHA256": "e2a8429671a3c06db8509cffb81d888278f5605802e227f1ae961b7f80e8b9f2"
+      "outputSHA256": "8b59464a242dd5ed85bfe63891b35d2a714f540db25cccb3c3aa60478098ebe3"
     },
     {
       "path": "games/changePatterns.html",
       "sourceSHA256": "5df102309a563ab3d79547bf8b32bee55a852dee448efc614fcc3753857aa678",
-      "outputSHA256": "da88cd32bf6c14623a390f4418789db81acd7887269af673f9e92ebd2ab83f38"
+      "outputSHA256": "94b1562ecc6f5f77be558f45c82fa33009155cb85aca5bb536e4b3cda5ee7ad9"
     },
     {
       "path": "games/distribution.html",
       "sourceSHA256": "38776246057a2725ec6a735669e86985d640cb76df2b8ec4b00b6edce5d74cb3",
-      "outputSHA256": "7e9f1b4fe86a36d6c8c7248a3d9ff90aebd0517151108c2142e77c7377863799"
+      "outputSHA256": "977629f6ae553db46241a1e8f18aebf92bfd172c451ade830a129e5c9a31b096"
     },
     {
       "path": "games/distribution2.html",
       "sourceSHA256": "5d0e97744e6f35faeb638b628aeef193de54d232e2b7c9ec48ff46dda0892e72",
-      "outputSHA256": "aa6c359e5307bced59a09e5001ab2ce9a034131ed765cc115ce3249da118ee42"
+      "outputSHA256": "c9f46b7e0d1e02514392e437cc4e45564dd28aed7e55c467448822709e60eb16"
     },
     {
       "path": "games/exchangeAssociation.html",
       "sourceSHA256": "859f2e78ca2ea4c09682a012f115c92316db4a9b42e8333bcf97a8e7ffc6b1b5",
-      "outputSHA256": "4138743add5570fef513fad99c8c2d766ac6aaa2e6197d66b8c546d92d490e65"
+      "outputSHA256": "3b0f2dadb9f5e6da79b553d0d13da9b09c31cb5e9aa1a2c976f619b0c0fd63ab"
     },
     {
       "path": "games/fractionCalculationInput.html",
       "sourceSHA256": "c80ac02048cc7b41aeb9719596a8958872a926d7417af7a9fe7ef20c3ee17881",
-      "outputSHA256": "146f8733c0d780c7029aa307d5988b3ba3cc4261d32db6643a9a7e1fe2f186ea"
+      "outputSHA256": "9b7db6c05cdb738efa5ef0115e849d4cf5cc7ab65f81f8400f5e984b15ef6e7c"
     },
     {
       "path": "games/fractionCompare.html",
       "sourceSHA256": "08813e6a610e999c9eb30b98c705f5c21db8fee6aeec9bd682fb3b8ffd3b2d3f",
-      "outputSHA256": "939206168f0014aecc18d847d3b9406189721eea56c789481b2c2485eb999cde"
+      "outputSHA256": "ea0d9de4f46bc0f4fd05863c2f42bd14b4857f82c03c35b549b279bbed43d922"
     },
     {
       "path": "games/fractionTransform.html",
       "sourceSHA256": "c298db81c60d66cbca230cb1bef23d9018ba7a30595955451b1709f457ae2c10",
-      "outputSHA256": "f63efeaa700ed67216e0400fd68703b189e6d50352fbe86482f8de7fb9e09feb"
+      "outputSHA256": "de5d8aca411cac7f264c50c0f3591355f48bf596e3629640f710487d5bc87954"
     },
     {
       "path": "games/fractionTransformInput.html",
       "sourceSHA256": "930b5e524fd09856433dd78a1650cbb3a9e62f53c1df16511ba82acbc5b13646",
-      "outputSHA256": "748469f35d8d36d190c603292f49a3b73ce7b3d20e24cbebb110be6bb884917f"
+      "outputSHA256": "e94b326adf876a598694174339b9a0429e4c1c35a3abf8ea4e4b2dd55c4876cb"
     },
     {
       "path": "games/heikouPair.html",
       "sourceSHA256": "e628336bddbdb600d6b687f274d974d71e3c85d6621d9aab8e98d1c078220749",
-      "outputSHA256": "fba59e0dd4c781f0ad7570566340e066eb9c66930c925ba2215b63819e6daa18"
+      "outputSHA256": "888f566d4e5fb72dee303276f562a9f98d329fd61c01c8fd9bd827b93c990db5"
     },
     {
       "path": "games/keisan.html",
       "sourceSHA256": "bd7f976fce753e3b9dcdb71721804c14de8087db95ad652477eede18bb7698e2",
-      "outputSHA256": "f3d61595f82eaf76866349f248e956b901e6e09911b5bc0e594ff50160e75314"
+      "outputSHA256": "cc7df64245da3352417cb8f48711c9884a688c7dc0d1496eb326a6eedb713938"
     },
     {
       "path": "games/keisanSummary.html",
       "sourceSHA256": "ee481b2bb757ee07a92d17dd7364dcb7a415e95f0e862f178c357aa20d2e6d0e",
-      "outputSHA256": "02a8f377fea0f5e002427d5c19282fe87302ec2356e09f1d76c600feeee98329"
+      "outputSHA256": "f4e6c99e8ad7e836c04a58fe9aeaf1304fc0b16ea229f2c478a4f375b3c3eb33"
     },
     {
       "path": "games/kotowaza.html",
       "sourceSHA256": "eea69cd18baf9ddcaa2954e884e5eb32c4aed5e596a7e87ad8446658147d821c",
-      "outputSHA256": "f193cf115def9151715b4bb8d421c509e2d1fc26c83b9034737c09221abbe890"
+      "outputSHA256": "453706dafc02c15b2e0423f39ed8481376963cf7e473a6926e53097fdfc95997"
     },
     {
       "path": "games/metalHeat.html",
       "sourceSHA256": "e74c2a6eb5d19f6a9b85eb5b637ff89496b3e9e292f9295dfc12c480d7f1177e",
-      "outputSHA256": "0dcb2eceeb218861e39bb341e415d30b3f85f3c9bad1ba90775edd8e03a80b2c"
+      "outputSHA256": "a078a9fd9b2d703203a67be451878e3a9137704687ef68814c647c2c05053e97"
     },
     {
       "path": "games/missingAlphabet.html",
       "sourceSHA256": "05d3f0ec442c54b7afa0391dd6bf50bd70f1c2757b9addb3a9510df729907a35",
-      "outputSHA256": "d2513271815ccea1be0bb4a620ef222f6a38a84e64c432754917a3499c5daef5"
+      "outputSHA256": "7038f7935e4c93fe18153d625ebc1698f396a599f10bb32d4048dbb3436e828e"
     },
     {
       "path": "games/multiplicationProperties.html",
       "sourceSHA256": "f09a84b4bf82315ee45dbf519caae498137848564a490a7fa8e1ecf5c6c1a1a2",
-      "outputSHA256": "d07c6f24dbc31f62880514c71da411aa63d2314832ac096e6f1cfa388e4e4b21"
+      "outputSHA256": "d21c78c9281c0261735d4391b8c13077f1f96eb317d866fe05b33f4d0056013c"
     },
     {
       "path": "games/parallelPair.html",
       "sourceSHA256": "be9e8f353900eedbc924aa3a605e93d61440ee41f03c87c5135817271f9f41f5",
-      "outputSHA256": "f4c23ccabdbdf40ebbf9b2573314ea1a07ee8c4b7744b3f5307f3cfba282cf80"
+      "outputSHA256": "bbb6c8ee90f4685c4068460a5bcf650527e0e9cac34bc2f9951b88a6c3cc1f4c"
     },
     {
       "path": "games/pref-name.html",
       "sourceSHA256": "5dfa051f856a86a8a00ba73eb51320036fc8d8679fe58ce801b7bca84f9fc8a1",
-      "outputSHA256": "10bf47b6818d865061f534dcd3e76ddf1ee8b9c12efa9f893ad14dde6178d2a4"
+      "outputSHA256": "4cdcece34d4d73a5e89335039dbb72f3ef844464e24eba3a4d4b2acdc513ccfc"
     },
     {
       "path": "games/pref-place.html",
       "sourceSHA256": "77c57a7cdbd61801ab97d0b08ed7fdf7453b0153b325fad49ec6af22d23146ad",
-      "outputSHA256": "f441f9c646be93aadbbff576de379d27825663f6b6fe534a3c129b46064ba55e"
+      "outputSHA256": "5ec6e211357edc2b0eda0246c43bbc0d8469c505a60563f9c17a7d35e05c669c"
     },
     {
       "path": "games/quadrilateral.html",
       "sourceSHA256": "b02ec284904cc069994ffcfb96a543b00dbc6cc53d6a14785f1e12f56e7d18c4",
-      "outputSHA256": "12f48e26dbf6cc15f91165ceba97b386a49459aa890e7196f5ecbfb3c9a29827"
+      "outputSHA256": "ddf8fbcd6b8eeb60e6cb71afe9366ce1178840ee8b7d6aa4b75e5de4c3434d3b"
+    },
+    {
+      "path": "games/secondTermReviewHard.html",
+      "sourceSHA256": "a27e6740873c1819a0861bd73b501c5b1d4b4ca92f47dfe9c10c54fd5df64012",
+      "outputSHA256": "756c04599820f2a36be834c44b846575043085d236bea4fbd2867b32cddf4273"
+    },
+    {
+      "path": "games/secondTermReviewLearn.html",
+      "sourceSHA256": "34e03af6c7d076200cdca89482011ee5025f0ba4f1e210a6a6ca0abcd798a0f1",
+      "outputSHA256": "fa22908ad60811a46e3656d32c3da21b06249c5b64fc45a7f580e0ac32fb67a5"
     },
     {
       "path": "games/shapeExpressions.html",
       "sourceSHA256": "85c04183513b53008b539805cd87ea4833a9826d2f4da0950767b802222bcc33",
-      "outputSHA256": "26d4a13024eeb7c7ad2d4eafef4567ce426d61be21678874d7a212e2684c22b7"
+      "outputSHA256": "dbc58b962ccc2fabdc538269668d990969cc040f1ada417cc94ee8d694a2c17f"
     },
     {
       "path": "games/shikakkeSecrets.html",
       "sourceSHA256": "b000ae43a26ad44532639ccefce70124704519139e4dddc3b550054e36389948",
-      "outputSHA256": "1f5faf4c1bb1449eceec937375ed8b622021bed1a6d3d02652c63074a06f43d5"
+      "outputSHA256": "fdde3d1d2aa569fda1e0f0acfe0e4e36b300f9a98cc17ed6e186aa03b8ad61b3"
     },
     {
       "path": "games/suichoku.html",
       "sourceSHA256": "30164d261c9680a628b9d70a016c2c245a530336d256d12b86a1b1db5183804f",
-      "outputSHA256": "29c5a6c2de183a4d6192a1ce1fd3d7cba7e70e57ade3bbcdc2e23fde5fb642b7"
+      "outputSHA256": "73a5f8cd80c2e1f0a82d87eccbbf6b31ff4dc004a623a94c6c20c5f5a1df83ab"
     },
     {
       "path": "games/verticalParallel.html",
       "sourceSHA256": "7fed304a11c24d61a1223f3a14d01df965d99325fcfd0eddb194b70ab86c772e",
-      "outputSHA256": "a720b66e55b29c2d7426c7ab28f81329feee5c52399790bb49def8f5aceac86b"
+      "outputSHA256": "10f72bf539861737148b21450eb75022fec09f993872f0ab1a88db99ab07455c"
     },
     {
       "path": "heikou-pair-game.js",
       "sourceSHA256": "8fb58bccf28c5132d887efa701bae8c65ed43f44166cd236376212331964c3d6",
-      "outputSHA256": "a05c1cef647d581c9868409c79b02466ec3e9462b5a23a8d4cfda1c03c7e0047"
+      "outputSHA256": "774d9650c6952cb166b976f869b2f31b03600d9dab8dd90bb47a826b7da5d572"
     },
     {
       "path": "heikou-pair-model.js",
@@ -937,12 +1007,12 @@
     {
       "path": "home-data.js",
       "sourceSHA256": "1954388c39e63f6b8e8f28d107cdbbd5efd9d507288ef7ce32ef8fa07892a51f",
-      "outputSHA256": "cb821fadf34d1ec86f71be357f2d41189617826c42ac7058ace56b85a868f532"
+      "outputSHA256": "be608cc1310056fab428984f3f00cb95377a7c0bc770ecf31451ec407b0ddbd7"
     },
     {
       "path": "icon-review.html",
       "sourceSHA256": "98dde9c20a2c6a5f5e07d15276485a571c2b551d29e6763ac91ae8ba8fe29b82",
-      "outputSHA256": "36b9ad63554d707f5b4308352d55b4d2ede7aa82725719bba705c3a8b5cb35c8"
+      "outputSHA256": "fa5e20d371bcf0c97e65022eda1e5415c87013ed1d9a8b9def18eedcbfed422b"
     },
     {
       "path": "identity-view.js",
@@ -951,13 +1021,13 @@
     },
     {
       "path": "index.html",
-      "sourceSHA256": "99e2b1ef5d2e7986954c99f17ebe45fa92ffafbd13fdfd0908890c1a5bb19468",
-      "outputSHA256": "b216cdf784cbfe730881cb557a3d9547795476729f094ec2dce30ef931bf8f81"
+      "sourceSHA256": "c557570628394f49747ac56cd1f5469f54dcf39d644fd9afd828c9e93c91ab51",
+      "outputSHA256": "8c2d57318ba19bdfeb2063aa9c4e61f71f3c9ad9f2d09f933063d973ffdf9fed"
     },
     {
       "path": "japanese.html",
       "sourceSHA256": "6a068cfcaec47bc524df94afcab24766613f0049e89171610e68616febad6733",
-      "outputSHA256": "6cdc779d6217ce32cf29719a5a841f6dfc55364d8c0cecf220d5bdb91ba8b716"
+      "outputSHA256": "9c260c348719209a4495ee4b0ec66fc1d68b04ca4fb96f33987009a7dc76cbe8"
     },
     {
       "path": "keisan-question-model.js",
@@ -1007,7 +1077,7 @@
     {
       "path": "kotowaza-review.html",
       "sourceSHA256": "3eca34d2911dc1892c6af77413dea1866bfb4a5215243210ca0772713a280211",
-      "outputSHA256": "3aba84b4f5901befea2afb3f1c3aa022b96941db77d065cd477a8248de4c4755"
+      "outputSHA256": "566a56c35200d20e11d9a2ab76d302af48d2d20c45e2f0b6a64d24f7045348cf"
     },
     {
       "path": "kotowaza.css",
@@ -1017,7 +1087,7 @@
     {
       "path": "language.html",
       "sourceSHA256": "7f0e13e6603e30d395c5339afa0fd2fe633c9e488aa4f4cbf5baa2b5ae8f8fe3",
-      "outputSHA256": "36f603d144caa2f6f5d6d1aa9d33aba320b11aa4e7ebcbb560be0472936d453b"
+      "outputSHA256": "6f40420e022c175e3bf370afdb2259c6fefffc11d1052782190d4999564b0264"
     },
     {
       "path": "leaderboard.js",
@@ -1027,12 +1097,12 @@
     {
       "path": "legacy-player-client.js",
       "sourceSHA256": "428b6a17520fe3cc5f52be33cfdfcdb2c69f3d4d7ba64be678860a718f2dd29d",
-      "outputSHA256": "7fea70c756469f6e4369d2fef0bdb61f4606458dd958f22fc5b6b9854708228a"
+      "outputSHA256": "4e819daf515494a679a36e1b961219b6b7f105ac7394bed539a60fb4eb4911e7"
     },
     {
       "path": "line-quiz-game.js",
       "sourceSHA256": "8e2db83d126ee2b5e4f682bdba2d6d8ee3d2c7bfc311f54e50e79c8d4efdcacb",
-      "outputSHA256": "7a1b5745404c95f567b27a9a6da088715d261f32385ed1ad6df5496dca6bb671"
+      "outputSHA256": "9ed8897776fa95e8e491f8fe4d37640a4ad09b366667bbe65a7eb8fa224d59b0"
     },
     {
       "path": "line-quiz-model.js",
@@ -1062,17 +1132,17 @@
     {
       "path": "management-store.js",
       "sourceSHA256": "5417a485790684c7d729943df0c7bb7a4885d947681226413ea8c072d1bd30ab",
-      "outputSHA256": "d230a6a86f4deb03daeeb1bc40b46889665fc9f7b7fe108003ef96f702ca8470"
+      "outputSHA256": "1c084602a2170997b69c4bfef98907b5211162de0160754d082a2308a3083479"
     },
     {
       "path": "math-calculation.html",
       "sourceSHA256": "6d7a3bced7647a227a303e85fa60347d557a05d17101da50c15c65639cab3c1f",
-      "outputSHA256": "5842a97ca559cf49aca8d9ccaf8fcf49186abdcb968fa090e2c80639c7391d36"
+      "outputSHA256": "d69e6e704486f95035b333f3be15561132454a4024e20f1e70eca719d17fb9c2"
     },
     {
       "path": "math-change-patterns.html",
-      "sourceSHA256": "a093b312687a95787161b7a65f7a234cfb60ba60f2ae720c7b631caacfa62d34",
-      "outputSHA256": "636a24c7db042198f8aa9feac3e6461d773054a95616c5a1ac38624c299968fe"
+      "sourceSHA256": "ee0b75d7edbb1981e82e829f05f9200a224e4487bd69483cd5d28ea61c9ab97d",
+      "outputSHA256": "59778cc4769109b2e451bbcea7d9078b161c559c2b3fd51f1b057c12d1d15944"
     },
     {
       "path": "math-concepts-game.js",
@@ -1092,22 +1162,22 @@
     {
       "path": "math-fractions.html",
       "sourceSHA256": "225a4e01bdf987d07af3ca29fd7023bc357574552edefb43c52eac78d6760a1e",
-      "outputSHA256": "5fdda9d44dccf57b348638949d4202e1b57903444a8114c074148d140e5f9a27"
+      "outputSHA256": "e39f9bfd5f1231f7939b97abfdb4318099eecf770989245d600aa68c77e0d971"
     },
     {
       "path": "math-geometry.html",
       "sourceSHA256": "63303b2a26215f71de60b32cd12f30017e9da92a39e1a06c78b671c13077aa8b",
-      "outputSHA256": "80ebde5a098cda72841f6a92dc69a9b27dfde9868d9c9788299dfa8c08e39a9f"
+      "outputSHA256": "99d706fc0b61ef31dbc49371ed78bd894a3d33584fc640d6ab2f2904142f7bd6"
     },
     {
       "path": "math-navigation.css",
-      "sourceSHA256": "7ea4c8f021896ce82b0d0ed327cde4f89350c5f7391ae8bee8ce97a6d1c5e32e",
-      "outputSHA256": "7ea4c8f021896ce82b0d0ed327cde4f89350c5f7391ae8bee8ce97a6d1c5e32e"
+      "sourceSHA256": "77f6afd6e58b9db0857b41fd668c91046c713055ce8211c5ca2db49beb4f21d4",
+      "outputSHA256": "77f6afd6e58b9db0857b41fd668c91046c713055ce8211c5ca2db49beb4f21d4"
     },
     {
       "path": "math-navigation.js",
-      "sourceSHA256": "0b24d13cec38b72a415920eae9c412f36b4977b3a32ca843a946aeaa29f43206",
-      "outputSHA256": "0b24d13cec38b72a415920eae9c412f36b4977b3a32ca843a946aeaa29f43206"
+      "sourceSHA256": "7f2f134d84535068ddb67a7df41b52d6f390fc2d7ff129257b3b69a977f6b5f4",
+      "outputSHA256": "7f2f134d84535068ddb67a7df41b52d6f390fc2d7ff129257b3b69a977f6b5f4"
     },
     {
       "path": "math-new-game.js",
@@ -1120,14 +1190,19 @@
       "outputSHA256": "c8c35663660d3cb5b54c9980879c5c88bc4662b0f8b918074c6cbf6b91163f8d"
     },
     {
+      "path": "math-second-term.html",
+      "sourceSHA256": "ffa3b4cd715e324e95d256df5e19e0527bde1ee0f55103f87e62ec21e40a84ec",
+      "outputSHA256": "3a9656fac55bd5f78e0c5c23754e64c96dcd7ca877e24fe63500d5bfef9e8868"
+    },
+    {
       "path": "math.html",
-      "sourceSHA256": "a9b8d56f01d2e8ad03671fd6585f442bf5fd14161f861b6aa52475c99726aafd",
-      "outputSHA256": "02b445b5a39a8be68467740d637f4239ab677c66e8ab7e9e5fbf2692540b3339"
+      "sourceSHA256": "c40d2ca123b3be04477751945522238ff736027937d96eed52f1995f3a58ae77",
+      "outputSHA256": "63f21cdc02ae525b250374f29a19b2e25bd635c217b5fddd55ed8c46d6eae13c"
     },
     {
       "path": "metal-heat-game.js",
       "sourceSHA256": "1f9bb8f52e2dc0a950c3f5e6c36b25d26adea1728f07a06c0431a66d28938f43",
-      "outputSHA256": "6ecc34ef44495bbd8c9f0f082b551698e9f9e5b55eb34a085be723c1e07b0b19"
+      "outputSHA256": "90c0edcbbe483cfc077f3c383768fc69a9c42a3d8c904998846c6f9246050bbe"
     },
     {
       "path": "metal-heat-list.js",
@@ -1167,7 +1242,7 @@
     {
       "path": "missing-alphabet-ranking-sync.js",
       "sourceSHA256": "787f22fbcf0cd1045653ea181e203929c9254a0828fc6128b376056b5881e76b",
-      "outputSHA256": "d2d6d779f1975d225b8a6896568b6a0effa67e0fdc4c167bdc813c67f8da1dd6"
+      "outputSHA256": "4ca5e102660dc5b6b26222806526da89103477793f5ce8681c2f8c0c4cf1f2a4"
     },
     {
       "path": "multiplication-properties-game.js",
@@ -1212,7 +1287,7 @@
     {
       "path": "parallel-ranking.js",
       "sourceSHA256": "4438d97eb84098a8b1c54fdc04ab892c335312aba5daa4e16874946ed4290170",
-      "outputSHA256": "0ac668131992c67472491c75a468c5dd584d6257fbe77dcf7f305783a048f50d"
+      "outputSHA256": "f28a14c122e01ae22c353507574293c3e9bd631edf71e790b959fb1e899cad9a"
     },
     {
       "path": "parallel.css",
@@ -1227,7 +1302,7 @@
     {
       "path": "player-sync-api.js",
       "sourceSHA256": "9c4e4db7ca4e7b6787671f39ac55fba7ffcc19c84c343a4e3932b4c46dc2fddb",
-      "outputSHA256": "baa62f273d07537407cb82de28c3be96b9fb951658b180541474ac613cdb7bf6"
+      "outputSHA256": "e8e311f15149576db4e325a154ffda6eb1ab057a49f45d6dfd155995cd14bbd3"
     },
     {
       "path": "player-sync-model.js",
@@ -1237,12 +1312,12 @@
     {
       "path": "player-sync.js",
       "sourceSHA256": "3bf82875f05ab07a9c8a20d89cb8155f48a383d905433991616bbd59085513b0",
-      "outputSHA256": "22bc2f9b8ff9b9520fc12d0c137b966a41ffcae165882ec0cf75de529ea57ab1"
+      "outputSHA256": "27aa6bd79992a32eaf9c036545cdca41108bddf4a000a00f52e71198d8507c63"
     },
     {
       "path": "profile-catalog.js",
-      "sourceSHA256": "79b25c1986aa276a4c0fbf0476bc2abf0544ce19978815475958714355ee585f",
-      "outputSHA256": "6850097830f9af0c2a95a4cc9b2a43933835c3a6660c9fb8a42f0847c1ec1398"
+      "sourceSHA256": "82a514ddbe2b8d92d4143c0f0c054d6e01bddf0358cc543a75800e026d79daf2",
+      "outputSHA256": "a407ab6e51bd8030048f5208de2ae2ac448b0e40e98893aff349a0daa82a96f4"
     },
     {
       "path": "profile-model.js",
@@ -1292,7 +1367,7 @@
     {
       "path": "quadrilateral-game.js",
       "sourceSHA256": "cae99bb1d6fd23b1baa85fe807ab2d46f11668556b1d3be8103ac8e7d8bd5ada",
-      "outputSHA256": "003bfe9165e8828e62999e8b5d7cabac316c5905b993db1e90c83a7c52c46d86"
+      "outputSHA256": "a124a185e2dd0329031732608542489cb09881d7d86f37448e9e928053f9291c"
     },
     {
       "path": "quadrilateral-model.js",
@@ -1307,7 +1382,7 @@
     {
       "path": "ranking-page.js",
       "sourceSHA256": "8c28f91e2b353179a9fdfeb623b1cbdd88f5b389a72355247e49c46fb04c800b",
-      "outputSHA256": "191663b89b3579181313d12fd1c521076e4f361d32d63161d7835145c8413679"
+      "outputSHA256": "790339a658fccb16b0bce9d5ea58aa5ed7d44de309438ecaacf27ad1054f4bab"
     },
     {
       "path": "ranking-sync-api.js",
@@ -1317,17 +1392,37 @@
     {
       "path": "ranking.html",
       "sourceSHA256": "1b605f5528c3a6ab6e4b0c0db89d7d6f7b382547f2440f2cda540df572b32b63",
-      "outputSHA256": "d0014710ca8951488385f5fa383ce6319dd01178227db4b8483ef4a2e25900e4"
+      "outputSHA256": "02b9add1db82f420dd0850e9695edf4551340a873b719d1bff85520f4ce2c629"
     },
     {
       "path": "science.html",
       "sourceSHA256": "60d3a4c8b7e9c19c64de3e97c9caafa9d973ba4c137d6ee39932eb56a23a7175",
-      "outputSHA256": "42802e36058cfd2958e615d51b471bc50f23b89602e93a4222060ba33a9d90fb"
+      "outputSHA256": "7a93a8877ece5a0639fa063228ebeeebabd48b0b194d20e1d7e1670e81724eb2"
+    },
+    {
+      "path": "second-term-game.js",
+      "sourceSHA256": "020b7b676662d13fd135e6ce83ba881471f4c710e2219001371c7387c9874194",
+      "outputSHA256": "2da85fb5555c755efd9b350c5c0f3ab46bd4494ea00e847f5ce080cbf8c01c4a"
+    },
+    {
+      "path": "second-term-model.js",
+      "sourceSHA256": "5a88096799dcff2012d7ee8a5aca6ff516b27b8a8bcd83fd01660021200e47f4",
+      "outputSHA256": "5a88096799dcff2012d7ee8a5aca6ff516b27b8a8bcd83fd01660021200e47f4"
+    },
+    {
+      "path": "second-term-preview.js",
+      "sourceSHA256": "7dabfd3e95a0b6a182ea7a697f9e4180092cbf3f8dc72ae5326defa9e82ec1e3",
+      "outputSHA256": "7dabfd3e95a0b6a182ea7a697f9e4180092cbf3f8dc72ae5326defa9e82ec1e3"
+    },
+    {
+      "path": "second-term.css",
+      "sourceSHA256": "5cfef07872941acae5a230388226d5aa38ea5952043f797d97bb819bf276ac23",
+      "outputSHA256": "5cfef07872941acae5a230388226d5aa38ea5952043f797d97bb819bf276ac23"
     },
     {
       "path": "shikakke-secrets-game.js",
       "sourceSHA256": "575da2d3832b5502a84f72ff12e106ffec0e62dca03a0a7d4a70ff10feb0d460",
-      "outputSHA256": "526359a425874b6ea59bff7b37045cd711ad734fcf35e4717a0943f06cbf87cc"
+      "outputSHA256": "fde92939af2f3d73ee0c57363e0e2c1ba231a893bb23dfe7c6d177e5f371e1f6"
     },
     {
       "path": "shikakke-secrets-model.js",
@@ -1347,27 +1442,27 @@
     {
       "path": "shop.html",
       "sourceSHA256": "2628daa1d9df3de0d7eda74a3ca05188cd077a2f347f0bfd27d19aeac8b325d6",
-      "outputSHA256": "5fa5c24c69e6a7642dd29938a263c22f003cfec3172dd73bdb5d3f1fa2e2c96a"
+      "outputSHA256": "b123cd9bc1b067c759087ce3c984132c4cee5c474e541476a51a609918ddbc34"
     },
     {
       "path": "shop.js",
-      "sourceSHA256": "94945d81014093d42682a230d86ac879f2e55d116c7f62ae0ddac7aa0ce0ca60",
-      "outputSHA256": "94945d81014093d42682a230d86ac879f2e55d116c7f62ae0ddac7aa0ce0ca60"
+      "sourceSHA256": "b7e8de74dad3af1e4d16d279e70501acd0bc245433c5a64c1667ecbf6aa9484e",
+      "outputSHA256": "b7e8de74dad3af1e4d16d279e70501acd0bc245433c5a64c1667ecbf6aa9484e"
     },
     {
       "path": "social-score-sync.js",
       "sourceSHA256": "60f6b16c4b54f3339fe2181be38cc4932f2db14bc1ebbd0546544167d756ab8c",
-      "outputSHA256": "962ec3d07fb6b794929c32ff8a9af7ddb8a698df8b376eaa8bcc4357362f6d8b"
+      "outputSHA256": "19488ab5943505b173b25b8d101448ca12b1e0afdf7392e01acd9d190436f1bf"
     },
     {
       "path": "social.html",
       "sourceSHA256": "7f04d523f0b8fb138bee20da82022475c63bce4ac1fcda03ee6c3b290d27753b",
-      "outputSHA256": "7418a6a0fdb9fa6455830d1293c40837fddd7a5136b48a62e658fb6f51b90c6b"
+      "outputSHA256": "ca7c2189f9d24d21f7aafceed54d083c3c67cd9e1c5a809e7ddbda4c4fe77381"
     },
     {
       "path": "spark-auth.js",
       "sourceSHA256": "43da53285fdf20e65590edc255372f9a353d958b865b6558d911dff72066dde3",
-      "outputSHA256": "714ab865c4f30ca0b320676f3318e2512185a8c32b4db75a5e634c7813b71933"
+      "outputSHA256": "610b0cb212d105e3364b22c6d66e8da591c231b4cdc4429ba0712c4925eca770"
     },
     {
       "path": "spark-config.js",
@@ -1402,7 +1497,7 @@
     {
       "path": "summary-ranking.html",
       "sourceSHA256": "b59240c3893be79d6f89d3cb49a4431221f570ec6c1b927c5a2330c343451f6a",
-      "outputSHA256": "d0014710ca8951488385f5fa383ce6319dd01178227db4b8483ef4a2e25900e4"
+      "outputSHA256": "02b9add1db82f420dd0850e9695edf4551340a873b719d1bff85520f4ce2c629"
     },
     {
       "path": "title-collection.css",
@@ -1412,7 +1507,7 @@
     {
       "path": "title-collection.js",
       "sourceSHA256": "4a5a2b2d34406d78fee588c19c1b272a18068a47019254dff633cb7d866873c0",
-      "outputSHA256": "ed9d3755f836096f9786a21cb70e5aefa47667f415b7cb0b224309548b416254"
+      "outputSHA256": "7c2067993b57daa8e033c5b51f2e5c0a7c804934d89449bd4ffbe016a113163f"
     },
     {
       "path": "title-progress-model.js",
@@ -1421,8 +1516,8 @@
     },
     {
       "path": "titles.html",
-      "sourceSHA256": "3fab34b68a6147231001a76669f2838db5ae59603ac7ad38914fad91a1570efe",
-      "outputSHA256": "d0014710ca8951488385f5fa383ce6319dd01178227db4b8483ef4a2e25900e4"
+      "sourceSHA256": "7a43b57b2f8365a1063998c9238fe92a91113f0991315c41daf8cdc390c3ebd4",
+      "outputSHA256": "02b9add1db82f420dd0850e9695edf4551340a873b719d1bff85520f4ce2c629"
     },
     {
       "path": "upgrade-shared.js",
