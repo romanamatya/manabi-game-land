@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {makeQuestion,createDeck,grade,hint,parseExpression,IDS} from '../shared-src/site/second-term-model.js';
+const fields=p=>Object.fromEntries(p.fields.map(f=>[f.id,String(p.answers[f.id])]));
+for(const hard of [false,true])for(let kind=0;kind<11;kind++)test((hard?'hard':'learn')+' category '+(kind+1)+' — 1000 questions',()=>{
+ const unique=new Set();
+ for(let i=0;i<1000;i++){
+  const p=makeQuestion({kind,hard,seed:Math.imul(i+1,2654435761)>>>0}),a=fields(p),m=p.meta;unique.add(p.text+p.diagram);assert.equal(grade(p,a).status,'correct',p.text);assert.equal(grade(p,{}).status,'incomplete');assert.equal(!hint(p,0),hard);for(let j=1;j<=3;j++)assert.ok(hint(p,j).text.length);
+  if(kind===0||kind===6){assert.equal(m.n,m.d*m.q+m.r);assert.ok(m.r>=0&&m.r<m.d&&m.d>=10&&m.d<=99&&m.n<=999)}
+  if(kind===2||kind===8){assert.equal(m.n,m.add?m.a+m.b:m.a-m.b);assert.ok(m.n>=0&&m.d>=2&&m.d<=9);if(m.n%m.d){assert.equal(grade(p,{...a,answer:m.n+'/'+(m.d+1)}).status,'wrong');if(m.n>m.d)assert.equal(grade(p,{...a,answer:Math.floor(m.n/m.d)+'と'+m.n%m.d+'/'+m.d}).status,'correct')}}
+  if(kind===3)assert.equal(+a.answer,Math.round(m.n/m.place)*m.place);
+  if(kind===4||kind===5){assert.ok(m.angle>0&&m.angle<180);if(kind===5)assert.equal(m.a,m.b);assert.ok(p.diagram.includes('polygon'))}
+  if(kind===7||kind===9){assert.ok(parseExpression(a.expression));assert.equal(grade(p,{...a,expression:a.answer}).status,'wrong');assert.equal(grade(p,{...a,expression:'('+a.expression+')'}).status,'correct')}
+  if(kind===9)assert.equal(m.b,m.a*m.k);
+  if(kind===10){const pairs=[];for(let j=0;j<5;j++)for(let k=j+1;k<5;k++)if(Math.abs(m.angles[j]-m.angles[k])===(m.parallel?0:90))pairs.push([m.names[j],m.names[k]].sort().join(''));assert.deepEqual(pairs,[p.answers.answer])}
+ }assert.ok(unique.size>20);
+});
+test('sequence and safe arithmetic',()=>{let deck=createDeck(false,()=>0);for(let i=0;i<33;i++)assert.equal(deck.next().kind,i%11);assert.equal(parseExpression('alert(1)'),null);assert.equal(parseExpression('2+'),null);assert.equal(parseExpression('1/0',2),null)});
+test('economy: verify canonical responses, independent caps, restricted price and purchase rights',async()=>{
+ const context={window:{},structuredClone,globalThis:null};context.globalThis=context;context.ManabiSecondTermQuestions={makeQuestion,grade};vm.runInNewContext(fs.readFileSync(new URL('../shared-src/site/economy-core.js',import.meta.url),'utf8'),context);
+ const core=context.window.ManabiEconomyCore||context.ManabiEconomyCore;let wallet=core.initial();
+ for(const [i,id] of IDS.entries()){let p=makeQuestion({kind:0,seed:123,hard:!!i});assert.equal(core.correct(id,core.canonicalPrompt(id,p.prompt),fields(p)),true);for(let j=0;j<60;j++)wallet=core.reward(wallet,id,true,'2026-12-12',{multiplier:1,cap:50}).wallet;assert.equal(wallet.daily.games[id],50)}
+ assert.equal(wallet.balances.math,100);wallet.balances.math=1500;const a=core.catalog.find(i=>i.id==='manabi-dragon'),b=core.catalog.find(i=>i.id==='math-dragon');assert.equal(core.achievementEligible(a,{best:24}),false);assert.equal(core.achievementEligible(a,{best:25}),true);assert.throws(()=>core.purchase(wallet,a,'math',false));assert.throws(()=>core.purchase(wallet,{...a,price:1},'math',true));assert.throws(()=>core.purchase(wallet,a,'english',true));wallet=core.purchase(wallet,a,'math',true);assert.equal(wallet.balances.math,1000);assert.throws(()=>core.purchase(wallet,a,'math',true));wallet=core.purchase(wallet,b,'math',true);assert.equal(wallet.balances.math,0);
+});
+
+test('story subtraction accepts sequential subtraction but not an accidental equal value',()=>{for(let seed=0;seed<10000;seed+=101){const p=makeQuestion({kind:7,hard:true,seed});const expr=p.answers.expression;const m=/^(\d+)-\((\d+\*\d+)\+(\d+)\)$/.exec(expr);if(m){assert.equal(grade(p,{...fields(p),expression:m[1]+'-'+m[2]+'-'+m[3]}).status,'correct');assert.equal(grade(p,{...fields(p),expression:p.answers.answer.toString()+'+0'}).status,'wrong');return}}assert.fail('no subtraction scenario')});

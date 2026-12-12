@@ -71,11 +71,12 @@ async function flush(){
    while(true){
     const item=firstQueued();if(!item)break;
     if(item.game==='metalHeat'&&!globalThis.ManabiMetalHeatQuestions){
-     const {questionFromPrompt}=await import('./metal-heat-model.js?v=272b86ec7093');
+     const {questionFromPrompt}=await import('./metal-heat-model.js?v=89472459ac3c');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
+    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=89472459ac3c');}
     if(item.game==='changePatterns'&&item.prompt?.stage!==undefined&&!globalThis.ManabiChangePatternsQuestions){
-     const module=await import('./change-patterns-model.js?v=272b86ec7093');
+     const module=await import('./change-patterns-model.js?v=89472459ac3c');
      globalThis.ManabiChangePatternsQuestions=module;
     }
     const policy=item.policy||await campaignPolicy(item.game,item.answeredAt||0);
@@ -104,15 +105,16 @@ async function flush(){
   renderBalance();
  }finally{flushing=false;if(flushRequested&&queued().length)void flush()}
 }
+function productEligible(id){const item=core.catalog.find(i=>i.id===id);return !!item&&core.achievementEligible(item,read('mgl_'+(item.achievement||'').split(':')[0],{}),snapshot())}
 function genkiEligible(){return !!core.genkiEligible(read('mgl_changePatterns',{}),snapshot());}
-async function buy(productId,subject){if(testing)throw Error('test-mode');if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});if(productId==='genki-kun'&&(!genkiEligible()||subject!=='math'))throw Error('not-for-sale');if(preview&&window.MANABI_SPARK_CONFIG?.playerSyncEnabled===true){const sync=window.ManabiPlayerSync||await window.ManabiPlayerSyncReady;if(!sync)throw Error('sync-not-ready');return sync.buy(productId,subject);}const product=core.catalog.find(i=>i.id===productId);if(pointFallback.use()){const wallet=await pointFallback.locked(disk=>{const adapter=window.ManabiStorageAdapters.create(disk,core,mode);return adapter.commit(core.purchase(adapter.snapshot(),product,subject,genkiEligible()))});notify();return {wallet};}return localLock(()=>accept({wallet:core.purchase(snapshot(),product,subject,genkiEligible())}))}
+async function buy(productId,subject){if(testing)throw Error('test-mode');if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});if(core.catalog.find(i=>i.id===productId)?.achievement&&(!productEligible(productId)||subject!=='math'))throw Error('not-for-sale');if(preview&&window.MANABI_SPARK_CONFIG?.playerSyncEnabled===true){const sync=window.ManabiPlayerSync||await window.ManabiPlayerSyncReady;if(!sync)throw Error('sync-not-ready');return sync.buy(productId,subject);}const product=core.catalog.find(i=>i.id===productId);if(pointFallback.use()){const wallet=await pointFallback.locked(disk=>{const adapter=window.ManabiStorageAdapters.create(disk,core,mode);return adapter.commit(core.purchase(adapter.snapshot(),product,subject,productEligible(productId)))});notify();return {wallet};}return localLock(()=>accept({wallet:core.purchase(snapshot(),product,subject,productEligible(productId))}))}
 async function equip(icon){if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});if(!core.freeIcons.includes(icon)&&!(core.catalog.some(p=>p.id===icon&&p.kind==='icon')&&snapshot().owned.includes(icon)))throw Error('not-owned');const profile=read('mgl_profile',{});profile.icon=icon;storage.setItem('mgl_profile',JSON.stringify(profile));window.dispatchEvent(new Event('manabi-profile-change'));notify()}
 async function equipFrame(frame){if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});if(!core.catalog.some(p=>p.id===frame&&['frame','limited-frame'].includes(p.kind))||!snapshot().owned.includes(frame))throw Error('not-owned');const profile=read('mgl_profile',{});profile.frame=frame;storage.setItem('mgl_profile',JSON.stringify(profile));window.dispatchEvent(new Event('manabi-profile-change'));notify()}
 async function equipSubjectIcon(subject,icon){if(testing)throw Error('test-mode');if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});window.ManabiProfile.equipLimited(storage,subject,icon);notify()}
 async function equipSubjectFrame(subject,frame){if(testing)throw Error('test-mode');if(!accessReady())throw Object.assign(Error('player-suspended'),{code:'player-suspended'});window.ManabiProfile.equipLimitedFrame(storage,subject,frame);notify()}
 function balance(game){const subject=core.games[game];return num(snapshot().balances[subject])}
 function renderBalance(){const game=document.body?.dataset.scoreGame;if(!game)return;const points=document.getElementById('points');if(points)points.textContent=balance(game);let note=document.getElementById('economyDailyStatus');if(!note&&points){note=document.createElement('small');note.id='economyDailyStatus';note.setAttribute('role','status');points.after(note)}if(note){const w=snapshot(),used=w.daily.date===core.dayKey()?num(w.daily.games[game]):0;note.textContent=testing?'テスト：ポイント対象外':lastError||(window.ManabiStorageWarning?'保存領域が不足。回答を一時保存中。':'今日 '+used+'/50pt'+(used>=50?'・記録の更新は続けられる':''))}}
-window.ManabiEconomy={core,snapshot,genkiEligible,legacyTotals:storedLegacy,balance,begin,answer,buy,equip,equipFrame,equipSubjectFrame,equipSubjectIcon,refresh:async()=>{if(pointFallback.use()&&accessReady()&&!testing)await repairExistingClaims();notify();return snapshot()},flush,testing};
+window.ManabiEconomy={core,snapshot,genkiEligible,productEligible,legacyTotals:storedLegacy,balance,begin,answer,buy,equip,equipFrame,equipSubjectFrame,equipSubjectIcon,refresh:async()=>{if(pointFallback.use()&&accessReady()&&!testing)await repairExistingClaims();notify();return snapshot()},flush,testing};
 if(!storage.getItem('mgl_economy_legacy_backup_v1')){const keys=['mgl_points','mgl_best','mq_pref_name','mq_pref_place','mgl_pref-name','mgl_pref-place','mgl_alphabet','mgl_profile'];storage.setItem('mgl_economy_legacy_backup_v1',JSON.stringify({totals:legacyTotals(),raw:Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]))}))}if(preview)snapshot();
 window.addEventListener('online',flush);window.addEventListener('storage',notify);window.addEventListener('pageshow',()=>{notify();if(!testing)repairExistingClaims().then(flush)});setInterval(()=>{renderBalance();if(!testing&&queued().length)flush()},15000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{notify();repairExistingClaims().then(flush)});else{notify();repairExistingClaims().then(flush)}

@@ -50,10 +50,10 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(25);
+ expect(ids).toHaveLength(production?25:27);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
- for(const id of ids.filter(id=>production || id!=='changePatterns')){
+ for(const id of ids.filter(id=>production || !['changePatterns','secondTermReviewLearn','secondTermReviewHard'].includes(id))){
   await page.goto(site+'games/'+id+'.html');
   await expect(page).toHaveURL(site+'games/'+id+'.html');
   await expect(page.locator('main').first()).toBeVisible();await expect(page.locator('body')).not.toContainText('共有ランキング');
