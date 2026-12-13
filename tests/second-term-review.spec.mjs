@@ -1,11 +1,11 @@
 import {test,expect} from '@playwright/test';
 import {createDeck,IDS} from '../shared-src/site/second-term-model.js';
-const base='http://127.0.0.1:4173/preview/',scope='manabi_public_preview:';
+const production=process.env.MGL_SECOND_TERM_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),scope=production?'':'manabi_public_preview:';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page,game,best=0,math=0,options={}){
  await page.clock.install();
  await page.route('https://**/*',r=>r.abort());
- await page.addInitScript(({scope,game,best,math,options})=>{Math.random=()=>0;if(sessionStorage.getItem('seed'))return;sessionStorage.setItem('seed','1');localStorage.setItem(scope+'mgl_nickname','確認用');localStorage.setItem(scope+'mgl_'+game,JSON.stringify({best,streak:best,titles:[]}));localStorage.setItem(scope+'mgl_economy_v1',JSON.stringify({version:1,balances:{math,english:2000,japanese:0,science:0,social:0},owned:[],daily:{date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),games:{}},migrationVersion:1,legacy:{math:0,social:0,english:0}}));if(options.campaign)localStorage.setItem(scope+game+':campaign',JSON.stringify({start:Date.now()-1000,end:Date.now()+3600000}))},{scope,game,best,math,options});
+ await page.addInitScript(({scope,game,best,math,options})=>{Math.random=()=>0;if(sessionStorage.getItem('seed'))return;sessionStorage.setItem('seed','1');localStorage.setItem(scope+'mgl_nickname','確認用');if(!scope)localStorage.setItem('mgl_points',String(math));localStorage.setItem(scope+'mgl_'+game,JSON.stringify({best,streak:best,titles:[]}));localStorage.setItem(scope+'mgl_economy_v1',JSON.stringify({version:1,balances:{math,english:2000,japanese:0,science:0,social:0},owned:[],daily:{date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),games:{}},migrationVersion:1,legacy:{math:0,social:0,english:0}}));if(options.campaign)localStorage.setItem(scope+game+':campaign',JSON.stringify({start:Date.now()-1000,end:Date.now()+3600000}))},{scope,game,best,math,options});
 }
 const click=(page,s)=>page.locator(s).click();
 const keyMap={'+':'＋','-':'－','*':'×',':':'÷','(':'（',')':'）'};
@@ -32,7 +32,7 @@ test('both rewards hidden without unlock, direct purchase rejected, unit availab
  await setup(page,IDS[0],0,2000);await page.goto(base+'shop.html');for(const id of ['manabi-dragon','math-dragon']){await expect(page.locator('[data-product-id="'+id+'"]')).toHaveCount(0);expect(await page.evaluate(async id=>{try{await ManabiEconomy.buy(id,'math');return false}catch{return true}},id)).toBe(true)}await page.goto(base+'math-second-term.html?review=1');await expect(page.locator('[data-game-card]:visible')).toHaveCount(2);const rows=await page.locator('[data-game-card]:visible').evaluateAll(items=>items.map(i=>{const r=i.getBoundingClientRect();return {top:r.top,bottom:r.bottom}}));expect(rows[0].bottom).toBeLessThanOrEqual(rows[1].top);await expect(page.getByText('ヒントを見ながら解き方を覚えよう！',{exact:false})).toBeVisible();await expect(page.getByText('自分の力でテストレベルに挑戦！',{exact:false})).toBeVisible();await page.screenshot({path:info.outputPath('selection.png'),fullPage:true});
 });
 test('independent cap, campaign and clock',async({page})=>{
- await setup(page,IDS[0],25,0,{campaign:true});await page.goto(base+'games/'+IDS[0]+'.html?review=1');await click(page,'#challenge-menu');await click(page,'#challenge-start');await fill(page,createDeck(false,()=>0).next());await click(page,'#submit');await expect(page.locator('#points')).toHaveText('2');await page.clock.fastForward(120000);await expect(page.locator('#gate-title')).toContainText('終了');
+ await setup(page,IDS[0],25,0,{campaign:true});await page.goto(base+'games/'+IDS[0]+'.html?review=1');await click(page,'#challenge-menu');await click(page,'#challenge-start');await fill(page,createDeck(false,()=>0).next());await click(page,'#submit');await expect(page.locator('#points')).toHaveText(production?'1':'2');await page.clock.fastForward(120000);await expect(page.locator('#gate-title')).toContainText('終了');
 });
 
 for(const [i,game] of IDS.entries())test('three progressive hints in every category and one title animation per threshold '+game,async({page},info)=>{

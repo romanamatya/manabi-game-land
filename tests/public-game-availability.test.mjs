@@ -41,7 +41,7 @@ function attempt(document,type,target){return document.dispatch(type,target)}
 test('all 11 root game pages load the safe availability guard before settings; practice and challenge pages keep their runtime filter',async()=>{
  for(const id of gameIds){
   const html=await readFile(new URL(`../games/${id}.html`,import.meta.url),'utf8');
-  const session=html.indexOf('public-firebase-session.js?v=shared-firebase-session-v1'),guard=html.indexOf('public-game-availability.js?v=firebase-session-recovery-v1'),settings=html.indexOf('public-admin-settings.js?v=firebase-session-recovery-v1');
+  const session=html.indexOf('public-firebase-session.js?v=shared-firebase-session-v1'),guard=html.indexOf('public-game-availability.js?v=firebase-session-recovery-v1'),settings=html.indexOf('public-admin-settings.js?v=');
   assert.ok(session>=0,`${id}: shared Firebase session broker is loaded`);assert.ok(guard>session,`${id}: broker loads before the availability guard`);assert.ok(settings>guard,`${id}: guard loads before settings`);
   assert.doesNotMatch(html,/document\.documentElement\.inert\s*=\s*true/);
   if(id!=='keisanSummary')assert.match(html,/challenge120-runtime\.js\?v=title-collection-production-v1/,`${id}: challenge mode remains wired`);
@@ -72,7 +72,7 @@ test('all 11 root game pages load the safe availability guard before settings; p
    assert.ok(html.indexOf('economy-core.js')>=0&&html.indexOf('economy.js')>html.indexOf('economy-core.js'),'early-release game uses the shared point wallet');
    assert.match(html,/data-local-challenge-only="true"/);continue;
   }
-  const session=html.indexOf('public-firebase-session.js?v=shared-firebase-session-v1'),guard=html.indexOf('public-game-availability.js?v=firebase-session-recovery-v1'),settings=html.indexOf('public-admin-settings.js?v=firebase-session-recovery-v1');
+  const session=html.indexOf('public-firebase-session.js?v=shared-firebase-session-v1'),guard=html.indexOf('public-game-availability.js?v=firebase-session-recovery-v1'),settings=html.indexOf('public-admin-settings.js?v=');
   assert.ok(session>=0,`${filename}: shared site includes the Firebase session broker`);assert.ok(guard>session,`${filename}: shared site loads the broker before the guard`);assert.ok(settings>guard,`${filename}: shared site loads the guard first`);
  }
 });

@@ -28,3 +28,11 @@ test('economy: verify canonical responses, independent caps, restricted price an
 test('story subtraction accepts sequential subtraction but not an accidental equal value',()=>{for(let seed=0;seed<10000;seed+=101){const p=makeQuestion({kind:7,hard:true,seed});const expr=p.answers.expression;const m=/^(\d+)-\((\d+\*\d+)\+(\d+)\)$/.exec(expr);if(m){assert.equal(grade(p,{...fields(p),expression:m[1]+'-'+m[2]+'-'+m[3]}).status,'correct');assert.equal(grade(p,{...fields(p),expression:p.meta.answer.toString()+'+0'}).status,'wrong');return}}assert.fail('no subtraction scenario')});
 
 test('long division steps including zero quotient digit and remainder',()=>{for(const [n,d,expected] of [[132,12,[1,12,1,1,12,0]],[125,12,[1,12,0,0,0,5]],[85,20,[4,80,5]],[256,24,[1,24,1,0,0,16]]])assert.deepEqual(divisionSteps(n,d).map(s=>s.answer),expected)});
+
+test('released production models, titles and reward art match the reviewed originals',()=>{
+ for(const file of ['second-term-model.js','second-term.css',...['learn','hard'].flatMap(kind=>[3,5,10,15,25].map(at=>'assets/second-term-titles/'+kind+'-'+at+'.png')),'assets/avatars/manabi_dragon.png','assets/avatars/math_dragon.png'])assert.deepEqual(fs.readFileSync(file),fs.readFileSync('shared-src/site/'+file),file);
+ const context={window:{},structuredClone,globalThis:null};context.globalThis=context;context.ManabiSecondTermQuestions={makeQuestion,grade};vm.runInNewContext(fs.readFileSync('economy-core.js','utf8'),context);const c=context.window.ManabiEconomyCore||context.ManabiEconomyCore;let wallet=c.initial();
+ wallet.balances.math=120;wallet.balances.science=45;wallet.owned=['genki-kun','icon-005'];wallet.daily={date:'2026-12-13',games:{changePatterns:24,secondTermReviewLearn:49,secondTermReviewHard:49}};
+ for(const [i,id] of IDS.entries()){const p=makeQuestion({kind:0,seed:123,hard:!!i});assert.equal(c.correct(id,c.canonicalPrompt(id,p.prompt),fields(p)),true);for(let j=0;j<3;j++)wallet=c.reward(wallet,id,true,'2026-12-13',{multiplier:1,cap:50}).wallet;assert.equal(wallet.daily.games[id],50)}
+ assert.equal(wallet.balances.math,122);assert.equal(wallet.balances.science,45);assert.equal(wallet.daily.games.changePatterns,24);assert.deepEqual(wallet.owned,['genki-kun','icon-005']);assert.equal(c.genkiEligible({},wallet),true);
+});
