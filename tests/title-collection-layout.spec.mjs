@@ -50,7 +50,7 @@ test('all released games launch without ranking requests or controls',async({pag
  await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',metalHeat:'published',fractionCompare:'published'});
  await page.goto(site+'titles.html');
  const ids=await page.evaluate(()=>window.ManabiProfileCatalog.map(g=>g.id));
- expect(ids).toHaveLength(production?25:27);
+ expect(ids).toHaveLength(27);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
  for(const id of ids.filter(id=>production || !['changePatterns','secondTermReviewLearn','secondTermReviewHard'].includes(id))){
@@ -88,7 +88,7 @@ if(production)for(const size of sizes)test('math units preserve all games and co
  await expect(unit).toContainText('5 / 10個');
  await expect(unit).toContainText('2ゲーム');
  await expect(unit.getByRole('progressbar')).not.toHaveClass('complete');
- await expect(page.locator('.math-unit-row')).toHaveCount(4);
+ await expect(page.locator('.math-unit-row')).toHaveCount(5);
  await expect(unit.locator('+ [data-unit-id="change-patterns"]')).toContainText('変わり方調べ');
  await clean(page,{scroll:true});
  await unit.getByRole('link').click();
