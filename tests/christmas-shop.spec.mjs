@@ -67,11 +67,10 @@ test('host leaves waiting screen using authenticated HTTP recheck when listener 
  try{
  const host=await a.newPage(),guest=await b.newPage();
  await Promise.all([host.goto(url+'?emulator=1'),guest.goto(url+'?emulator=1')]);
+ // Block the realtime listener before creating the room; writes and direct HTTP reads still work.
+ await host.route(/\/google\.firestore\.v1\.Firestore\/Listen\/channel/,route=>route.abort());
  await host.locator('#create').click();
  await expect(host.locator('#waiting')).toBeVisible({timeout:30000});
- // Explicitly disconnect the realtime listener to simulate a stalled proxy stream.
- await host.evaluate(()=>{});
- await host.route(/\/google\.firestore\.v1\.Firestore\/Listen\/channel/,route=>route.abort());
  await guest.locator('#roomInput').fill(await host.locator('#roomCode').textContent());
  await guest.locator('#join').click();
  await expect(guest.locator('#customer')).toBeVisible({timeout:30000});
