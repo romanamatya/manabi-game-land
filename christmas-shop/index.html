@@ -32,7 +32,7 @@ function applyRoom(data,server){
  if(!data||!Array.isArray(data.messages)||!Number.isInteger(data.round))return;
  if(room&&(data.round<room.round||data.messages.length<room.messages.length||(room.guest&&!data.guest)))return;
  const wasConnected=connected;if(server){connected=true;lastServerAt=Date.now()}
- const signature=JSON.stringify([data.guest,data.round,data.messages]);const changed=signature!==lastRoomSignature;room=data;lastRoomSignature=signature;
+ const signature=JSON.stringify([data.guest,data.round,data.messages.map(m=>[m.item,m.qty,m.round])]);const changed=signature!==lastRoomSignature;room=data;lastRoomSignature=signature;
  if(!room.guest){$('lobby').hidden=true;$('waiting').hidden=false;$('activity').hidden=true;if(changed||!wasConnected&&connected)status(connected?'相手を待っています。':'通信を確認中です…');return}
  if(stage!==room.round){selected=null;ready=false}
  stage=room.round;
