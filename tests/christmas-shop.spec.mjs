@@ -1,62 +1,54 @@
 import { test, expect } from '@playwright/test';
 const url='http://127.0.0.1:4173/christmas-shop/';
-async function send(page,item,qty){
- await page.locator('[data-item="'+item+'"]').click();
- await page.locator('[data-qty="'+qty+'"]').click();
- await page.locator('#send').click();
-}
-async function place(page,count){
- for(let i=0;i<count;i++){
-  await page.locator('#tray button').first().click();
-  await page.locator('#tree').click({position:{x:100+i*55,y:110+i*35}});
- }
- await expect(page.locator('.orn')).toHaveCount(count);
-}
-test('offline mode keeps both completed trees',async({page})=>{
+test('opens straight into solo decorating without external communication',async({page})=>{
+ const external=[];
+ page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4173/'))external.push(r.url())});
  await page.goto(url);
- await page.locator('#offline').click();
- await send(page,'star',2);
- await place(page,2);
- await page.locator('#done').click();
- await send(page,'bell',1);
- await place(page,1);
- await page.locator('#done').click();
- await page.locator('#firstTree').click();
+ await expect(page.locator('#items button')).toHaveCount(8);
+ await expect(page.locator('#tree')).toBeVisible();
+ await expect(page.locator('#roomInput')).toHaveCount(0);
+ await page.locator('[data-item="star"]').click();
+ await page.locator('#tree').click({position:{x:100,y:110}});
+ await page.locator('#tree').click({position:{x:160,y:160}});
  await expect(page.locator('.orn')).toHaveCount(2);
- await page.locator('#secondTree').click();
+ await page.locator('[data-item="bell"]').click();
+ await expect(page.locator('#phrase')).toHaveText('I want a bell.');
+ await page.locator('#tree').click({position:{x:220,y:210}});
+ await expect(page.locator('.orn')).toHaveCount(3);
+ await page.locator('#undo').click();
+ await expect(page.locator('.orn')).toHaveCount(2);
+ await page.locator('.orn').first().click();
+ await page.locator('#remove').click();
  await expect(page.locator('.orn')).toHaveCount(1);
+ await page.locator('#done').click();
+ await expect(page.locator('#palette')).toBeHidden();
+ await expect(page.locator('#hint')).toHaveText('Merry Christmas!');
+ await page.locator('#edit').click();
+ await expect(page.locator('#palette')).toBeVisible();
+ await expect(page.locator('.orn')).toHaveCount(1);
+ page.once('dialog',d=>d.accept());
+ await page.locator('#reset').click();
+ await expect(page.locator('.orn')).toHaveCount(0);
+ await page.locator('#undo').click();
+ await expect(page.locator('.orn')).toHaveCount(1);
+ expect(external).toEqual([]);
 });
-test('separate browser contexts exchange gifts, switch roles and see own tree',async({browser})=>{
- const a=await browser.newContext({viewport:{width:1024,height:768},hasTouch:true});
- const b=await browser.newContext({viewport:{width:1024,height:768},hasTouch:true});
- try{
- const host=await a.newPage(),guest=await b.newPage();
- await Promise.all([host.goto(url+'?emulator=1'),guest.goto(url+'?emulator=1')]);
- await host.locator('#create').click();
- await expect(host.locator('#roomCode')).toHaveText(/^\d{6}$/,{timeout:30000});
- await guest.locator('#roomInput').fill(await host.locator('#roomCode').textContent());
- await guest.locator('#join').click();
- await expect(host.locator('#shop')).toBeVisible({timeout:30000});
- await expect(guest.locator('#customer')).toBeVisible({timeout:30000});
- await expect(host.locator('#customer')).toBeHidden();
- await expect(guest.locator('#shop')).toBeHidden();
- await send(host,'star',2);
- await expect(guest.locator('#tray button')).toHaveCount(2,{timeout:15000});
- await place(guest,2);
- await guest.locator('#done').click();
- await expect(guest.locator('#shop')).toBeVisible({timeout:15000});
- await expect(host.locator('#customer')).toBeVisible({timeout:15000});
- await guest.locator('[data-item="bell"]').click();
- await guest.locator('[data-qty="1"]').click();
- const swipe=guest.locator('#swipe');const box=await swipe.boundingBox();
- await guest.mouse.move(box.x+20,box.y+20);await guest.mouse.down();
- await guest.mouse.move(box.x+120,box.y+20,{steps:6});await guest.mouse.up();
- await expect(host.locator('#tray button')).toHaveCount(1,{timeout:15000});
- await place(host,1);
- await host.locator('#done').click();
- await expect(host.locator('#end')).toBeVisible({timeout:15000});
- await expect(guest.locator('#end')).toBeVisible({timeout:15000});
- await expect(host.locator('.orn')).toHaveCount(1);
- await expect(guest.locator('.orn')).toHaveCount(2);
- }finally{await a.close();await b.close()}
+test('drag from palette and reposition decoration',async({page})=>{
+ await page.setViewportSize({width:1024,height:768});
+ await page.goto(url);
+ const a=await page.locator('[data-item="ribbon"]').boundingBox(),b=await page.locator('#tree').boundingBox();
+ await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();
+ await page.mouse.move(b.x+b.width*.5,b.y+b.height*.4,{steps:12});await page.mouse.up();
+ await expect(page.locator('.orn')).toHaveCount(1);
+ const first=page.locator('.orn').first(),box=await first.boundingBox();
+ const old=await first.getAttribute('style');
+ await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
+ await page.mouse.move(b.x+b.width*.7,b.y+b.height*.65,{steps:12});await page.mouse.up();
+ await expect(page.locator('.orn')).toHaveCount(1);
+ expect(await first.getAttribute('style')).not.toBe(old);
+ await page.locator('#done').click();
+ page.once('dialog',d=>d.accept());
+ await page.locator('#restart').click();
+ await expect(page.locator('.orn')).toHaveCount(0);
+ await expect(page.locator('#palette')).toBeVisible();
 });
