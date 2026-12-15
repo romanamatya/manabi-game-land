@@ -60,3 +60,22 @@ test('separate browser contexts exchange gifts, switch roles and see own tree',a
  await expect(guest.locator('.orn')).toHaveCount(2);
  }finally{await a.close();await b.close()}
 });
+
+test('host leaves waiting screen using authenticated HTTP recheck when listener is blocked',async({browser})=>{
+ const a=await browser.newContext({viewport:{width:1024,height:768}});
+ const b=await browser.newContext({viewport:{width:1024,height:768}});
+ try{
+ const host=await a.newPage(),guest=await b.newPage();
+ await Promise.all([host.goto(url+'?emulator=1'),guest.goto(url+'?emulator=1')]);
+ await host.locator('#create').click();
+ await expect(host.locator('#waiting')).toBeVisible({timeout:30000});
+ // Explicitly disconnect the realtime listener to simulate a stalled proxy stream.
+ await host.evaluate(()=>{});
+ await host.route(/\/google\.firestore\.v1\.Firestore\/Listen\/channel/,route=>route.abort());
+ await guest.locator('#roomInput').fill(await host.locator('#roomCode').textContent());
+ await guest.locator('#join').click();
+ await expect(guest.locator('#customer')).toBeVisible({timeout:30000});
+ await expect(host.locator('#shop')).toBeVisible({timeout:20000});
+ await expect(host.locator('#waiting')).toBeHidden();
+ }finally{await a.close();await b.close()}
+});
