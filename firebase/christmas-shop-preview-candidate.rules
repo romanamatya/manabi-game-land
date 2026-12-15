@@ -265,21 +265,11 @@ service cloud.firestore {
           && old.messages.size() > 0 && old.messages[old.messages.size()-1].round == old.round
           && next.round == old.round + 1 && next.diff(old).affectedKeys().hasOnly(['round']);
       }
-      allow get: if anonymous() && code.matches('^[0-9]{6} { allow read, write: if false; }
-  }
-}
-
-
-)
+      allow get: if anonymous() && code.matches('^[0-9]{6}$')
         && (!exists(/databases/$(database)/documents/christmasShopRooms/$(code))
           || (alive(resource.data) && (member(resource.data) || resource.data.guest == '')));
       allow list: if false;
-      allow create: if anonymous() && code.matches('^[0-9]{6} { allow read, write: if false; }
-  }
-}
-
-
-)
+      allow create: if anonymous() && code.matches('^[0-9]{6}$')
         && validRoom(request.resource.data) && request.resource.data.host == request.auth.uid
         && request.resource.data.guest == '' && request.resource.data.round == 0
         && request.resource.data.messages.size() == 0 && request.resource.data.created == request.time;
