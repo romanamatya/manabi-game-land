@@ -169,3 +169,5 @@ for (const [id,label,kind,names] of [
  ['secondTermReviewLearn','2学期のまとめ「覚えよう！」','learn',['復習ルーキー','復習ハンター','復習マスター','復習の達人','復習の覇王']],
  ['secondTermReviewHard','2学期のまとめ「ゲキムズ⁉︎」','hard',['算数チャレンジャー','算数ファイター','算数エキスパート','算数の英雄','算数の絶対王者']]
 ]) window.ManabiProfileCatalog.push({id,name:label,subject:'math',page:'math-second-term.html',field:id+'BestStreak',rankingEnabled:false,titles:[3,5,10,15,25].map((at,i)=>({id:id+':'+at,at,name:names[i],standalone:true,image:'assets/second-term-titles/'+kind+'-'+at+'.png'}))});
+
+window.ManabiProfileCatalog.push({id:'connectingWords',name:'二つのことがらをつなぐ言葉',subject:'japanese',page:'japanese.html',field:'connectingWordsBestStreak',rankingEnabled:false,titles:[3,5,10,15,25].map((at,i)=>({id:'connectingWords:'+at,at,name:['つなぎ言葉ルーキー','つなぎ言葉ハンター','つなぎ言葉マスター','つなぎ言葉の達人','つなぎ言葉の覇王'][i],standalone:true,image:'assets/connecting-words-titles/'+at+'.png'}))});

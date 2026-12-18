@@ -23,13 +23,24 @@ test('shared wallet canonical grading, wrong answer, 50 point cap, double campai
  assert.equal(c.reward(w,GAME,false,'2026-12-19').granted,0);assert.equal(c.reward(w,GAME,true,'2026-12-19').granted,1);
  assert.throws(()=>c.canonicalPrompt(GAME,{id:'x'}));
 });
-test('approved title images are 512px RGBA and preview-only registration',()=>{
+test('approved title images are 512px RGBA and preview and released production registration',()=>{
  const ctx={window:{}};vm.runInNewContext(fs.readFileSync('shared-src/site/profile-catalog.js','utf8'),ctx);const g=ctx.window.ManabiProfileCatalog.find(g=>g.id===GAME);assert.equal(g.subject,'japanese');assert.equal(g.rankingEnabled,false);assert.deepEqual(Array.from(g.titles,t=>t.at),[3,5,10,15,25]);for(const t of g.titles){const b=fs.readFileSync('shared-src/site/'+t.image);assert.equal(b.readUInt32BE(16),512);assert.equal(b.readUInt32BE(20),512);assert.equal(b[25],6);assert.deepEqual(b,fs.readFileSync('preview/'+t.image))}
- const config=JSON.parse(fs.readFileSync('environments/preview.json'));assert.equal(config.projectId,'manabi-game-landcheck');assert.ok(config.staticLocalGameIds.includes(GAME));assert.ok(config.visibilityGameIds.includes(GAME));const prod=JSON.parse(fs.readFileSync('environments/production.json'));assert.ok(![...prod.gameIds,...prod.staticLocalGameIds].includes(GAME));assert.equal(fs.existsSync('games/connectingWords.html'),false);
+ const config=JSON.parse(fs.readFileSync('environments/preview.json'));assert.equal(config.projectId,'manabi-game-landcheck');assert.ok(config.staticLocalGameIds.includes(GAME));assert.ok(config.visibilityGameIds.includes(GAME));const prod=JSON.parse(fs.readFileSync('environments/production.json'));assert.ok(![...prod.gameIds,...prod.staticLocalGameIds].includes(GAME));assert.equal(fs.existsSync('games/connectingWords.html'),true);
 });
 test('preview settings fail closed, local campaign and analysis are isolated, no Firebase requests',()=>{
  const data=new Map();const win={MANABI_BACKEND_CONFIG:{mode:'preview',expectedProjectId:'manabi-game-landcheck',staticLocalGameIds:[GAME]},addEventListener(){},removeEventListener(){},dispatchEvent(){}};
  const ctx={window:win,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},location:{href:'https://example.test/preview/games/connectingWords.html'},URL,Date,Event};
  vm.runInNewContext(fs.readFileSync('shared-src/site/connecting-words-preview.js','utf8'),ctx);const a=win.ManabiConnectingWordsPreview;assert.equal(a.status(),'hidden');a.setPublished(true);assert.equal(a.status(),'published');a.setCampaign(true);assert.equal(a.policy().multiplier,2);a.setCampaign(false);assert.equal(a.policy().multiplier,1);a.record(0,false);a.record(0,true);a.play();assert.equal(a.analysis()[0].attempts,2);assert.equal(a.analysis()[0].correct,1);assert.equal(a.analysis().plays,1);assert.ok([...data.keys()].every(k=>k.startsWith('manabi_public_preview:connectingWords:')));
  const bad={...ctx,window:{MANABI_BACKEND_CONFIG:{...win.MANABI_BACKEND_CONFIG,mode:'production'}}};vm.runInNewContext(fs.readFileSync('shared-src/site/connecting-words-preview.js','utf8'),bad);assert.equal(bad.window.ManabiConnectingWordsPreview,undefined);
+});
+
+test('released production uses the approved 90 questions, art, and canonical wallet without Firebase writes',()=>{
+ for(const file of ['connecting-words-model.js','connecting-words.css',...[3,5,10,15,25].map(n=>'assets/connecting-words-titles/'+n+'.png')])assert.deepEqual(fs.readFileSync(file),fs.readFileSync('shared-src/site/'+file));
+ const ctx={window:{},structuredClone,ManabiConnectingWordsQuestions:{canonicalPrompt,grade}};
+ vm.runInNewContext(fs.readFileSync('economy-core.js','utf8'),ctx);const c=ctx.window.ManabiEconomyCore||ctx.ManabiEconomyCore;let w=c.initial();w.balances.math=83;w.balances.japanese=41;w.owned=['icon-005'];
+ for(let i=0;i<60;i++){const q=BANK[i%BANK.length];w=c.reward(w,GAME,c.correct(GAME,c.canonicalPrompt(GAME,q),q.answer),'2026-12-18',{multiplier:1,cap:50}).wallet}
+ assert.equal(w.balances.japanese,91);assert.equal(w.balances.math,83);assert.deepEqual(w.owned,['icon-005']);assert.equal(w.daily.games[GAME],50);
+ const win={};vm.runInNewContext(fs.readFileSync('environment.js','utf8'),{window:win,location:{pathname:'/'}});assert.ok(win.MANABI_BACKEND_CONFIG.staticLocalGameIds.includes(GAME));assert.ok(!win.MANABI_BACKEND_CONFIG.managedVisibilityGameIds.includes(GAME));assert.equal(win.MANABI_BACKEND_CONFIG.expectedProjectId,'manabi-game-land');
+ const data=new Map();win.manabiStorage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};
+ vm.runInNewContext(fs.readFileSync('connecting-words-production.js','utf8'),{window:win});const set=win.ManabiConnectingWordsProduction;set.subscribe(s=>assert.equal(s,'published'));assert.equal(set.policy().multiplier,1);set.record(5,false);set.record(5,true);set.play();assert.deepEqual(JSON.parse(data.get('connectingWords:analysis')),{5:{attempts:2,correct:1},plays:1});
 });
