@@ -17,7 +17,7 @@ function accept(result){result.wallet=localStore.commit({...result.wallet,claime
 const localLock=pointFallback.nativeLock;
 async function ready(){if(api)return api;const config=window.MANABI_BACKEND_CONFIG;if(!config?.firebase?.projectId)throw Error('campaign-config-unavailable');if(!window.ManabiFirebaseSession?.open)throw Error('firebase-session-unavailable');api=await window.ManabiFirebaseSession.open(config.firebase);return api}
 const campaignCache=new Map();
-async function campaignPolicy(game,at){if(game==='changePatterns'&&preview&&window.ManabiChangePatternsPreview?.campaignPolicy)return window.ManabiChangePatternsPreview.campaignPolicy(at);const config=window.MANABI_BACKEND_CONFIG;if(config?.campaignsEnabled!==true||!config.gameIds?.includes(game))return {multiplier:1,cap:50};try{const {F,db}=await ready(),cached=campaignCache.get(game);let setting=cached?.until>Date.now()?cached.value:null;if(!setting){const root=config.environment==='previewSpark/v1'?'previewSpark/v1':'productionAdmin/v1',snap=await F.getDocFromServer(F.doc(db,root+'/gameSettings',game));setting=snap.exists()?snap.data():null;campaignCache.set(game,{value:setting,until:Date.now()+15000})}const c=setting?.campaign;if(c?.enabled===true&&Number.isSafeInteger(c.startAt)&&Number.isSafeInteger(c.endAt)&&c.startAt<=at&&at<c.endAt)return {multiplier:2,cap:50};return {multiplier:1,cap:50}}catch{return {multiplier:1,cap:50}}}
+async function campaignPolicy(game,at){if(game==='connectingWords'&&preview&&window.ManabiConnectingWordsPreview)return window.ManabiConnectingWordsPreview.policy(at);if(game==='changePatterns'&&preview&&window.ManabiChangePatternsPreview?.campaignPolicy)return window.ManabiChangePatternsPreview.campaignPolicy(at);const config=window.MANABI_BACKEND_CONFIG;if(config?.campaignsEnabled!==true||!config.gameIds?.includes(game))return {multiplier:1,cap:50};try{const {F,db}=await ready(),cached=campaignCache.get(game);let setting=cached?.until>Date.now()?cached.value:null;if(!setting){const root=config.environment==='previewSpark/v1'?'previewSpark/v1':'productionAdmin/v1',snap=await F.getDocFromServer(F.doc(db,root+'/gameSettings',game));setting=snap.exists()?snap.data():null;campaignCache.set(game,{value:setting,until:Date.now()+15000})}const c=setting?.campaign;if(c?.enabled===true&&Number.isSafeInteger(c.startAt)&&Number.isSafeInteger(c.endAt)&&c.startAt<=at&&at<c.endAt)return {multiplier:2,cap:50};return {multiplier:1,cap:50}}catch{return {multiplier:1,cap:50}}}
 function questionId(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
 function begin(game,prompt){const context={game,prompt:structuredClone(prompt),id:questionId(),startedAt:Date.now(),answered:false};return context}
 function queueItem(item){const pending=read(outboxKey,[]);if(pending.some(x=>x.id===item.id)||memoryOutbox.has(item.id))return;pending.push(item);try{storage.setItem(outboxKey,JSON.stringify(pending))}catch{try{const backup=JSON.parse(window.sessionStorage?.getItem(sessionOutboxKey)||'[]');if(!backup.some(x=>x.id===item.id)){backup.push(item);window.sessionStorage.setItem(sessionOutboxKey,JSON.stringify(backup))}}catch{memoryOutbox.set(item.id,item)}}}
@@ -71,12 +71,13 @@ async function flush(){
    while(true){
     const item=firstQueued();if(!item)break;
     if(item.game==='metalHeat'&&!globalThis.ManabiMetalHeatQuestions){
-     const {questionFromPrompt}=await import('./metal-heat-model.js?v=e37f5e75c0df');
+     const {questionFromPrompt}=await import('./metal-heat-model.js?v=c0a08c1e24c6');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
-    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=e37f5e75c0df');}
+    if(item.game==='connectingWords'&&!globalThis.ManabiConnectingWordsQuestions)globalThis.ManabiConnectingWordsQuestions=await import('./connecting-words-model.js?v=c0a08c1e24c6');
+    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=c0a08c1e24c6');}
     if(item.game==='changePatterns'&&item.prompt?.stage!==undefined&&!globalThis.ManabiChangePatternsQuestions){
-     const module=await import('./change-patterns-model.js?v=e37f5e75c0df');
+     const module=await import('./change-patterns-model.js?v=c0a08c1e24c6');
      globalThis.ManabiChangePatternsQuestions=module;
     }
     const policy=item.policy||await campaignPolicy(item.game,item.answeredAt||0);
