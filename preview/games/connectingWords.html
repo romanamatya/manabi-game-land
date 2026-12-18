@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<title>二つのことがらをつなぐ言葉｜マナビクエスト</title>
+<link rel="stylesheet" href="../game-home.css?v=c0a08c1e24c6"><link rel="stylesheet" href="../connecting-words.css?v=c0a08c1e24c6">
+<script src="../environment.js?v=c0a08c1e24c6"></script><script src="../environment-runtime.js?v=c0a08c1e24c6"></script>
+<script src="../connecting-words-preview.js?v=c0a08c1e24c6"></script>
+<script src="../economy-core.js?v=c0a08c1e24c6"></script><script src="../storage-adapters.js?v=c0a08c1e24c6"></script><script src="../economy.js?v=c0a08c1e24c6"></script>
+<script src="../profile-catalog.js?v=c0a08c1e24c6"></script><script src="../challenge120-core.js?v=c0a08c1e24c6"></script>
+<script src="../celebration-effects.js?v=c0a08c1e24c6"></script>
+</head>
+<body data-score-game="connectingWords">
+<header><a href="../japanese.html">← 国語へ戻る</a><h1>二つのことがらをつなぐ言葉</h1><a class="mq-game-home" href="../index.html" aria-label="マナビクエストのトップへ戻る"><img src="../assets/title.png" alt="マナビクエスト"></a></header>
+<div class="cw-layout">
+<aside class="cw-panel stats" aria-label="記録">
+<dl><dt>連続正解</dt><dd><span id="streak">0</span>問</dd><dt>最高記録</dt><dd><span id="best">0</span>問</dd><dt>国語ポイント</dt><dd><span id="points">0</span><small id="economyDailyStatus" role="status"></small></dd><dt>今回の獲得</dt><dd><span id="earned">0</span>pt</dd></dl>
+<p id="clock">練習・時間制限なし</p><button type="button" id="challenge-menu" hidden>120秒チャレンジ</button>
+</aside>
+<main class="cw-panel">
+<section id="access" role="status">このゲームは現在非公開です。</section>
+<section id="playing" hidden>
+<div class="meta"><span>つなぎ言葉</span><span id="number"></span></div>
+<p class="instruction">あてはまる言葉を選ぼう</p>
+<h2 id="sentence"></h2>
+<div id="choices" class="choices" aria-label="選択肢"></div>
+<p id="hint" role="status" aria-live="polite" hidden></p>
+</section>
+<section id="gate" hidden><h2 id="gate-title">120秒チャレンジ</h2><p id="gate-message"></p><div class="gate-actions"><button id="challenge-start" type="button">スタート</button><button id="practice" type="button">練習に戻る</button></div></section>
+</main>
+<aside class="cw-panel titles"><h2>称号タワー</h2><ol id="titles"></ol></aside>
+</div>
+<div id="verdict" role="status" aria-live="polite" hidden></div>
+<script type="module" src="../connecting-words-game.js?v=c0a08c1e24c6"></script>
+</body></html>

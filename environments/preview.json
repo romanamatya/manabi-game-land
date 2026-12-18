@@ -51,7 +51,8 @@
     "fractionCalculationInput",
     "changePatterns",
     "secondTermReviewLearn",
-    "secondTermReviewHard"
+    "secondTermReviewHard",
+    "connectingWords"
   ],
   "rankingsRetired": true,
   "latestGameId": "fractionTransform",
@@ -65,7 +66,8 @@
     "fractionCalculationInput",
     "changePatterns",
     "secondTermReviewLearn",
-    "secondTermReviewHard"
+    "secondTermReviewHard",
+    "connectingWords"
   ],
   "managedVisibilityGameIds": [
     "verticalParallel",
