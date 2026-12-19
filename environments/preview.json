@@ -52,7 +52,8 @@
     "changePatterns",
     "secondTermReviewLearn",
     "secondTermReviewHard",
-    "connectingWords"
+    "connectingWords",
+    "modifierWords"
   ],
   "rankingsRetired": true,
   "latestGameId": "fractionTransform",
@@ -67,7 +68,8 @@
     "changePatterns",
     "secondTermReviewLearn",
     "secondTermReviewHard",
-    "connectingWords"
+    "connectingWords",
+    "modifierWords"
   ],
   "managedVisibilityGameIds": [
     "verticalParallel",
