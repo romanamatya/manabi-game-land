@@ -176,3 +176,5 @@ for (const [id,label,kind,names] of [
 ]) window.ManabiProfileCatalog.push({id,name:label,subject:'math',page:'math-second-term.html',field:id+'BestStreak',rankingEnabled:false,titles:[3,5,10,15,25].map((at,i)=>({id:id+':'+at,at,name:names[i],standalone:true,image:'assets/second-term-titles/'+kind+'-'+at+'.png'}))});
 
 window.ManabiProfileCatalog.push({id:'connectingWords',name:'二つのことがらをつなぐ言葉',subject:'japanese',page:'japanese.html',field:'connectingWordsBestStreak',rankingEnabled:false,titles:[3,5,10,15,25].map((at,i)=>({id:'connectingWords:'+at,at,name:['つなぎ言葉ルーキー','つなぎ言葉ハンター','つなぎ言葉マスター','つなぎ言葉の達人','つなぎ言葉の覇王'][i],standalone:true,image:'assets/connecting-words-titles/'+at+'.png'}))});
+
+window.ManabiProfileCatalog.push({id:'modifierWords',name:'修飾語',subject:'japanese',page:'japanese.html',field:'modifierWordsBestStreak',rankingEnabled:false,titles:[3,5,10,15,25].map((at,i)=>({id:'modifierWords:'+at,at,name:['修飾語ルーキー','修飾語ハンター','修飾語マスター','修飾語の達人','修飾語の覇王'][i],standalone:true,image:'assets/modifier-words-titles/'+at+'.png'}))});

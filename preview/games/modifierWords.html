@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<title>修飾語｜マナビクエスト</title>
+<link rel="stylesheet" href="../game-home.css?v=a0b3e8de1fd6"><link rel="stylesheet" href="../modifier-words.css?v=a0b3e8de1fd6">
+<script src="../environment.js?v=a0b3e8de1fd6"></script><script src="../environment-runtime.js?v=a0b3e8de1fd6"></script>
+<script src="../modifier-words-preview.js?v=a0b3e8de1fd6"></script>
+<script src="../economy-core.js?v=a0b3e8de1fd6"></script><script src="../storage-adapters.js?v=a0b3e8de1fd6"></script><script src="../economy.js?v=a0b3e8de1fd6"></script>
+<script src="../profile-catalog.js?v=a0b3e8de1fd6"></script><script src="../challenge120-core.js?v=a0b3e8de1fd6"></script>
+<script src="../celebration-effects.js?v=a0b3e8de1fd6"></script>
+</head>
+<body data-score-game="modifierWords">
+<header><a href="../japanese.html">← 国語へ戻る</a><h1>修飾語</h1><a class="mq-game-home" href="../index.html" aria-label="マナビクエストのトップへ戻る"><img src="../assets/title.png" alt="マナビクエスト"></a></header>
+<div class="cw-layout">
+<aside class="cw-panel stats" aria-label="記録">
+<dl><dt>連続正解</dt><dd><span id="streak">0</span>問</dd><dt>最高記録</dt><dd><span id="best">0</span>問</dd><dt>国語ポイント</dt><dd><span id="points">0</span><small id="economyDailyStatus" role="status"></small></dd><dt>今回の獲得</dt><dd><span id="earned">0</span>pt</dd></dl>
+<p id="clock">練習・時間制限なし</p><button type="button" id="challenge-menu" hidden>120秒チャレンジ</button>
+</aside>
+<main class="cw-panel">
+<section id="access" role="status">このゲームは現在非公開です。</section>
+<section id="playing" hidden>
+<div class="meta"><span>修飾語</span><span id="number"></span></div>
+<p class="instruction">赤い言葉は、どの言葉をくわしく説明していますか。</p>
+<h2 id="sentence"></h2>
+<div id="choices" class="choices" aria-label="選択肢"></div>
+<section class="howto"><strong>解き方のポイント</strong><ol><li>赤い言葉を読む。</li><li>ほかの言葉とつなげて読む。</li><li>意味が自然につながる言葉を見つける。</li></ol></section><section id="hint" role="status" aria-live="polite" data-empty="true"></section>
+</section>
+<section id="gate" hidden><h2 id="gate-title">120秒チャレンジ</h2><p id="gate-message"></p><div class="gate-actions"><button id="challenge-start" type="button">スタート</button><button id="practice" type="button">練習に戻る</button></div></section>
+</main>
+<aside class="cw-panel titles"><h2>称号タワー</h2><ol id="titles"></ol></aside>
+</div>
+<div id="verdict" role="status" aria-live="polite" hidden></div>
+<script type="module" src="../modifier-words-game.js?v=a0b3e8de1fd6"></script>
+</body></html>
