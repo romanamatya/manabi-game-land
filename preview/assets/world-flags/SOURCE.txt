@@ -1,0 +1,5 @@
+Source: https://github.com/hampusborgos/country-flags
+Revision: c09927e63705529bbf59ca6684cd9b23225dddad
+The SVG files are copied without modification. Upstream README states that flag designs are public domain, based on Wikimedia Commons and national specifications; national restrictions on flag use may apply. Used for educational identification only.
+Scope: UN 193 members and 2 non-member observers (Holy See, State of Palestine). https://www.un.org/en/about-us/member-states ; https://www.un.org/en/about-us/non-member-states
+Region classification is pedagogical: Russia in Europe; Turkey, Cyprus and Caucasus in Asia; Central America and Caribbean in North America. Afghanistan uses the upstream international identification flag; local flag usage may differ.

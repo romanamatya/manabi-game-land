@@ -55,7 +55,7 @@ test('all released games launch without ranking requests or controls',async({pag
  expect(ids.includes("connectingWords")).toBe(true);
  expect(ids).toEqual(expect.arrayContaining(['fractionTransformInput','metalHeat','fractionCompare','fractionCalculationInput']));
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(new URL(page.url()).pathname+': '+e.message));page.on('request',r=>{if(/firestore.googleapis.com/.test(r.url()))requests.push(r.url());});
- for(const id of ids.filter(id=>production || !['changePatterns','secondTermReviewLearn','secondTermReviewHard','connectingWords','modifierWords'].includes(id))){
+ for(const id of ids.filter(id=>production || !['changePatterns','secondTermReviewLearn','secondTermReviewHard','connectingWords','modifierWords','worldFlags'].includes(id))){
   await page.goto(site+'games/'+id+'.html');
   await expect(page).toHaveURL(site+'games/'+id+'.html');
   await expect(page.locator('main').first()).toBeVisible();await expect(page.locator('body')).not.toContainText('共有ランキング');

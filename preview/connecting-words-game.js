@@ -1,4 +1,4 @@
-import {GAME,createDeck,grade,canonicalPrompt} from './connecting-words-model.js?v=a0b3e8de1fd6';
+import {GAME,createDeck,grade,canonicalPrompt} from './connecting-words-model.js?v=c2326a74e8c8';
 globalThis.ManabiConnectingWordsQuestions={grade,canonicalPrompt};
 const $=id=>document.getElementById(id),storage=window.manabiStorage,economy=window.ManabiEconomy,core=window.ManabiChallenge120Core,settings=window.ManabiConnectingWordsPreview,catalog=window.ManabiProfileCatalog?.find(g=>g.id===GAME);
 if(settings&&catalog&&economy&&core){
