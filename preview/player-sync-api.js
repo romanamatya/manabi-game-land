@@ -1,5 +1,5 @@
-import {validateConfig} from './spark-auth.js?v=c2326a74e8c8';
-import {SUBJECTS,zero,number,union,mergePlayer,error} from './player-sync-model.js?v=c2326a74e8c8';
+import {validateConfig} from './spark-auth.js?v=84f3db5ea087';
+import {SUBJECTS,zero,number,union,mergePlayer,error} from './player-sync-model.js?v=84f3db5ea087';
 export async function createPlayerClient(config,[App,A,F],{testScope=false}={}){
  validateConfig(config);
  const name=testScope?'manabi-preview-player-test':'manabi-preview-player-v2';

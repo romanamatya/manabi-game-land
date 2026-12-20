@@ -1,4 +1,4 @@
-import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=c2326a74e8c8';
+import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=84f3db5ea087';
 
 const storage = window.manabiStorage;
 const catalog = window.ManabiProfileCatalog || [];
