@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {COUNTRIES} from '../shared-src/site/world-flags-model.js';
 const base='http://127.0.0.1:'+(process.env.WORLD_FLAGS_PORT||4173)+'/preview/',url=base+'games/worldFlags.html',game='worldFlags';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page){await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(()=>localStorage.setItem('manabi_public_preview:mgl_nickname','確認用'))}
@@ -15,4 +16,9 @@ test('unlock levels, preserve streak, cap, all titles, challenge wrong continues
  for(let i=1;i<=25;i++){await pick(page);await expect(page.locator('#points')).toHaveText(String(i*2));await page.clock.runFor(550);if([3,5,10,15,25].includes(i)){await expect(page.locator('.mgl-celebration__title-card')).toBeVisible();await page.clock.runFor(1100)}if(i===10||i===15){await page.locator('[data-level="'+(i===10?2:3)+'"]').tap();await expect(page.locator('#streak')).toHaveText(String(i))}}
  await expect(page.locator('#titles li.earned')).toHaveCount(5);await pick(page);await page.clock.runFor(550);await expect(page.locator('#points')).toHaveText('50');await page.reload();await expect(page.locator('#best')).toHaveText('26');await page.locator('#challenge-menu').tap();await page.locator('#challenge-start').tap();await expect(page.locator('#clock')).toContainText('2:00');let seen=new Set();for(let i=0;i<8;i++){const c=await pick(page,i%2===0);expect(seen.has(c)).toBe(false);seen.add(c);await page.clock.runFor(1200)}await expect(page.locator('#number')).toHaveText('正解 4問');await page.clock.fastForward(120000);await expect(page.locator('#gate-message')).toContainText('今回の正解 4問');await page.reload();await expect(page.locator('#challenge-best')).toContainText('4問');
  await page.goto(base+'titles.html?subject=social&game='+game);await expect(page.locator('.collection-title-grid li.earned')).toHaveCount(5);
+});
+
+test('all 195 local flag images decode without network outside the site',async({page})=>{
+ await setup(page);await page.goto(url+'?review=1');await expect(page.locator('#playing')).toBeVisible();
+ const broken=await page.evaluate(async codes=>{const results=await Promise.all(codes.map(code=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>0&&img.naturalHeight>0?null:code);img.onerror=()=>resolve(code);img.src='../assets/world-flags/'+code.toLowerCase()+'.svg'})));return results.filter(Boolean)},COUNTRIES.map(c=>c.code));expect(broken).toEqual([]);
 });
