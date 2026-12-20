@@ -1,5 +1,5 @@
 {
-  "buildId": "a0b3e8de1fd6",
+  "buildId": "84f3db5ea087",
   "environment": "preview",
   "projectId": "manabi-game-landcheck",
   "runtimeBlocked": false,
@@ -102,7 +102,7 @@
     {
       "path": "admin.html",
       "sourceSHA256": "dc4a83b743855364e9b8407afce07103869a963ac43b9283061eed8e24c77348",
-      "outputSHA256": "0b76dccb780983ea18593c1024637d94fff863c72df83792a6b3798d5c1098c7"
+      "outputSHA256": "0c3fe9c95575794c06e5f509809377037473971f03ff89cc189b2001b48553eb"
     },
     {
       "path": "alphabet-audio.js",
@@ -690,6 +690,1011 @@
       "outputSHA256": "2caf9bfe6565b787d48d35df8de73f3f8b1602d8a1ce8cd93b5c4db19af48658"
     },
     {
+      "path": "assets/world-flags-titles/10.png",
+      "sourceSHA256": "89b92008c473a4a1fce2e33d1c1d46365b95be652d3d8bf3a1df5e962fc32636",
+      "outputSHA256": "89b92008c473a4a1fce2e33d1c1d46365b95be652d3d8bf3a1df5e962fc32636"
+    },
+    {
+      "path": "assets/world-flags-titles/15.png",
+      "sourceSHA256": "cf5815915b9a4abe843a137e74dc90ea3405b02f5e76e27efd20bf5e26ae62d5",
+      "outputSHA256": "cf5815915b9a4abe843a137e74dc90ea3405b02f5e76e27efd20bf5e26ae62d5"
+    },
+    {
+      "path": "assets/world-flags-titles/25.png",
+      "sourceSHA256": "bd30d63ef8fd1cf845cd45fc19b12d80cdc422e7bc687fef8188456b41a57580",
+      "outputSHA256": "bd30d63ef8fd1cf845cd45fc19b12d80cdc422e7bc687fef8188456b41a57580"
+    },
+    {
+      "path": "assets/world-flags-titles/3.png",
+      "sourceSHA256": "9411c5da871445b58dcad94347db50a2a12799557f9db42273f79f091c7cd2e8",
+      "outputSHA256": "9411c5da871445b58dcad94347db50a2a12799557f9db42273f79f091c7cd2e8"
+    },
+    {
+      "path": "assets/world-flags-titles/5.png",
+      "sourceSHA256": "ba906d03f5607728c2034a0d5ac5becd03b841be4989c42a406a2c6a09d588c2",
+      "outputSHA256": "ba906d03f5607728c2034a0d5ac5becd03b841be4989c42a406a2c6a09d588c2"
+    },
+    {
+      "path": "assets/world-flags/SOURCE.txt",
+      "sourceSHA256": "e7d40c4596b0287f21ad9683af0afc9b60a68fb86c4f9e800f6e76c2b9dc2ae2",
+      "outputSHA256": "e7d40c4596b0287f21ad9683af0afc9b60a68fb86c4f9e800f6e76c2b9dc2ae2"
+    },
+    {
+      "path": "assets/world-flags/ad.svg",
+      "sourceSHA256": "4bd80209ab5bf4e474c789e9fc21635f51a18275151d9f948bea92c05c7e8964",
+      "outputSHA256": "4bd80209ab5bf4e474c789e9fc21635f51a18275151d9f948bea92c05c7e8964"
+    },
+    {
+      "path": "assets/world-flags/ae.svg",
+      "sourceSHA256": "4cbd843ba82e44f98b9497dfd1492f92855eb53d7dd0d5c92b77c7fe7df04ca5",
+      "outputSHA256": "4cbd843ba82e44f98b9497dfd1492f92855eb53d7dd0d5c92b77c7fe7df04ca5"
+    },
+    {
+      "path": "assets/world-flags/af.svg",
+      "sourceSHA256": "df9e4177d2cab1874a2e3323ca5aea20274ca5ed698a3452a3c797d97f9eeb71",
+      "outputSHA256": "df9e4177d2cab1874a2e3323ca5aea20274ca5ed698a3452a3c797d97f9eeb71"
+    },
+    {
+      "path": "assets/world-flags/ag.svg",
+      "sourceSHA256": "e795bcd1c80149246e1db35d2d00e2afc2731dadceadf91efe1d91faa12ac4ea",
+      "outputSHA256": "e795bcd1c80149246e1db35d2d00e2afc2731dadceadf91efe1d91faa12ac4ea"
+    },
+    {
+      "path": "assets/world-flags/al.svg",
+      "sourceSHA256": "9e00bfa393c4bd5f04b118b981692d998f3c5c4b817f309e03a35b9b4bb4b9ad",
+      "outputSHA256": "9e00bfa393c4bd5f04b118b981692d998f3c5c4b817f309e03a35b9b4bb4b9ad"
+    },
+    {
+      "path": "assets/world-flags/am.svg",
+      "sourceSHA256": "b52bf90a8165cecd27e6cacfab8a52934566e090aa33d17b0c418bf385d3d1b8",
+      "outputSHA256": "b52bf90a8165cecd27e6cacfab8a52934566e090aa33d17b0c418bf385d3d1b8"
+    },
+    {
+      "path": "assets/world-flags/ao.svg",
+      "sourceSHA256": "4c303bdcb88aaafcbe5fa5f5cee4e72d6f6f5ba338763f528d74efb8c8e8318c",
+      "outputSHA256": "4c303bdcb88aaafcbe5fa5f5cee4e72d6f6f5ba338763f528d74efb8c8e8318c"
+    },
+    {
+      "path": "assets/world-flags/ar.svg",
+      "sourceSHA256": "ecdd45e5a779592f59b4f833b20bc2c5979d480edf70ff3ed4d941b36866a7f9",
+      "outputSHA256": "ecdd45e5a779592f59b4f833b20bc2c5979d480edf70ff3ed4d941b36866a7f9"
+    },
+    {
+      "path": "assets/world-flags/at.svg",
+      "sourceSHA256": "28306a3d65e26dd0720063b4825ffdf3d86c306360a77351b78caacc09401d96",
+      "outputSHA256": "28306a3d65e26dd0720063b4825ffdf3d86c306360a77351b78caacc09401d96"
+    },
+    {
+      "path": "assets/world-flags/au.svg",
+      "sourceSHA256": "bd6f1a9373e02ac0f0ae46622e60e752b408a2183d7ea40dd575f901e869aed5",
+      "outputSHA256": "bd6f1a9373e02ac0f0ae46622e60e752b408a2183d7ea40dd575f901e869aed5"
+    },
+    {
+      "path": "assets/world-flags/az.svg",
+      "sourceSHA256": "1a04b7f55b879b568a82b419dad78b7943d60788370f85731a82bbe772e5f3f2",
+      "outputSHA256": "1a04b7f55b879b568a82b419dad78b7943d60788370f85731a82bbe772e5f3f2"
+    },
+    {
+      "path": "assets/world-flags/ba.svg",
+      "sourceSHA256": "1c097dff94ee5da3f2ec073c2a6700bfe7d85699fd6eef6f2a690f5268e7d605",
+      "outputSHA256": "1c097dff94ee5da3f2ec073c2a6700bfe7d85699fd6eef6f2a690f5268e7d605"
+    },
+    {
+      "path": "assets/world-flags/bb.svg",
+      "sourceSHA256": "d1ff17c3a155f96bbeddf162a2c4410a9d6b637e0297435d62981329365c7e84",
+      "outputSHA256": "d1ff17c3a155f96bbeddf162a2c4410a9d6b637e0297435d62981329365c7e84"
+    },
+    {
+      "path": "assets/world-flags/bd.svg",
+      "sourceSHA256": "490517f9cb3673d4d47cbc6fd296f89b906a4fa27e1f0fc37ca6d7d1dfc108e0",
+      "outputSHA256": "490517f9cb3673d4d47cbc6fd296f89b906a4fa27e1f0fc37ca6d7d1dfc108e0"
+    },
+    {
+      "path": "assets/world-flags/be.svg",
+      "sourceSHA256": "cedd0a665a0ab17ba183e8e41694e097db4c9c1c06040ed62924ca9292f24e4e",
+      "outputSHA256": "cedd0a665a0ab17ba183e8e41694e097db4c9c1c06040ed62924ca9292f24e4e"
+    },
+    {
+      "path": "assets/world-flags/bf.svg",
+      "sourceSHA256": "c5b9f9c72c41222cb70bb850e6a23c9a477c8f5aad07715fe97cdc0e6adab06d",
+      "outputSHA256": "c5b9f9c72c41222cb70bb850e6a23c9a477c8f5aad07715fe97cdc0e6adab06d"
+    },
+    {
+      "path": "assets/world-flags/bg.svg",
+      "sourceSHA256": "345bc76ab317872c76a1192949d8ca9e4f562e9fe22c808785b770fe4d4fa105",
+      "outputSHA256": "345bc76ab317872c76a1192949d8ca9e4f562e9fe22c808785b770fe4d4fa105"
+    },
+    {
+      "path": "assets/world-flags/bh.svg",
+      "sourceSHA256": "747e9450a3bee045ce7666a17832c425c5c68b21797070214cedac2f62ee2d12",
+      "outputSHA256": "747e9450a3bee045ce7666a17832c425c5c68b21797070214cedac2f62ee2d12"
+    },
+    {
+      "path": "assets/world-flags/bi.svg",
+      "sourceSHA256": "0424fb4c0ea6c39519836a39d6f70d411121c37a149be76bd0ebb8a368613832",
+      "outputSHA256": "0424fb4c0ea6c39519836a39d6f70d411121c37a149be76bd0ebb8a368613832"
+    },
+    {
+      "path": "assets/world-flags/bj.svg",
+      "sourceSHA256": "2ba39307b70cc91c2be6b378a6b558293d2efae14a367533bf46308a912a9092",
+      "outputSHA256": "2ba39307b70cc91c2be6b378a6b558293d2efae14a367533bf46308a912a9092"
+    },
+    {
+      "path": "assets/world-flags/bn.svg",
+      "sourceSHA256": "dee8a70779d349117403546dc51ef29de21b15639810848d80a2c83dda9e5018",
+      "outputSHA256": "dee8a70779d349117403546dc51ef29de21b15639810848d80a2c83dda9e5018"
+    },
+    {
+      "path": "assets/world-flags/bo.svg",
+      "sourceSHA256": "a6ccf5cc2195fcd401f4cc72221b9a73775e03c4c28306900bc41dec2597e818",
+      "outputSHA256": "a6ccf5cc2195fcd401f4cc72221b9a73775e03c4c28306900bc41dec2597e818"
+    },
+    {
+      "path": "assets/world-flags/br.svg",
+      "sourceSHA256": "f3ec9e5b04044212720816960b6d269be2bc1cd127ccadf4cefb131036c78e6e",
+      "outputSHA256": "f3ec9e5b04044212720816960b6d269be2bc1cd127ccadf4cefb131036c78e6e"
+    },
+    {
+      "path": "assets/world-flags/bs.svg",
+      "sourceSHA256": "5c01acd2e7c40e2d6c986027b3e8f160b84c5c5506d85574192a6785fe2a9587",
+      "outputSHA256": "5c01acd2e7c40e2d6c986027b3e8f160b84c5c5506d85574192a6785fe2a9587"
+    },
+    {
+      "path": "assets/world-flags/bt.svg",
+      "sourceSHA256": "a5be43aa874d0540d4e58d21ff7eb8f3f8d0d9e12bc69f8df1dfa156e8e2d79f",
+      "outputSHA256": "a5be43aa874d0540d4e58d21ff7eb8f3f8d0d9e12bc69f8df1dfa156e8e2d79f"
+    },
+    {
+      "path": "assets/world-flags/bw.svg",
+      "sourceSHA256": "e24dca30a7fce22312aff8f5f7728fbda101e2658d8f7758f9f767b0fe629cca",
+      "outputSHA256": "e24dca30a7fce22312aff8f5f7728fbda101e2658d8f7758f9f767b0fe629cca"
+    },
+    {
+      "path": "assets/world-flags/by.svg",
+      "sourceSHA256": "e23393e407d5ab20cece67b85595707da0644f4f63cb57efc9ce54734cc60de3",
+      "outputSHA256": "e23393e407d5ab20cece67b85595707da0644f4f63cb57efc9ce54734cc60de3"
+    },
+    {
+      "path": "assets/world-flags/bz.svg",
+      "sourceSHA256": "f2d8f9960059723cb9380f0c417d7263d1e28c2742f20a936b4dae812d93b038",
+      "outputSHA256": "f2d8f9960059723cb9380f0c417d7263d1e28c2742f20a936b4dae812d93b038"
+    },
+    {
+      "path": "assets/world-flags/ca.svg",
+      "sourceSHA256": "5e20d135da10da02888954ba621c0ae58135776ab17b67c8c69d83c9dcc5b2e1",
+      "outputSHA256": "5e20d135da10da02888954ba621c0ae58135776ab17b67c8c69d83c9dcc5b2e1"
+    },
+    {
+      "path": "assets/world-flags/cd.svg",
+      "sourceSHA256": "bb659cd27a4bb065b2262ce406e9a0e5f1bf8c4e4c2e6e62b11a001d66efdf55",
+      "outputSHA256": "bb659cd27a4bb065b2262ce406e9a0e5f1bf8c4e4c2e6e62b11a001d66efdf55"
+    },
+    {
+      "path": "assets/world-flags/cf.svg",
+      "sourceSHA256": "6a681c59df0e164bddf22bda52e1fd1243f9f2f5ce9e19034ba0f05673b3e196",
+      "outputSHA256": "6a681c59df0e164bddf22bda52e1fd1243f9f2f5ce9e19034ba0f05673b3e196"
+    },
+    {
+      "path": "assets/world-flags/cg.svg",
+      "sourceSHA256": "ace407160e763c92355d82605f006d4eda3fa07427fa55f6f8a3e3319a7a6686",
+      "outputSHA256": "ace407160e763c92355d82605f006d4eda3fa07427fa55f6f8a3e3319a7a6686"
+    },
+    {
+      "path": "assets/world-flags/ch.svg",
+      "sourceSHA256": "4c6adad3941f5a3188b3bcf3a64f9ab6b351c504f5b7c4d01548c74e72fa5149",
+      "outputSHA256": "4c6adad3941f5a3188b3bcf3a64f9ab6b351c504f5b7c4d01548c74e72fa5149"
+    },
+    {
+      "path": "assets/world-flags/ci.svg",
+      "sourceSHA256": "d7f52c57bf9da6a6e63268a410bd597062374d1582280e37b4c46a4c523a3bfa",
+      "outputSHA256": "d7f52c57bf9da6a6e63268a410bd597062374d1582280e37b4c46a4c523a3bfa"
+    },
+    {
+      "path": "assets/world-flags/cl.svg",
+      "sourceSHA256": "bac827bc619f621335f34ebdd4ecb5c9d6fddae8a980eb108aa9e22a446c9be3",
+      "outputSHA256": "bac827bc619f621335f34ebdd4ecb5c9d6fddae8a980eb108aa9e22a446c9be3"
+    },
+    {
+      "path": "assets/world-flags/cm.svg",
+      "sourceSHA256": "7dededfb0347d1ca4f5b2e45673313d33066a7cdd806cf4671967b4b900481e2",
+      "outputSHA256": "7dededfb0347d1ca4f5b2e45673313d33066a7cdd806cf4671967b4b900481e2"
+    },
+    {
+      "path": "assets/world-flags/cn.svg",
+      "sourceSHA256": "6bc6696ff46f1a326f162c12d4064d679076b81b206afc5e8e64a1126032e33b",
+      "outputSHA256": "6bc6696ff46f1a326f162c12d4064d679076b81b206afc5e8e64a1126032e33b"
+    },
+    {
+      "path": "assets/world-flags/co.svg",
+      "sourceSHA256": "6de08e626dc2dfe251b8e2a149b6c4dea90e283f9a08edc9509fc33a4347fc73",
+      "outputSHA256": "6de08e626dc2dfe251b8e2a149b6c4dea90e283f9a08edc9509fc33a4347fc73"
+    },
+    {
+      "path": "assets/world-flags/cr.svg",
+      "sourceSHA256": "271e538f8cee5b2a605ef121e5a7067136d96c96e78266466b8bf9e66ddbdfd9",
+      "outputSHA256": "271e538f8cee5b2a605ef121e5a7067136d96c96e78266466b8bf9e66ddbdfd9"
+    },
+    {
+      "path": "assets/world-flags/cu.svg",
+      "sourceSHA256": "515d1d55fb5dce0633ca76a6a9ff33b973a76c5c45fcc65727bbb8f6ab43f14a",
+      "outputSHA256": "515d1d55fb5dce0633ca76a6a9ff33b973a76c5c45fcc65727bbb8f6ab43f14a"
+    },
+    {
+      "path": "assets/world-flags/cv.svg",
+      "sourceSHA256": "3297bdc9b5d5a39408a95ec47320647100c85486feeebbff70c12431dafd7e33",
+      "outputSHA256": "3297bdc9b5d5a39408a95ec47320647100c85486feeebbff70c12431dafd7e33"
+    },
+    {
+      "path": "assets/world-flags/cy.svg",
+      "sourceSHA256": "2dde527a4b52eaa8fa61d9cee6207e15aa6f105e2798b3441735a49eb7fb7dd5",
+      "outputSHA256": "2dde527a4b52eaa8fa61d9cee6207e15aa6f105e2798b3441735a49eb7fb7dd5"
+    },
+    {
+      "path": "assets/world-flags/cz.svg",
+      "sourceSHA256": "a71bcb7e97223bdca2ff6105c4e261e96eaed1009d6326c404abe20011ed7dad",
+      "outputSHA256": "a71bcb7e97223bdca2ff6105c4e261e96eaed1009d6326c404abe20011ed7dad"
+    },
+    {
+      "path": "assets/world-flags/de.svg",
+      "sourceSHA256": "2a4fa7f09552fdb73936549ee0e77c22f16594dd1a370245ce34132e6bb483d5",
+      "outputSHA256": "2a4fa7f09552fdb73936549ee0e77c22f16594dd1a370245ce34132e6bb483d5"
+    },
+    {
+      "path": "assets/world-flags/dj.svg",
+      "sourceSHA256": "3833f14a3e4461126b4d17d50b2442673da8826b43b3b23487e3f888a35a7931",
+      "outputSHA256": "3833f14a3e4461126b4d17d50b2442673da8826b43b3b23487e3f888a35a7931"
+    },
+    {
+      "path": "assets/world-flags/dk.svg",
+      "sourceSHA256": "dc4827058fb343b6fa6383fb5e3471f4ab744a82d0f6ec9d895e8ce5d2a969ff",
+      "outputSHA256": "dc4827058fb343b6fa6383fb5e3471f4ab744a82d0f6ec9d895e8ce5d2a969ff"
+    },
+    {
+      "path": "assets/world-flags/dm.svg",
+      "sourceSHA256": "cdcbb6cff78165c7810f5e2f38e62ee8f345e53cd9d11559fc8e9287f0a63358",
+      "outputSHA256": "cdcbb6cff78165c7810f5e2f38e62ee8f345e53cd9d11559fc8e9287f0a63358"
+    },
+    {
+      "path": "assets/world-flags/do.svg",
+      "sourceSHA256": "a23babc0d52bfbe677da8c910d1b72ce0425d0015e9f36c171bc9ca8dabd5f28",
+      "outputSHA256": "a23babc0d52bfbe677da8c910d1b72ce0425d0015e9f36c171bc9ca8dabd5f28"
+    },
+    {
+      "path": "assets/world-flags/dz.svg",
+      "sourceSHA256": "de1442010432e1da1a1d3b08ca33a2057052aedcb66a88541d05bc44467a5c06",
+      "outputSHA256": "de1442010432e1da1a1d3b08ca33a2057052aedcb66a88541d05bc44467a5c06"
+    },
+    {
+      "path": "assets/world-flags/ec.svg",
+      "sourceSHA256": "f6f0389ea432698999e82ad40917c06369c569d8abec100292d5c2142271fc53",
+      "outputSHA256": "f6f0389ea432698999e82ad40917c06369c569d8abec100292d5c2142271fc53"
+    },
+    {
+      "path": "assets/world-flags/ee.svg",
+      "sourceSHA256": "e084ea92ab4ce39bb662d479ac651be00678baaab3259863e3b82bfbab695af5",
+      "outputSHA256": "e084ea92ab4ce39bb662d479ac651be00678baaab3259863e3b82bfbab695af5"
+    },
+    {
+      "path": "assets/world-flags/eg.svg",
+      "sourceSHA256": "f157fdd22af1847ce1751c94bcb952ceb48e85ff459c922300ca28a6e633ce79",
+      "outputSHA256": "f157fdd22af1847ce1751c94bcb952ceb48e85ff459c922300ca28a6e633ce79"
+    },
+    {
+      "path": "assets/world-flags/er.svg",
+      "sourceSHA256": "b66fe99843453f997f3613ffb5338bd7284d3b6b91375354bde5aeb4f361ae34",
+      "outputSHA256": "b66fe99843453f997f3613ffb5338bd7284d3b6b91375354bde5aeb4f361ae34"
+    },
+    {
+      "path": "assets/world-flags/es.svg",
+      "sourceSHA256": "e6ce1922eba61c4ac26f70845b8c54ff8f29e33ef64aa35a150c719c07f76ef3",
+      "outputSHA256": "e6ce1922eba61c4ac26f70845b8c54ff8f29e33ef64aa35a150c719c07f76ef3"
+    },
+    {
+      "path": "assets/world-flags/et.svg",
+      "sourceSHA256": "a542ea1e176de218fcd002f0f6492c5d5a80319f07991a1a63b09592d2a1aa65",
+      "outputSHA256": "a542ea1e176de218fcd002f0f6492c5d5a80319f07991a1a63b09592d2a1aa65"
+    },
+    {
+      "path": "assets/world-flags/fi.svg",
+      "sourceSHA256": "2f57f5b4ec3968d3127d25c1ba8973b593df0bfa8171a12d7c9f399a038ca071",
+      "outputSHA256": "2f57f5b4ec3968d3127d25c1ba8973b593df0bfa8171a12d7c9f399a038ca071"
+    },
+    {
+      "path": "assets/world-flags/fj.svg",
+      "sourceSHA256": "e56beb72207ff4f729ad3c48cbaa667b029a40b8a4ee93fdeced94080ba6972a",
+      "outputSHA256": "e56beb72207ff4f729ad3c48cbaa667b029a40b8a4ee93fdeced94080ba6972a"
+    },
+    {
+      "path": "assets/world-flags/fm.svg",
+      "sourceSHA256": "d084ae191a766ce465a628fafe325ed1661aa56dc4fc1ebda2fa637783644091",
+      "outputSHA256": "d084ae191a766ce465a628fafe325ed1661aa56dc4fc1ebda2fa637783644091"
+    },
+    {
+      "path": "assets/world-flags/fr.svg",
+      "sourceSHA256": "7504bdf1bc9b381f89b44828e048e3d2aaa3c89e68aafbac13fe30998ad121f2",
+      "outputSHA256": "7504bdf1bc9b381f89b44828e048e3d2aaa3c89e68aafbac13fe30998ad121f2"
+    },
+    {
+      "path": "assets/world-flags/ga.svg",
+      "sourceSHA256": "3d8b5561eb66aadeaa712fa14c804375250b646406f99903ed406087cf73d34a",
+      "outputSHA256": "3d8b5561eb66aadeaa712fa14c804375250b646406f99903ed406087cf73d34a"
+    },
+    {
+      "path": "assets/world-flags/gb.svg",
+      "sourceSHA256": "910e4fa63fb7a23d30d59dee2feb08da51a405eb06b38a7e12d18d9b504d13b5",
+      "outputSHA256": "910e4fa63fb7a23d30d59dee2feb08da51a405eb06b38a7e12d18d9b504d13b5"
+    },
+    {
+      "path": "assets/world-flags/gd.svg",
+      "sourceSHA256": "562a5d03434482410215beb4a517b84446d81fa512a9bd12dac8a006a1179c48",
+      "outputSHA256": "562a5d03434482410215beb4a517b84446d81fa512a9bd12dac8a006a1179c48"
+    },
+    {
+      "path": "assets/world-flags/ge.svg",
+      "sourceSHA256": "f8d487ea68fb839dff8d7836d4ecbdcaa4ed7dd7ca4c6eb2bbfe6e8bb95eebf7",
+      "outputSHA256": "f8d487ea68fb839dff8d7836d4ecbdcaa4ed7dd7ca4c6eb2bbfe6e8bb95eebf7"
+    },
+    {
+      "path": "assets/world-flags/gh.svg",
+      "sourceSHA256": "a5bd06898354acf1bce84ba5ae602181520d07bcac8e0e107f1688af7f185ab5",
+      "outputSHA256": "a5bd06898354acf1bce84ba5ae602181520d07bcac8e0e107f1688af7f185ab5"
+    },
+    {
+      "path": "assets/world-flags/gm.svg",
+      "sourceSHA256": "786b8fa58a016ccc36b648e15388c666ab0dbcb1bbf479cc6b6c2b14095a392d",
+      "outputSHA256": "786b8fa58a016ccc36b648e15388c666ab0dbcb1bbf479cc6b6c2b14095a392d"
+    },
+    {
+      "path": "assets/world-flags/gn.svg",
+      "sourceSHA256": "4a83ca2aed02bb35e22eeb594c47c0215f170162e0c7754becf308a9fdbd9172",
+      "outputSHA256": "4a83ca2aed02bb35e22eeb594c47c0215f170162e0c7754becf308a9fdbd9172"
+    },
+    {
+      "path": "assets/world-flags/gq.svg",
+      "sourceSHA256": "f7daaac491b0831ecb8bf23aa24b6773d6b668da9c6541d96986506b6054b19a",
+      "outputSHA256": "f7daaac491b0831ecb8bf23aa24b6773d6b668da9c6541d96986506b6054b19a"
+    },
+    {
+      "path": "assets/world-flags/gr.svg",
+      "sourceSHA256": "86cce2a11b19e83087b4ea15be2c293563f8dc90df958488174c2194e2adac07",
+      "outputSHA256": "86cce2a11b19e83087b4ea15be2c293563f8dc90df958488174c2194e2adac07"
+    },
+    {
+      "path": "assets/world-flags/gt.svg",
+      "sourceSHA256": "7a143a29f70827fe5e19910902893c5edfeda2f586ab04378d1cb1cf021bddef",
+      "outputSHA256": "7a143a29f70827fe5e19910902893c5edfeda2f586ab04378d1cb1cf021bddef"
+    },
+    {
+      "path": "assets/world-flags/gw.svg",
+      "sourceSHA256": "6cba42f1249197e706555685f55b52daa722b7cd36d1e814a93b2a0fa0d9e3ac",
+      "outputSHA256": "6cba42f1249197e706555685f55b52daa722b7cd36d1e814a93b2a0fa0d9e3ac"
+    },
+    {
+      "path": "assets/world-flags/gy.svg",
+      "sourceSHA256": "900f15b29ee630f298e71472768c65a752ad5deedb46b41434795216c67f12cb",
+      "outputSHA256": "900f15b29ee630f298e71472768c65a752ad5deedb46b41434795216c67f12cb"
+    },
+    {
+      "path": "assets/world-flags/hn.svg",
+      "sourceSHA256": "f5d9c7b02452b1c37188ea0f5b4cbb04ace77caf7d21d08fc37479e071b21bee",
+      "outputSHA256": "f5d9c7b02452b1c37188ea0f5b4cbb04ace77caf7d21d08fc37479e071b21bee"
+    },
+    {
+      "path": "assets/world-flags/hr.svg",
+      "sourceSHA256": "ecd619e1013f1de98ab10d4693d8d17ff1924494c099aaef02b0700636b51339",
+      "outputSHA256": "ecd619e1013f1de98ab10d4693d8d17ff1924494c099aaef02b0700636b51339"
+    },
+    {
+      "path": "assets/world-flags/ht.svg",
+      "sourceSHA256": "3a120d1b8ae1b5b1684aa0afefca27377ce5d8f4ab4b9c35bc26c78e40371ee9",
+      "outputSHA256": "3a120d1b8ae1b5b1684aa0afefca27377ce5d8f4ab4b9c35bc26c78e40371ee9"
+    },
+    {
+      "path": "assets/world-flags/hu.svg",
+      "sourceSHA256": "1c231bfcc2251da4ef6cd785ee4f67f602ce64a2a46c0b54539f0b8a16f3e5ab",
+      "outputSHA256": "1c231bfcc2251da4ef6cd785ee4f67f602ce64a2a46c0b54539f0b8a16f3e5ab"
+    },
+    {
+      "path": "assets/world-flags/id.svg",
+      "sourceSHA256": "83bd1b9215c403d205eb3548fc8498e3175e56c81494ebe5b2eab442291a7420",
+      "outputSHA256": "83bd1b9215c403d205eb3548fc8498e3175e56c81494ebe5b2eab442291a7420"
+    },
+    {
+      "path": "assets/world-flags/ie.svg",
+      "sourceSHA256": "82847f565fd12516c8f53fb6a46e9e0e85b477f8a9a307d49fc72e441995327f",
+      "outputSHA256": "82847f565fd12516c8f53fb6a46e9e0e85b477f8a9a307d49fc72e441995327f"
+    },
+    {
+      "path": "assets/world-flags/il.svg",
+      "sourceSHA256": "14a4df274e784e760d44219b813e1b2849b16d373b5d945fb169d27cccc47dc7",
+      "outputSHA256": "14a4df274e784e760d44219b813e1b2849b16d373b5d945fb169d27cccc47dc7"
+    },
+    {
+      "path": "assets/world-flags/in.svg",
+      "sourceSHA256": "ef3efcee216612ae7520cf5eb09013901d21de4a20a63aa3c9c62c1ba0f6bd90",
+      "outputSHA256": "ef3efcee216612ae7520cf5eb09013901d21de4a20a63aa3c9c62c1ba0f6bd90"
+    },
+    {
+      "path": "assets/world-flags/iq.svg",
+      "sourceSHA256": "4d41f43f997d2ee824a5583fc2fe54dfc4c3304accb16b4dc70f3468cb6d0185",
+      "outputSHA256": "4d41f43f997d2ee824a5583fc2fe54dfc4c3304accb16b4dc70f3468cb6d0185"
+    },
+    {
+      "path": "assets/world-flags/ir.svg",
+      "sourceSHA256": "0f20ddf15daaccc9aa70d4d636dfcab7d0215175b7eb009e18474ac3fe6765bb",
+      "outputSHA256": "0f20ddf15daaccc9aa70d4d636dfcab7d0215175b7eb009e18474ac3fe6765bb"
+    },
+    {
+      "path": "assets/world-flags/is.svg",
+      "sourceSHA256": "2f4de4153dd44e63cc532733fe16c36410302f00faf2a5edda2dca6c19d42107",
+      "outputSHA256": "2f4de4153dd44e63cc532733fe16c36410302f00faf2a5edda2dca6c19d42107"
+    },
+    {
+      "path": "assets/world-flags/it.svg",
+      "sourceSHA256": "15777a0dc5a5dd8af5d75deacec27d2d6dab190aa7295d61db601a28a71b5c6f",
+      "outputSHA256": "15777a0dc5a5dd8af5d75deacec27d2d6dab190aa7295d61db601a28a71b5c6f"
+    },
+    {
+      "path": "assets/world-flags/jm.svg",
+      "sourceSHA256": "cc81c5e39f3acbb40c3c4ff4c9e26bfb09813d313b9ded160e6fafcda039feb0",
+      "outputSHA256": "cc81c5e39f3acbb40c3c4ff4c9e26bfb09813d313b9ded160e6fafcda039feb0"
+    },
+    {
+      "path": "assets/world-flags/jo.svg",
+      "sourceSHA256": "5fa2461d053598fecbeed1de5e793eac44922179b12e427470aad66e741d925e",
+      "outputSHA256": "5fa2461d053598fecbeed1de5e793eac44922179b12e427470aad66e741d925e"
+    },
+    {
+      "path": "assets/world-flags/jp.svg",
+      "sourceSHA256": "3ecfe5fb326152e5a1270206b34825cb6ecb71f02f5ffdbb0a905474a1c2ed0d",
+      "outputSHA256": "3ecfe5fb326152e5a1270206b34825cb6ecb71f02f5ffdbb0a905474a1c2ed0d"
+    },
+    {
+      "path": "assets/world-flags/ke.svg",
+      "sourceSHA256": "fa900bbceccac751433239fdc3ab3cd2d177b02b7a4dc10e601764cd8519eacf",
+      "outputSHA256": "fa900bbceccac751433239fdc3ab3cd2d177b02b7a4dc10e601764cd8519eacf"
+    },
+    {
+      "path": "assets/world-flags/kg.svg",
+      "sourceSHA256": "ea1f1e13a990e4cc97ba47a49d75fdc7c8ee952f9ead6aa16fb285e161f3e914",
+      "outputSHA256": "ea1f1e13a990e4cc97ba47a49d75fdc7c8ee952f9ead6aa16fb285e161f3e914"
+    },
+    {
+      "path": "assets/world-flags/kh.svg",
+      "sourceSHA256": "245858b7345eb8a9e9e3ff3ed1354ee53e7c46a71350e962ee9a3918df95bac5",
+      "outputSHA256": "245858b7345eb8a9e9e3ff3ed1354ee53e7c46a71350e962ee9a3918df95bac5"
+    },
+    {
+      "path": "assets/world-flags/ki.svg",
+      "sourceSHA256": "264b8dcc3bc462c0ba497e95f60238a61d4c81f0c87f7d1017c37849917b985d",
+      "outputSHA256": "264b8dcc3bc462c0ba497e95f60238a61d4c81f0c87f7d1017c37849917b985d"
+    },
+    {
+      "path": "assets/world-flags/km.svg",
+      "sourceSHA256": "7242420248f1b5c7ee266883182cc8d967691a8b39be5fb70744a3d33f80c080",
+      "outputSHA256": "7242420248f1b5c7ee266883182cc8d967691a8b39be5fb70744a3d33f80c080"
+    },
+    {
+      "path": "assets/world-flags/kn.svg",
+      "sourceSHA256": "03af4c3390aaa5f2af044ab88d96a102aba4ae9bc76aed6f2654ab87deb07472",
+      "outputSHA256": "03af4c3390aaa5f2af044ab88d96a102aba4ae9bc76aed6f2654ab87deb07472"
+    },
+    {
+      "path": "assets/world-flags/kp.svg",
+      "sourceSHA256": "e691f1bd5630092174084b727d30497da300c699085d10b21134f1acb1cf5d3a",
+      "outputSHA256": "e691f1bd5630092174084b727d30497da300c699085d10b21134f1acb1cf5d3a"
+    },
+    {
+      "path": "assets/world-flags/kr.svg",
+      "sourceSHA256": "cc39b7490a894db19113b999831ebf252e1043516c31b4af0fcf4d95e11b15cd",
+      "outputSHA256": "cc39b7490a894db19113b999831ebf252e1043516c31b4af0fcf4d95e11b15cd"
+    },
+    {
+      "path": "assets/world-flags/kw.svg",
+      "sourceSHA256": "0e2c8ac36988d400a9ab816ed6bf9ea9d73308f7da2cbe43f980d1813c0c7efc",
+      "outputSHA256": "0e2c8ac36988d400a9ab816ed6bf9ea9d73308f7da2cbe43f980d1813c0c7efc"
+    },
+    {
+      "path": "assets/world-flags/kz.svg",
+      "sourceSHA256": "2091001401171cb135b0683e1295a9748c9fb6658b54b716b4a7c7072258e0dd",
+      "outputSHA256": "2091001401171cb135b0683e1295a9748c9fb6658b54b716b4a7c7072258e0dd"
+    },
+    {
+      "path": "assets/world-flags/la.svg",
+      "sourceSHA256": "6c5ae3648ab1ab7750b913f5705cdff9f72423fbfc31fdd4d709228f55d097e4",
+      "outputSHA256": "6c5ae3648ab1ab7750b913f5705cdff9f72423fbfc31fdd4d709228f55d097e4"
+    },
+    {
+      "path": "assets/world-flags/lb.svg",
+      "sourceSHA256": "2068513eca86222ad8ad63231cdaf8831f6b6b04d57f7095bd0919d21a58aa9e",
+      "outputSHA256": "2068513eca86222ad8ad63231cdaf8831f6b6b04d57f7095bd0919d21a58aa9e"
+    },
+    {
+      "path": "assets/world-flags/lc.svg",
+      "sourceSHA256": "a5a4cc02cd45921586e04dd3fbd236f4c32fd244cb27519e9d0ca733bb987644",
+      "outputSHA256": "a5a4cc02cd45921586e04dd3fbd236f4c32fd244cb27519e9d0ca733bb987644"
+    },
+    {
+      "path": "assets/world-flags/li.svg",
+      "sourceSHA256": "88f34e0aa148bb98d2ff7e47eec4d1a65557f699be53215a6ce69d7cf48508d4",
+      "outputSHA256": "88f34e0aa148bb98d2ff7e47eec4d1a65557f699be53215a6ce69d7cf48508d4"
+    },
+    {
+      "path": "assets/world-flags/lk.svg",
+      "sourceSHA256": "099fd7a4517b9ea45a9fc847d903672ae9c0bfd7f74a085679661f04a76cb473",
+      "outputSHA256": "099fd7a4517b9ea45a9fc847d903672ae9c0bfd7f74a085679661f04a76cb473"
+    },
+    {
+      "path": "assets/world-flags/lr.svg",
+      "sourceSHA256": "69db91bd9390b9fa690c6ac9e2fb3a8fbf60e82ae00ebd3d2be2c43e8ffe7ab4",
+      "outputSHA256": "69db91bd9390b9fa690c6ac9e2fb3a8fbf60e82ae00ebd3d2be2c43e8ffe7ab4"
+    },
+    {
+      "path": "assets/world-flags/ls.svg",
+      "sourceSHA256": "cc5763382f8418db0af12dbfc41b61ee5b65d5a2eaef734a5b6e2ed9cdbfa385",
+      "outputSHA256": "cc5763382f8418db0af12dbfc41b61ee5b65d5a2eaef734a5b6e2ed9cdbfa385"
+    },
+    {
+      "path": "assets/world-flags/lt.svg",
+      "sourceSHA256": "429d40e370103a47cb2fa03e143136308ce0ad387fc05acfff349d40406440a2",
+      "outputSHA256": "429d40e370103a47cb2fa03e143136308ce0ad387fc05acfff349d40406440a2"
+    },
+    {
+      "path": "assets/world-flags/lu.svg",
+      "sourceSHA256": "3ad3137b8b0d6218d0a9b3a4d7b572b5b9f594f5a60b52b5139b313db085640a",
+      "outputSHA256": "3ad3137b8b0d6218d0a9b3a4d7b572b5b9f594f5a60b52b5139b313db085640a"
+    },
+    {
+      "path": "assets/world-flags/lv.svg",
+      "sourceSHA256": "442240b6d0d4290a8a5bf289beae6d52665dc71f7cb529034682c8fdcf313bb1",
+      "outputSHA256": "442240b6d0d4290a8a5bf289beae6d52665dc71f7cb529034682c8fdcf313bb1"
+    },
+    {
+      "path": "assets/world-flags/ly.svg",
+      "sourceSHA256": "0096c87d6d96929e2e7a6e2624643b0cc577774f32e0ac40824e9fc8f3f328fb",
+      "outputSHA256": "0096c87d6d96929e2e7a6e2624643b0cc577774f32e0ac40824e9fc8f3f328fb"
+    },
+    {
+      "path": "assets/world-flags/ma.svg",
+      "sourceSHA256": "bde8b96d19af8ffbe3d5e861f019385b728233cb0e43a7880cf55d72416e29b6",
+      "outputSHA256": "bde8b96d19af8ffbe3d5e861f019385b728233cb0e43a7880cf55d72416e29b6"
+    },
+    {
+      "path": "assets/world-flags/mc.svg",
+      "sourceSHA256": "8ffb26766aa814ec4b2fecca03b8d60756fd4f737c9d2fc0054986c921a3bdd9",
+      "outputSHA256": "8ffb26766aa814ec4b2fecca03b8d60756fd4f737c9d2fc0054986c921a3bdd9"
+    },
+    {
+      "path": "assets/world-flags/md.svg",
+      "sourceSHA256": "cbcc70ada50e7406f1a3ee36c424b57f3ce090489e85101af7293f8b44876657",
+      "outputSHA256": "cbcc70ada50e7406f1a3ee36c424b57f3ce090489e85101af7293f8b44876657"
+    },
+    {
+      "path": "assets/world-flags/me.svg",
+      "sourceSHA256": "699a6eeb24d29d413543c6f9d5b86d5858a43ba0202e9840ce73e2b5c810f864",
+      "outputSHA256": "699a6eeb24d29d413543c6f9d5b86d5858a43ba0202e9840ce73e2b5c810f864"
+    },
+    {
+      "path": "assets/world-flags/mg.svg",
+      "sourceSHA256": "4d1570ba389319522de30e333e94bd04609f10b7768fb132a98fe0ef1a39e96e",
+      "outputSHA256": "4d1570ba389319522de30e333e94bd04609f10b7768fb132a98fe0ef1a39e96e"
+    },
+    {
+      "path": "assets/world-flags/mh.svg",
+      "sourceSHA256": "12ca33cef77cc51ab300d9dcbf6dfea50a51834fde9733ee1111e22298f83836",
+      "outputSHA256": "12ca33cef77cc51ab300d9dcbf6dfea50a51834fde9733ee1111e22298f83836"
+    },
+    {
+      "path": "assets/world-flags/mk.svg",
+      "sourceSHA256": "7d69a93b4da13040879b5b387fc8b4ede87d20f0dd8647353849b7e6e5747629",
+      "outputSHA256": "7d69a93b4da13040879b5b387fc8b4ede87d20f0dd8647353849b7e6e5747629"
+    },
+    {
+      "path": "assets/world-flags/ml.svg",
+      "sourceSHA256": "8aae6052300f6e46423bb5a256801e51151d48d81068dde61f0129da5f45fb59",
+      "outputSHA256": "8aae6052300f6e46423bb5a256801e51151d48d81068dde61f0129da5f45fb59"
+    },
+    {
+      "path": "assets/world-flags/mm.svg",
+      "sourceSHA256": "8315285390cf8e8d85b44da64a274dc8a04feaa73ffbf607b8e817e4ac911251",
+      "outputSHA256": "8315285390cf8e8d85b44da64a274dc8a04feaa73ffbf607b8e817e4ac911251"
+    },
+    {
+      "path": "assets/world-flags/mn.svg",
+      "sourceSHA256": "c9a6196e563c60601b2a60c4e090565abc9ae7f549ca440681f160083c7d3609",
+      "outputSHA256": "c9a6196e563c60601b2a60c4e090565abc9ae7f549ca440681f160083c7d3609"
+    },
+    {
+      "path": "assets/world-flags/mr.svg",
+      "sourceSHA256": "7a0f5ab104f86a946ae84645f0247943bd5697abfdc114ecff5078b8ddc2d505",
+      "outputSHA256": "7a0f5ab104f86a946ae84645f0247943bd5697abfdc114ecff5078b8ddc2d505"
+    },
+    {
+      "path": "assets/world-flags/mt.svg",
+      "sourceSHA256": "7c7f9a96502c24023aa88c09de71cf639acc760a02b188ea69a06a637e6efdf0",
+      "outputSHA256": "7c7f9a96502c24023aa88c09de71cf639acc760a02b188ea69a06a637e6efdf0"
+    },
+    {
+      "path": "assets/world-flags/mu.svg",
+      "sourceSHA256": "90a665aec32d7890ce363fd4b833d921957329e44d14f0883b146b092b879b36",
+      "outputSHA256": "90a665aec32d7890ce363fd4b833d921957329e44d14f0883b146b092b879b36"
+    },
+    {
+      "path": "assets/world-flags/mv.svg",
+      "sourceSHA256": "8b2f4dfc800df036e3eef1de56ad74107cf187cd4a751c61120686a50206cb4c",
+      "outputSHA256": "8b2f4dfc800df036e3eef1de56ad74107cf187cd4a751c61120686a50206cb4c"
+    },
+    {
+      "path": "assets/world-flags/mw.svg",
+      "sourceSHA256": "95b9a2a516de5d93e7c8be9f9e0bb1c407d55c0222fb17cd30bc2606a486ebe7",
+      "outputSHA256": "95b9a2a516de5d93e7c8be9f9e0bb1c407d55c0222fb17cd30bc2606a486ebe7"
+    },
+    {
+      "path": "assets/world-flags/mx.svg",
+      "sourceSHA256": "0c57c70b48c496060fdf81230870a860011901720c0788f1e838b320c8f13f47",
+      "outputSHA256": "0c57c70b48c496060fdf81230870a860011901720c0788f1e838b320c8f13f47"
+    },
+    {
+      "path": "assets/world-flags/my.svg",
+      "sourceSHA256": "9fa2004394439d9537440b5962f19116523f787bbb9814e242cb5f2b6d176535",
+      "outputSHA256": "9fa2004394439d9537440b5962f19116523f787bbb9814e242cb5f2b6d176535"
+    },
+    {
+      "path": "assets/world-flags/mz.svg",
+      "sourceSHA256": "f0e896e4c587b4ce6b76b4d75d5fe2df2b32d865e84f0cc6d52a719ed1a41262",
+      "outputSHA256": "f0e896e4c587b4ce6b76b4d75d5fe2df2b32d865e84f0cc6d52a719ed1a41262"
+    },
+    {
+      "path": "assets/world-flags/na.svg",
+      "sourceSHA256": "6a26bce548822e92ceca2cafe3cb3c617f464f2d2939f67f0067b433636d58a4",
+      "outputSHA256": "6a26bce548822e92ceca2cafe3cb3c617f464f2d2939f67f0067b433636d58a4"
+    },
+    {
+      "path": "assets/world-flags/ne.svg",
+      "sourceSHA256": "b01f27fd487bb6036b1fe361cd3efb88cc6428d615adeb7f7014c2dcdb69e679",
+      "outputSHA256": "b01f27fd487bb6036b1fe361cd3efb88cc6428d615adeb7f7014c2dcdb69e679"
+    },
+    {
+      "path": "assets/world-flags/ng.svg",
+      "sourceSHA256": "e57d72a09cc42bfe39a62df27be30e1455701fc84955e36be5166ff1e8ced0f1",
+      "outputSHA256": "e57d72a09cc42bfe39a62df27be30e1455701fc84955e36be5166ff1e8ced0f1"
+    },
+    {
+      "path": "assets/world-flags/ni.svg",
+      "sourceSHA256": "45740c163a6f2a2d71caf103adb25813eb4ee5558c7a048c6e197d613a50ebc5",
+      "outputSHA256": "45740c163a6f2a2d71caf103adb25813eb4ee5558c7a048c6e197d613a50ebc5"
+    },
+    {
+      "path": "assets/world-flags/nl.svg",
+      "sourceSHA256": "0d04d9eadc49c5514881c1c3f7c465a10a37ead378bc5e61cf96fdfcb3599e54",
+      "outputSHA256": "0d04d9eadc49c5514881c1c3f7c465a10a37ead378bc5e61cf96fdfcb3599e54"
+    },
+    {
+      "path": "assets/world-flags/no.svg",
+      "sourceSHA256": "24aea913a6dee250a7d34a85ecc449169ebb51b7bca3e93e8c7d0484ee5dedb8",
+      "outputSHA256": "24aea913a6dee250a7d34a85ecc449169ebb51b7bca3e93e8c7d0484ee5dedb8"
+    },
+    {
+      "path": "assets/world-flags/np.svg",
+      "sourceSHA256": "b3b01a6806439e01f19cffdb31b1ebff916c674c7fbbce9e4be1b5559fb33bb3",
+      "outputSHA256": "b3b01a6806439e01f19cffdb31b1ebff916c674c7fbbce9e4be1b5559fb33bb3"
+    },
+    {
+      "path": "assets/world-flags/nr.svg",
+      "sourceSHA256": "7575fd4dfb8b7ea4c2700f62139abf9e01e490de0fbd33ba05badd3424329149",
+      "outputSHA256": "7575fd4dfb8b7ea4c2700f62139abf9e01e490de0fbd33ba05badd3424329149"
+    },
+    {
+      "path": "assets/world-flags/nz.svg",
+      "sourceSHA256": "521f4614597aa9e5a292cf62aa1174645bc09ed383879169c53008ab9deb73cc",
+      "outputSHA256": "521f4614597aa9e5a292cf62aa1174645bc09ed383879169c53008ab9deb73cc"
+    },
+    {
+      "path": "assets/world-flags/om.svg",
+      "sourceSHA256": "a80f8ec8b7d01c9a1728f371fd6ec97905f46809571657a076eba48c7ac16e74",
+      "outputSHA256": "a80f8ec8b7d01c9a1728f371fd6ec97905f46809571657a076eba48c7ac16e74"
+    },
+    {
+      "path": "assets/world-flags/pa.svg",
+      "sourceSHA256": "04a35515722e7b53cff4840eedfa1b1ad564b82c0b5bc225a9ebb79dca49c2f4",
+      "outputSHA256": "04a35515722e7b53cff4840eedfa1b1ad564b82c0b5bc225a9ebb79dca49c2f4"
+    },
+    {
+      "path": "assets/world-flags/pe.svg",
+      "sourceSHA256": "03ea831319ec33cf48d9ef1bcd2d659a983cb7a54e4d407fa8fa027a92261dc1",
+      "outputSHA256": "03ea831319ec33cf48d9ef1bcd2d659a983cb7a54e4d407fa8fa027a92261dc1"
+    },
+    {
+      "path": "assets/world-flags/pg.svg",
+      "sourceSHA256": "fc734101dfdac482e356a1824ec094f78790d4fa5cf923c2907a707a92e19dc4",
+      "outputSHA256": "fc734101dfdac482e356a1824ec094f78790d4fa5cf923c2907a707a92e19dc4"
+    },
+    {
+      "path": "assets/world-flags/ph.svg",
+      "sourceSHA256": "2c3e7818142561a4fd8a1e80fb2bf741aae9540b2c5494922ac838dcf90ef55b",
+      "outputSHA256": "2c3e7818142561a4fd8a1e80fb2bf741aae9540b2c5494922ac838dcf90ef55b"
+    },
+    {
+      "path": "assets/world-flags/pk.svg",
+      "sourceSHA256": "c7cd484b294cc4ef265cfc50fcfb75d73c8d9b10818c2cfdec84959f105c62bd",
+      "outputSHA256": "c7cd484b294cc4ef265cfc50fcfb75d73c8d9b10818c2cfdec84959f105c62bd"
+    },
+    {
+      "path": "assets/world-flags/pl.svg",
+      "sourceSHA256": "608e5ed6a0820b02ac00e5ee7457a9822b5e5c1be9cba69d17c5a3e9ca4a4377",
+      "outputSHA256": "608e5ed6a0820b02ac00e5ee7457a9822b5e5c1be9cba69d17c5a3e9ca4a4377"
+    },
+    {
+      "path": "assets/world-flags/ps.svg",
+      "sourceSHA256": "5be22b2bf94b293c9757c97d727992c5da2ced98cf44cda7a789d1609c7fc381",
+      "outputSHA256": "5be22b2bf94b293c9757c97d727992c5da2ced98cf44cda7a789d1609c7fc381"
+    },
+    {
+      "path": "assets/world-flags/pt.svg",
+      "sourceSHA256": "0cee5f059ba5f2c6fbdbfdd682d955f7695239a40fa9300ba99ccbe3f144565a",
+      "outputSHA256": "0cee5f059ba5f2c6fbdbfdd682d955f7695239a40fa9300ba99ccbe3f144565a"
+    },
+    {
+      "path": "assets/world-flags/pw.svg",
+      "sourceSHA256": "193a9b4f69f07c88ee58275ec00a39354c9991a5fb09059aa925aff12874ecca",
+      "outputSHA256": "193a9b4f69f07c88ee58275ec00a39354c9991a5fb09059aa925aff12874ecca"
+    },
+    {
+      "path": "assets/world-flags/py.svg",
+      "sourceSHA256": "e632a93f6e3e0288f8c2fd695b258d2afcea581c84f57cd8a3830ba32fe78ed5",
+      "outputSHA256": "e632a93f6e3e0288f8c2fd695b258d2afcea581c84f57cd8a3830ba32fe78ed5"
+    },
+    {
+      "path": "assets/world-flags/qa.svg",
+      "sourceSHA256": "64aa892eda2ab88830fb5feb195be1a6c8d57218cb0dca91b4c84a923673483a",
+      "outputSHA256": "64aa892eda2ab88830fb5feb195be1a6c8d57218cb0dca91b4c84a923673483a"
+    },
+    {
+      "path": "assets/world-flags/ro.svg",
+      "sourceSHA256": "ea3e3c17cfd414a403313ddc73a62a264cbc205d962214e272321566e0d78ce8",
+      "outputSHA256": "ea3e3c17cfd414a403313ddc73a62a264cbc205d962214e272321566e0d78ce8"
+    },
+    {
+      "path": "assets/world-flags/rs.svg",
+      "sourceSHA256": "a985cc8f262e923dc1d83eeff6c495281bdb4f8ce6df38ccaa1e0f94e2cdb3c1",
+      "outputSHA256": "a985cc8f262e923dc1d83eeff6c495281bdb4f8ce6df38ccaa1e0f94e2cdb3c1"
+    },
+    {
+      "path": "assets/world-flags/ru.svg",
+      "sourceSHA256": "d3186a06e97966a28552e0134f08ffd6e30fb7325bd2d8b27c235193ed24fdf1",
+      "outputSHA256": "d3186a06e97966a28552e0134f08ffd6e30fb7325bd2d8b27c235193ed24fdf1"
+    },
+    {
+      "path": "assets/world-flags/rw.svg",
+      "sourceSHA256": "35bee586963c2b7e0295400a90294b579679ae1404ffd6246af219a071e47b4a",
+      "outputSHA256": "35bee586963c2b7e0295400a90294b579679ae1404ffd6246af219a071e47b4a"
+    },
+    {
+      "path": "assets/world-flags/sa.svg",
+      "sourceSHA256": "e07786f2d467b66cae6e9bc096ebd887fa35daa4bc5a8dced89f0f6d7a2efaf3",
+      "outputSHA256": "e07786f2d467b66cae6e9bc096ebd887fa35daa4bc5a8dced89f0f6d7a2efaf3"
+    },
+    {
+      "path": "assets/world-flags/sb.svg",
+      "sourceSHA256": "13a37abe4d7f8fba3e44f3717da19d4d21bf78701a59f8570004b7492c9be955",
+      "outputSHA256": "13a37abe4d7f8fba3e44f3717da19d4d21bf78701a59f8570004b7492c9be955"
+    },
+    {
+      "path": "assets/world-flags/sc.svg",
+      "sourceSHA256": "3ddf34d076f859e888061197415baba9f386be68a74de2cea553ee41e0442875",
+      "outputSHA256": "3ddf34d076f859e888061197415baba9f386be68a74de2cea553ee41e0442875"
+    },
+    {
+      "path": "assets/world-flags/sd.svg",
+      "sourceSHA256": "8b93452003c143c46f6c40756f2a1f4f2dd314d16a413dbf246e0e4b62662679",
+      "outputSHA256": "8b93452003c143c46f6c40756f2a1f4f2dd314d16a413dbf246e0e4b62662679"
+    },
+    {
+      "path": "assets/world-flags/se.svg",
+      "sourceSHA256": "1d7c3fc0594c8fb856d9fd0a13a752dfaf8643c8b073582909c88be24e7e416f",
+      "outputSHA256": "1d7c3fc0594c8fb856d9fd0a13a752dfaf8643c8b073582909c88be24e7e416f"
+    },
+    {
+      "path": "assets/world-flags/sg.svg",
+      "sourceSHA256": "3b8ae566d38d00d13b19aaaa5c739eb2023d4e65822d79425124b80513c717e0",
+      "outputSHA256": "3b8ae566d38d00d13b19aaaa5c739eb2023d4e65822d79425124b80513c717e0"
+    },
+    {
+      "path": "assets/world-flags/si.svg",
+      "sourceSHA256": "cb5fec5ac8527646e5e4afe2896b2bf6b978555ade411edc50d512ad296d6936",
+      "outputSHA256": "cb5fec5ac8527646e5e4afe2896b2bf6b978555ade411edc50d512ad296d6936"
+    },
+    {
+      "path": "assets/world-flags/sk.svg",
+      "sourceSHA256": "7061dea3193d89e0d9b10f7fe07076af43c4a901249c7c2d8f71b1eebfc52996",
+      "outputSHA256": "7061dea3193d89e0d9b10f7fe07076af43c4a901249c7c2d8f71b1eebfc52996"
+    },
+    {
+      "path": "assets/world-flags/sl.svg",
+      "sourceSHA256": "022f91e79e13a30ae6dec0dc9257488b9193373f6c41748f787a05e050dab8b6",
+      "outputSHA256": "022f91e79e13a30ae6dec0dc9257488b9193373f6c41748f787a05e050dab8b6"
+    },
+    {
+      "path": "assets/world-flags/sm.svg",
+      "sourceSHA256": "3da871598b42b8c20867896215608615b47694cc98fe6e9b4e7ba5e7fc9f4744",
+      "outputSHA256": "3da871598b42b8c20867896215608615b47694cc98fe6e9b4e7ba5e7fc9f4744"
+    },
+    {
+      "path": "assets/world-flags/sn.svg",
+      "sourceSHA256": "703cc723bb89d12763271eaf19d3b927d12ebded09ee9408bf4b5704ab946117",
+      "outputSHA256": "703cc723bb89d12763271eaf19d3b927d12ebded09ee9408bf4b5704ab946117"
+    },
+    {
+      "path": "assets/world-flags/so.svg",
+      "sourceSHA256": "c3984120680ef8a88d7ba9bfbcf488c7e0e0c5a419f256995127c5faed1d3aeb",
+      "outputSHA256": "c3984120680ef8a88d7ba9bfbcf488c7e0e0c5a419f256995127c5faed1d3aeb"
+    },
+    {
+      "path": "assets/world-flags/sr.svg",
+      "sourceSHA256": "dc01781121dcb300dc8e2ad10877a96363f0fda9a155032d4710c38bb0f3af88",
+      "outputSHA256": "dc01781121dcb300dc8e2ad10877a96363f0fda9a155032d4710c38bb0f3af88"
+    },
+    {
+      "path": "assets/world-flags/ss.svg",
+      "sourceSHA256": "b38f305e68187c6b436ec835820044fd9a2b45f00c85fb7b08c5c77eb3e26074",
+      "outputSHA256": "b38f305e68187c6b436ec835820044fd9a2b45f00c85fb7b08c5c77eb3e26074"
+    },
+    {
+      "path": "assets/world-flags/st.svg",
+      "sourceSHA256": "016bd6c122b0728fec6c9ef608a8938690d3ee11d25dbab2350ff95b206ca2d8",
+      "outputSHA256": "016bd6c122b0728fec6c9ef608a8938690d3ee11d25dbab2350ff95b206ca2d8"
+    },
+    {
+      "path": "assets/world-flags/sv.svg",
+      "sourceSHA256": "fb6edde7d035a40153580c37675afcd261376a14e11f11b0ea0b85731cd4d3bd",
+      "outputSHA256": "fb6edde7d035a40153580c37675afcd261376a14e11f11b0ea0b85731cd4d3bd"
+    },
+    {
+      "path": "assets/world-flags/sy.svg",
+      "sourceSHA256": "ca2804577f06100f17e9df10cdc38dbaf37c91e78557a7c64a35f0f953b31d47",
+      "outputSHA256": "ca2804577f06100f17e9df10cdc38dbaf37c91e78557a7c64a35f0f953b31d47"
+    },
+    {
+      "path": "assets/world-flags/sz.svg",
+      "sourceSHA256": "2f1564cd218afd1053333baca445392bb260e14cb8a8027208ae6b6c17b12fbd",
+      "outputSHA256": "2f1564cd218afd1053333baca445392bb260e14cb8a8027208ae6b6c17b12fbd"
+    },
+    {
+      "path": "assets/world-flags/td.svg",
+      "sourceSHA256": "37a4a7eb7882674751f3f48f203285b8c56a74293a12a0240cd340ead7cb5050",
+      "outputSHA256": "37a4a7eb7882674751f3f48f203285b8c56a74293a12a0240cd340ead7cb5050"
+    },
+    {
+      "path": "assets/world-flags/tg.svg",
+      "sourceSHA256": "3c1fe68986d0e0965d8112b8a4072a6c67d0111fe9af98f8dd76d502196305da",
+      "outputSHA256": "3c1fe68986d0e0965d8112b8a4072a6c67d0111fe9af98f8dd76d502196305da"
+    },
+    {
+      "path": "assets/world-flags/th.svg",
+      "sourceSHA256": "a8df94da01c0b439521a1615c413abd8adf7b6b666cb5571f6bf71d5dedcd6f9",
+      "outputSHA256": "a8df94da01c0b439521a1615c413abd8adf7b6b666cb5571f6bf71d5dedcd6f9"
+    },
+    {
+      "path": "assets/world-flags/tj.svg",
+      "sourceSHA256": "1483e84402e5a809335b018f87c3d8c22a008f95a2aa3f79d088cf8435c7a080",
+      "outputSHA256": "1483e84402e5a809335b018f87c3d8c22a008f95a2aa3f79d088cf8435c7a080"
+    },
+    {
+      "path": "assets/world-flags/tl.svg",
+      "sourceSHA256": "7da64a9ca06f04e89204fadf3ab7b546784a0da26790017ff8f8a771bb2e66b2",
+      "outputSHA256": "7da64a9ca06f04e89204fadf3ab7b546784a0da26790017ff8f8a771bb2e66b2"
+    },
+    {
+      "path": "assets/world-flags/tm.svg",
+      "sourceSHA256": "a2a90a7f637161539b281ed75ebf80d68a999d75d7b494d8ceb0cff917199143",
+      "outputSHA256": "a2a90a7f637161539b281ed75ebf80d68a999d75d7b494d8ceb0cff917199143"
+    },
+    {
+      "path": "assets/world-flags/tn.svg",
+      "sourceSHA256": "4dba7cc5500d3333d9ac08c1b4e01a9af241f50b53004f3931f4b30cd2ec521e",
+      "outputSHA256": "4dba7cc5500d3333d9ac08c1b4e01a9af241f50b53004f3931f4b30cd2ec521e"
+    },
+    {
+      "path": "assets/world-flags/to.svg",
+      "sourceSHA256": "0d2711fbf225046ca0d597bfc6b6e36ffb62c808f8132e2d354cf7f486df6b99",
+      "outputSHA256": "0d2711fbf225046ca0d597bfc6b6e36ffb62c808f8132e2d354cf7f486df6b99"
+    },
+    {
+      "path": "assets/world-flags/tr.svg",
+      "sourceSHA256": "03054d924491c213d26b12f6663d33481b1b4018caaa0c86e07d72846ce980d2",
+      "outputSHA256": "03054d924491c213d26b12f6663d33481b1b4018caaa0c86e07d72846ce980d2"
+    },
+    {
+      "path": "assets/world-flags/tt.svg",
+      "sourceSHA256": "3899dfac3d4383b59a7e2817fcc99ad6fde428b6990a339aea6be4d1ceb7ac23",
+      "outputSHA256": "3899dfac3d4383b59a7e2817fcc99ad6fde428b6990a339aea6be4d1ceb7ac23"
+    },
+    {
+      "path": "assets/world-flags/tv.svg",
+      "sourceSHA256": "7eb4dc3f01876c4610c6de2306d4f2b2d2edc75612a11ed261c3c29ea4561377",
+      "outputSHA256": "7eb4dc3f01876c4610c6de2306d4f2b2d2edc75612a11ed261c3c29ea4561377"
+    },
+    {
+      "path": "assets/world-flags/tz.svg",
+      "sourceSHA256": "6535e0dc71b3ff75649a489c9d04256934a2476e5dbc8e0111d5c698d3987fdc",
+      "outputSHA256": "6535e0dc71b3ff75649a489c9d04256934a2476e5dbc8e0111d5c698d3987fdc"
+    },
+    {
+      "path": "assets/world-flags/ua.svg",
+      "sourceSHA256": "8b72b27e5bb712f269e28182fd85175175b65ebf8fd31fbff8e255a0058c54b9",
+      "outputSHA256": "8b72b27e5bb712f269e28182fd85175175b65ebf8fd31fbff8e255a0058c54b9"
+    },
+    {
+      "path": "assets/world-flags/ug.svg",
+      "sourceSHA256": "f4512cc9fe389b8349a4e4ca04cd656f61c65aee562850384af17177f40a7856",
+      "outputSHA256": "f4512cc9fe389b8349a4e4ca04cd656f61c65aee562850384af17177f40a7856"
+    },
+    {
+      "path": "assets/world-flags/us.svg",
+      "sourceSHA256": "6b234bd17b00d498ac8d1c645a00025817e624641289fe4faec164c52eb43f20",
+      "outputSHA256": "6b234bd17b00d498ac8d1c645a00025817e624641289fe4faec164c52eb43f20"
+    },
+    {
+      "path": "assets/world-flags/uy.svg",
+      "sourceSHA256": "70a7ec0a17d0d950de791f23e550175d1265fb120dcc66ec691ad40410508717",
+      "outputSHA256": "70a7ec0a17d0d950de791f23e550175d1265fb120dcc66ec691ad40410508717"
+    },
+    {
+      "path": "assets/world-flags/uz.svg",
+      "sourceSHA256": "3a28b64713f7df950e570c5f9bffe257345d8c5ddffb7a4bedd8a900fef0ada4",
+      "outputSHA256": "3a28b64713f7df950e570c5f9bffe257345d8c5ddffb7a4bedd8a900fef0ada4"
+    },
+    {
+      "path": "assets/world-flags/va.svg",
+      "sourceSHA256": "c9752de8d48075be6253e2e0a933e40819ae7f2b623c3d3a06dd7f29630104c9",
+      "outputSHA256": "c9752de8d48075be6253e2e0a933e40819ae7f2b623c3d3a06dd7f29630104c9"
+    },
+    {
+      "path": "assets/world-flags/vc.svg",
+      "sourceSHA256": "920f884361e7aac720606f117665aa205598ff07a1be11ca957e60c53ef0da8c",
+      "outputSHA256": "920f884361e7aac720606f117665aa205598ff07a1be11ca957e60c53ef0da8c"
+    },
+    {
+      "path": "assets/world-flags/ve.svg",
+      "sourceSHA256": "ec24f2dce147ca51112c7825ffa1ca6c00845ad95d0447f5c0a945cedf8cc358",
+      "outputSHA256": "ec24f2dce147ca51112c7825ffa1ca6c00845ad95d0447f5c0a945cedf8cc358"
+    },
+    {
+      "path": "assets/world-flags/vn.svg",
+      "sourceSHA256": "893b24ea38e9187b0caf4bbb787b525487931bb7401020f70ab36018f1e64bae",
+      "outputSHA256": "893b24ea38e9187b0caf4bbb787b525487931bb7401020f70ab36018f1e64bae"
+    },
+    {
+      "path": "assets/world-flags/vu.svg",
+      "sourceSHA256": "dfb2fbe51ad8efe6b643fef6d8d2c0c8ceb32bfdf82f86942cb43827cc2f92e6",
+      "outputSHA256": "dfb2fbe51ad8efe6b643fef6d8d2c0c8ceb32bfdf82f86942cb43827cc2f92e6"
+    },
+    {
+      "path": "assets/world-flags/ws.svg",
+      "sourceSHA256": "bae8976231b0238a6d60a38b667611c7c9cee6f09690b90853f20c2ce10a0fb7",
+      "outputSHA256": "bae8976231b0238a6d60a38b667611c7c9cee6f09690b90853f20c2ce10a0fb7"
+    },
+    {
+      "path": "assets/world-flags/ye.svg",
+      "sourceSHA256": "fe132d9cc0f86823c08730800a18ee90f136e599b23808cd4cb2e0eb97ecf362",
+      "outputSHA256": "fe132d9cc0f86823c08730800a18ee90f136e599b23808cd4cb2e0eb97ecf362"
+    },
+    {
+      "path": "assets/world-flags/za.svg",
+      "sourceSHA256": "4d0b6e3bec69cd3387c0c7518c06074768797650581614c59f084104d96a204e",
+      "outputSHA256": "4d0b6e3bec69cd3387c0c7518c06074768797650581614c59f084104d96a204e"
+    },
+    {
+      "path": "assets/world-flags/zm.svg",
+      "sourceSHA256": "cb23a0181c34027067d233803384555a950ed282a9fdc6c49a807a8b82134926",
+      "outputSHA256": "cb23a0181c34027067d233803384555a950ed282a9fdc6c49a807a8b82134926"
+    },
+    {
+      "path": "assets/world-flags/zw.svg",
+      "sourceSHA256": "2fe17954bd5503637d36c65aaac312969004af08116589f830916a0c1ff1874a",
+      "outputSHA256": "2fe17954bd5503637d36c65aaac312969004af08116589f830916a0c1ff1874a"
+    },
+    {
       "path": "celebration-effects.js",
       "sourceSHA256": "4bd89198148cac0b353a7ccef450eee1f3675fddcb6a65cb1a8e34ba5b13df30",
       "outputSHA256": "4bd89198148cac0b353a7ccef450eee1f3675fddcb6a65cb1a8e34ba5b13df30"
@@ -702,7 +1707,7 @@
     {
       "path": "challenge-ranking.js",
       "sourceSHA256": "46280bfbc217715e39cd126890b505f3bdf0be14d007abda351a257be328fb98",
-      "outputSHA256": "1355af98bb1f08ab1fc669857399d7a22609daf7928ff4870add681fb920c393"
+      "outputSHA256": "17a057dc5b7dce5959fa16c291dce5212b881abbb905ad3cfd98cdb67b30734e"
     },
     {
       "path": "challenge120-core.js",
@@ -732,7 +1737,7 @@
     {
       "path": "change-patterns-game.js",
       "sourceSHA256": "37f72d53dc3cb932f1d9e7a54ca87d890cf479c9557926ee0005638114f63cee",
-      "outputSHA256": "31a25004d6a5c7c542b119f285d1214ab975d72c9b560221d3178603bceee7a2"
+      "outputSHA256": "e0a39424d9debd087844587c25ac0eac6db3ec6e682afffb544b412b50666418"
     },
     {
       "path": "change-patterns-model.js",
@@ -752,7 +1757,7 @@
     {
       "path": "connecting-words-game.js",
       "sourceSHA256": "b57fcb64a51ed0eee3b544ccc3917c41fd1a39d868c680b4b71d0b2d6c88bcfc",
-      "outputSHA256": "d4eacb777b435ec96aec995e1b006ebd603165f80754243454a4d5a22255b649"
+      "outputSHA256": "54fbfd3a76b40f79a94b7870eeca147fb84d4d5dcaa0abd1ffff74671d7f9515"
     },
     {
       "path": "connecting-words-model.js",
@@ -781,13 +1786,13 @@
     },
     {
       "path": "control-room.html",
-      "sourceSHA256": "b277345c377f551eaaaebde3ad62467d2ae530155336833aba916e1212d929a9",
-      "outputSHA256": "b9626b06831bdeb2647b4feb0d01911cdec46134bffdaaa88c06a527979ae4ba"
+      "sourceSHA256": "3b959d6e1e28619a830b58d5a1e067da8740d2585e6038fedf96d99bbd61d5bc",
+      "outputSHA256": "119b9c2e0ea5a4c7335f9e0e407efb102e8d7efd27f88149691e5d6d95b2d6ab"
     },
     {
       "path": "control-room.js",
-      "sourceSHA256": "1ee539c01899cd09fe496a10220b1e4c48c0ecd5491103abf4eb16548195f594",
-      "outputSHA256": "60ddef343da9c549de2eed1dddf3e7fb51a39278c0b14802e090e17cee1634a7"
+      "sourceSHA256": "18051d77d9d65025eb1264fe38517d66be71254be3ac3a9fd1ecc73aabbdaa05",
+      "outputSHA256": "e8ff755fe79a15bbc6ff96a8397e8f19d113ff2ef88e0302a59088c39c3b0e3b"
     },
     {
       "path": "data-contract.js",
@@ -807,7 +1812,7 @@
     {
       "path": "distribution-review.html",
       "sourceSHA256": "90bcf4f73dbe12efe56776613a0eace411b726c8870d87755d8afb5c4fa6973f",
-      "outputSHA256": "fff0c8f6e89dab21b22e7e622cf455a88e217018e0955195e873039fe2bd4041"
+      "outputSHA256": "39c22f37d9de456eb33de9576c7bfa1cab06afd0b5ee205b1b1b2af899b337c6"
     },
     {
       "path": "distribution.css",
@@ -816,33 +1821,33 @@
     },
     {
       "path": "economy-core.js",
-      "sourceSHA256": "dab5129b41464457454e7c54f32a9aeb4d83b011b750b2e05a1c6c0cb1c5c091",
-      "outputSHA256": "dab5129b41464457454e7c54f32a9aeb4d83b011b750b2e05a1c6c0cb1c5c091"
+      "sourceSHA256": "61449a0d044327d605000dea61c1d19e68cbd93f623648c99efcc07e35a1475f",
+      "outputSHA256": "61449a0d044327d605000dea61c1d19e68cbd93f623648c99efcc07e35a1475f"
     },
     {
       "path": "economy.js",
-      "sourceSHA256": "e3ac1e83d5d1708f282f583f869f60113958662b9f73acdfce66fbe86278a50d",
-      "outputSHA256": "1cecfa43b60fff09895f36d201fa89ef97d09fcbcced1d5dcce8911469f575c9"
+      "sourceSHA256": "172f97c120bdda783e7b84c18512fe8df2172d207022e8f1d060508343dc8012",
+      "outputSHA256": "092d201728a86beb37bbdca6887a63975a60135903a7df73e1c6f4afb6628529"
     },
     {
       "path": "environment-runtime.js",
       "sourceSHA256": "fb2212323378264422d166de437b0db4e0bec8dd28c661f51a0bac8733b96a41",
-      "outputSHA256": "fda98d9a9aff1848747e361ae5675b6e00e0031df8656cff73788f6439345cd5"
+      "outputSHA256": "8b6417bc8cc271b1a7669087c3418068bcec6836958c5b9e15fec26c288f797b"
     },
     {
       "path": "environment.js",
       "sourceSHA256": "618a1cc4c229a6a0bcec708f745d6ecc949bd359d964bd6c913713caba0e5f55",
-      "outputSHA256": "a9c592d7449ee201c814f37b07b6bd51a1801ccdc58ce0141b6adaa14ad5f509"
+      "outputSHA256": "78da0b54905f8d17f1095adae976d5227eccf6149fbb3b260e09e2cf75a08c47"
     },
     {
       "path": "firebase-store.js",
       "sourceSHA256": "a2108560ab3f313b1145d97c7f102af1799d882f56c9f9ecdb4f7aba3d91e79a",
-      "outputSHA256": "7bb4343e5646b59922499ee6be1bd86fa9dd0ef26068ee62033c6f5f2eb17db8"
+      "outputSHA256": "307e904adfa9334dac2e2b2d99a9890a73460c8848600d353841562266011ba0"
     },
     {
       "path": "fraction-calculation-input-game.js",
       "sourceSHA256": "2eda19b14cbac1081cd9124d18bb540b7cc1f66952921c3ca5119943896fe1c3",
-      "outputSHA256": "02388cd01a627ce7c23cf338406d72287c9791c5b6147910ae734a7582400c49"
+      "outputSHA256": "c7a73fee7926373d02241be9e1c0b945403a5e5bffc413331045c329f82cdbce"
     },
     {
       "path": "fraction-calculation-input-model.js",
@@ -862,7 +1867,7 @@
     {
       "path": "fraction-compare-game.js",
       "sourceSHA256": "7ea4e8be019cc38e5c18406b6efc1dddcd114c265da602a47d344bda8fa89aad",
-      "outputSHA256": "44d7ed82cb913aaa409e9fc24b0fc90da1893908dbc4e9d83335d4e7018d6be9"
+      "outputSHA256": "01de315f8982673e2fe436605e4d65400a8e2e2b1afecb91692e0ef8b113dbfd"
     },
     {
       "path": "fraction-compare-model.js",
@@ -882,17 +1887,17 @@
     {
       "path": "fraction-round.js",
       "sourceSHA256": "8956ee371546fd5544d3b152d39e1f34e3516d205cc7a08c0c9ad36c373e8fc2",
-      "outputSHA256": "4a37a638a202bf6bf5229684d801a4df7f49a2e197ae9b82c0c68035ba200391"
+      "outputSHA256": "3e348585345fa3f85402ec163cd51dc4945d36bf4db12f7e8494873eb57073d8"
     },
     {
       "path": "fraction-transform-game.js",
       "sourceSHA256": "38f132fa1e6a7b93a904c46db46e64adb960a1713fb49280cad8212a29adf55c",
-      "outputSHA256": "330c735d8f65c8548815b8037495ccc83c90005218c86e1af75d5a494af0eb8f"
+      "outputSHA256": "46b54db2e734fa2e054854ec21fba96065fe0ae0c9b988248632c277e54cc7ba"
     },
     {
       "path": "fraction-transform-input-game.js",
       "sourceSHA256": "e6aaa47c041cfc54e6367ef6364c4186b76e58f7ffea2ed054218b5e9a48220c",
-      "outputSHA256": "1f8d39759fdc24214699c7a44a05431ec54432f456ab7af0ddc7feb1e7278ea9"
+      "outputSHA256": "09e36850538d0493da1a629514cd3b1367a42757e81ede895409e673739ec403"
     },
     {
       "path": "fraction-transform-input-model.js",
@@ -926,153 +1931,158 @@
     },
     {
       "path": "game-selection.js",
-      "sourceSHA256": "8f5003a0ee0c76db9aaa2025d726fe4f6725a54da8481bf4717f06dd1e1da960",
-      "outputSHA256": "f4480cfd59952f1d998f0bc7a0373824b9fc43ddf76df4cb501bb116a9d0ff82"
+      "sourceSHA256": "3a9c0984f1c957bc07a32574ff120e50e9c04b4bb6ed63f9cc841234d1f7bbde",
+      "outputSHA256": "42c06b830f129ca41156cd1fe971500557397b0824a8acee523c09f726cfdeda"
     },
     {
       "path": "games/alphabet.html",
       "sourceSHA256": "21c498e49614dc9c9f47fc65da5120e04f090d29db847b26af2e99262ad10292",
-      "outputSHA256": "305c264dbf8d8b2e469d5dc829782a13e7aa35281255c73cf2e6eddb97cdf09b"
+      "outputSHA256": "76cca2ec56091b816109c037f4784d62748bf4125ff54cb4d7d6f91ffa1981fc"
     },
     {
       "path": "games/changePatterns.html",
       "sourceSHA256": "5df102309a563ab3d79547bf8b32bee55a852dee448efc614fcc3753857aa678",
-      "outputSHA256": "67acd2ee025fc16191da387b687e557e286926c75db3b5f36298c6d96c29e7a3"
+      "outputSHA256": "b1707bf95317ca2ba37345a4dcbcdaf752a87efbe8753d39d4448c59e845ac15"
     },
     {
       "path": "games/connectingWords.html",
       "sourceSHA256": "9702393c0858c2caf0a3be6b955af56aae58abfcaf8503d08e1415c3723a6052",
-      "outputSHA256": "9fbae962b698d1b5b9ff427086ae9cf39fb4a13b1d04bc0eed5a0ba56a9d6bb1"
+      "outputSHA256": "bed60056a1e6acce827dcf52e2cf946c3710f8cbf06d0564c56eca49acb8a700"
     },
     {
       "path": "games/distribution.html",
       "sourceSHA256": "38776246057a2725ec6a735669e86985d640cb76df2b8ec4b00b6edce5d74cb3",
-      "outputSHA256": "4090fad19aa646860e5ed80746efd97dc0a4886c68fc58e6d1ef20eaf95537ca"
+      "outputSHA256": "60a47a5b0785df8dbc0280a46b7a403077eced12b5501b496778932579b62356"
     },
     {
       "path": "games/distribution2.html",
       "sourceSHA256": "5d0e97744e6f35faeb638b628aeef193de54d232e2b7c9ec48ff46dda0892e72",
-      "outputSHA256": "0a4b838454f2d507c843747950c23db3f1b426e7b87c06a0bd7f8f4615227a6f"
+      "outputSHA256": "65040a92f0a5f9438322e380629218c777f65429c76a26d38f95fbd4ac348c18"
     },
     {
       "path": "games/exchangeAssociation.html",
       "sourceSHA256": "859f2e78ca2ea4c09682a012f115c92316db4a9b42e8333bcf97a8e7ffc6b1b5",
-      "outputSHA256": "525abe0225b1eae11a6ebf288c9c041d8db8570ccfac3b63ff3d28c88218a0a8"
+      "outputSHA256": "2519998dd65d0fcd6c78fd99ecb02463ab793249c2639466c853510f7643d3ca"
     },
     {
       "path": "games/fractionCalculationInput.html",
       "sourceSHA256": "c80ac02048cc7b41aeb9719596a8958872a926d7417af7a9fe7ef20c3ee17881",
-      "outputSHA256": "45b0c4f652c22f70dfecdf142df7def62db1da88305c03f1b49b49f4d7571b53"
+      "outputSHA256": "2efede2f567d8e5d7e5a2f51ba7fd408f7e524c0ad7d5d0cadf06e80b253aedc"
     },
     {
       "path": "games/fractionCompare.html",
       "sourceSHA256": "08813e6a610e999c9eb30b98c705f5c21db8fee6aeec9bd682fb3b8ffd3b2d3f",
-      "outputSHA256": "efa8c7bf5721e54581f29ad8806bca3aa14bd3f3f07818b9dc02442b7f52a7fb"
+      "outputSHA256": "78f2bc6ca9033a8e3cb8a7da4a64842ff26af9d04ad7f67b76eb3124a964268b"
     },
     {
       "path": "games/fractionTransform.html",
       "sourceSHA256": "c298db81c60d66cbca230cb1bef23d9018ba7a30595955451b1709f457ae2c10",
-      "outputSHA256": "2aec5fc4660f411d5c631951d7268feb1671b416ee4bda5ad3a0d495d081d403"
+      "outputSHA256": "66d20ca48a3652af786a99ebb8de2295ed9450afc09f5b3d6415dfad5b200268"
     },
     {
       "path": "games/fractionTransformInput.html",
       "sourceSHA256": "930b5e524fd09856433dd78a1650cbb3a9e62f53c1df16511ba82acbc5b13646",
-      "outputSHA256": "797b5dba4095f5638a037517a5c773ac0e2ac553eeff674a1712b994014b5778"
+      "outputSHA256": "d994fdd4d554c60c04366ff3c2c53a2ecce35667ff55954d537b5ecd1410f7de"
     },
     {
       "path": "games/heikouPair.html",
       "sourceSHA256": "e628336bddbdb600d6b687f274d974d71e3c85d6621d9aab8e98d1c078220749",
-      "outputSHA256": "9ebae7421dddd5547412e3678e1bcce6fd48ff819f8d8959d7dbcb19c7e81984"
+      "outputSHA256": "c534e26b94f19932f95dd5043469fcc968faf8976ef14bb56a8a977144409ecc"
     },
     {
       "path": "games/keisan.html",
       "sourceSHA256": "bd7f976fce753e3b9dcdb71721804c14de8087db95ad652477eede18bb7698e2",
-      "outputSHA256": "cf15276a7aba3cf406fcbdc59fb2eae96ae1c3c8e0b0fb5e056b0a507df2c225"
+      "outputSHA256": "7c15b7d8d60ed4ffbf32227a3ebb4ca48b24a89484e9b53c0f86a274360d7a1b"
     },
     {
       "path": "games/keisanSummary.html",
       "sourceSHA256": "ee481b2bb757ee07a92d17dd7364dcb7a415e95f0e862f178c357aa20d2e6d0e",
-      "outputSHA256": "3405acc3c87cf4e1565319a9fcdcb0d73e0de23bc311df80f7a568af53182aa8"
+      "outputSHA256": "b08efc1f1163b8680e001658de31bca2d5cc75cd054f0c54828245b265b52c72"
     },
     {
       "path": "games/kotowaza.html",
       "sourceSHA256": "eea69cd18baf9ddcaa2954e884e5eb32c4aed5e596a7e87ad8446658147d821c",
-      "outputSHA256": "cef27c25b7ecf9e634bcc9a5dc387035a68c96dd8451534bfe2194272d7d1c28"
+      "outputSHA256": "fc3f6a6591a1e3af8d17ecbb99ad3c4c50ba736e6afd8bfdad83d5999a911a15"
     },
     {
       "path": "games/metalHeat.html",
       "sourceSHA256": "e74c2a6eb5d19f6a9b85eb5b637ff89496b3e9e292f9295dfc12c480d7f1177e",
-      "outputSHA256": "5ad317c7999c2c82830cce0a4adcbb7d8a17b87d3b9861a5cde623de803ddf35"
+      "outputSHA256": "851036601dfe1a2eb2648207ee981a77edb2d7b1f51ba6b1e0245634c04d744d"
     },
     {
       "path": "games/missingAlphabet.html",
       "sourceSHA256": "05d3f0ec442c54b7afa0391dd6bf50bd70f1c2757b9addb3a9510df729907a35",
-      "outputSHA256": "83f5d9d52bec9d20d5c96f55486a4a3045bd8fd501ec56a75823d659953ddcd2"
+      "outputSHA256": "4296064cb532a3d2f057245fdd756d796b2fea0e4660bf96399891a852de8dcf"
     },
     {
       "path": "games/modifierWords.html",
       "sourceSHA256": "30a6db765ded7e9b4984272242b6c9a9c83fbc2ba26020e95c566aed3c646546",
-      "outputSHA256": "05a775c500f57a8a3b197645a7a3f8cd8ed78d57be2926e10748d4f155a59f32"
+      "outputSHA256": "8a46fdb76cd649be54892c08df12bdf0d716239d029ddc383654fa2a3ed059b6"
     },
     {
       "path": "games/multiplicationProperties.html",
       "sourceSHA256": "f09a84b4bf82315ee45dbf519caae498137848564a490a7fa8e1ecf5c6c1a1a2",
-      "outputSHA256": "f5ee95c8ebe92b1cceb386595cedff603f371d640efe5392435ade8f54e557bc"
+      "outputSHA256": "c97d4e76b1a2ae532eadefbe2b2521347c84ddf93efe50fe8f9748ed573ad65f"
     },
     {
       "path": "games/parallelPair.html",
       "sourceSHA256": "be9e8f353900eedbc924aa3a605e93d61440ee41f03c87c5135817271f9f41f5",
-      "outputSHA256": "e781cbe0b36648877ca16c1432854ab3260b30ece2255f63213ca953bf7afd36"
+      "outputSHA256": "181234908d8db4da4f784d2816b3f6fb1afac52f047814a09e1e916573538838"
     },
     {
       "path": "games/pref-name.html",
       "sourceSHA256": "5dfa051f856a86a8a00ba73eb51320036fc8d8679fe58ce801b7bca84f9fc8a1",
-      "outputSHA256": "1c2859d4eeb7af4337f142b8fab21af44d63c25658b9c442a8fbb0bb4c85a2b9"
+      "outputSHA256": "7eb24bb20ec34cbfedfcf62ec234add6046cdbca9c3c8036724974b19b494457"
     },
     {
       "path": "games/pref-place.html",
       "sourceSHA256": "77c57a7cdbd61801ab97d0b08ed7fdf7453b0153b325fad49ec6af22d23146ad",
-      "outputSHA256": "6748bf3bc44e88d2ce097b4aafabdb664abf0199f508fdd1cfdad1b442bc450d"
+      "outputSHA256": "d84f99d32b051c8b1e56e04602d3eb4afcebe697cb3680eab63973cda83c8f07"
     },
     {
       "path": "games/quadrilateral.html",
       "sourceSHA256": "b02ec284904cc069994ffcfb96a543b00dbc6cc53d6a14785f1e12f56e7d18c4",
-      "outputSHA256": "ce039bd224001f2eb5d9681e20da5ba20201f415bd1b362c86509913fa447b95"
+      "outputSHA256": "a0d19fac016e7468bb2e7f43e2398ba679a8e9f3df4579680383145c52866889"
     },
     {
       "path": "games/secondTermReviewHard.html",
       "sourceSHA256": "c994c7494f6667206e2710061609992fc388f6f253c9bd2f581f9ba5ed5eb85d",
-      "outputSHA256": "1251f51fd45d2df21808d516f1623174445d7972e5f1043d6a356ae857a3066b"
+      "outputSHA256": "ecdf7158dfec688f55403710bd452c7f2f007c1e1debf750873b58ff025da4cf"
     },
     {
       "path": "games/secondTermReviewLearn.html",
       "sourceSHA256": "4d3fcbb2b5857e99143b6cc942260efeff182a6c426c46015eef7de3d067bc68",
-      "outputSHA256": "90eaf30206e1a3edb88a2413c6e997757ecc3202b56fdb63c69b6b04f1eacede"
+      "outputSHA256": "54d3b5d1916c65b92fd0c5895541906357099fbfafa4dceb9f6647bf97fc4a80"
     },
     {
       "path": "games/shapeExpressions.html",
       "sourceSHA256": "85c04183513b53008b539805cd87ea4833a9826d2f4da0950767b802222bcc33",
-      "outputSHA256": "f6b2939f6f1fade0064d6e6cfb373740fd02219d6a5ef36f6c0ec164df127f54"
+      "outputSHA256": "0d6919764fe22560a0f30572c70ac2044aefb0b760c624fbe034d365c2348b6e"
     },
     {
       "path": "games/shikakkeSecrets.html",
       "sourceSHA256": "b000ae43a26ad44532639ccefce70124704519139e4dddc3b550054e36389948",
-      "outputSHA256": "9fbe2fc79858bc23bffdc5cd7b077c2c2d6841a00c332a6bc52288000dab34f3"
+      "outputSHA256": "b939a31bb5806886252072010178bbe433dc76441a1c9160bda8b2f42b425325"
     },
     {
       "path": "games/suichoku.html",
       "sourceSHA256": "30164d261c9680a628b9d70a016c2c245a530336d256d12b86a1b1db5183804f",
-      "outputSHA256": "87d340f9841c6a093ddffd589dde4ce9bda0247bd906ad0733687b079b439edb"
+      "outputSHA256": "05077afad69681cedf78f41e764e9b5b1d67b5d0d910d03a90026d9ae318c499"
     },
     {
       "path": "games/verticalParallel.html",
       "sourceSHA256": "7fed304a11c24d61a1223f3a14d01df965d99325fcfd0eddb194b70ab86c772e",
-      "outputSHA256": "06db958bdb848aecac0050e52cbe7bcac9c4911a31c2531ebade859c9f7ee76a"
+      "outputSHA256": "ea72b93f698da255a15759e18e9d093df678427bc85f18ac7fb0245f94697f4a"
+    },
+    {
+      "path": "games/worldFlags.html",
+      "sourceSHA256": "c6761f37b2addee61fffd17ea461a282f974d98071427ff61a4d603f8018c3a9",
+      "outputSHA256": "8013ca5ab6ce456a85a6b9e779105a6ba64e1273277276e7945e330ecb505c58"
     },
     {
       "path": "heikou-pair-game.js",
       "sourceSHA256": "8fb58bccf28c5132d887efa701bae8c65ed43f44166cd236376212331964c3d6",
-      "outputSHA256": "8eab97cc84b5d41c06c5d46ac44c022b2f9c6f1c142de0127072dde3dcd45167"
+      "outputSHA256": "50602f7ff61c5a55aceb9af7fc5bc03c1235ee5deb33e736eeaa85710729ef75"
     },
     {
       "path": "heikou-pair-model.js",
@@ -1087,12 +2097,12 @@
     {
       "path": "home-data.js",
       "sourceSHA256": "1954388c39e63f6b8e8f28d107cdbbd5efd9d507288ef7ce32ef8fa07892a51f",
-      "outputSHA256": "71df0795228693d11676d9302fe16f4b4ca132ae2903f17da69b849705900cd2"
+      "outputSHA256": "fe168491abbc90ec9e4763d772e0ca2414f8947c3494702cae95c8d49fd1aa63"
     },
     {
       "path": "icon-review.html",
       "sourceSHA256": "98dde9c20a2c6a5f5e07d15276485a571c2b551d29e6763ac91ae8ba8fe29b82",
-      "outputSHA256": "d7ce8040560968ce73f76434cde2f80a4e855d49a82e77b63fa871c8729106a6"
+      "outputSHA256": "1cef7f2cd30e8d45af61482ca679c730ead2903508fc7a47eb01cae828df11e7"
     },
     {
       "path": "identity-view.js",
@@ -1101,13 +2111,13 @@
     },
     {
       "path": "index.html",
-      "sourceSHA256": "3d5a033be5459308e067c805a2905f6c4e69d7ce91cde1ca42756156c2a8d047",
-      "outputSHA256": "f3ec1fe5b105bb92c29974b52a86307c52749ed6563e5997eb24239a19039417"
+      "sourceSHA256": "ac889fcba926df2ef1048ed53588a8afbb97d1166765392be3b644c7a3e0e0df",
+      "outputSHA256": "07363fc1ee4a8b2f587c27561ccdbd76f1fe5d342acf74c22b5623fb1454865c"
     },
     {
       "path": "japanese.html",
       "sourceSHA256": "72b28aed312503b46db99dd59fe13f846b90dd2c5ffdd6a1cb3223e1de4e969d",
-      "outputSHA256": "022d7af4d4ff1ed7482f1f2f2fcf37881fd55883eda1b5379a80093e986d34c4"
+      "outputSHA256": "2c24180ef4e07760060e8970cb83530759784e53775786a0cf83479485a07695"
     },
     {
       "path": "keisan-question-model.js",
@@ -1157,7 +2167,7 @@
     {
       "path": "kotowaza-review.html",
       "sourceSHA256": "3eca34d2911dc1892c6af77413dea1866bfb4a5215243210ca0772713a280211",
-      "outputSHA256": "6959abbd670c3b69ed9fe84f980ee1705d3103f4c334da806acef14a7d1999ce"
+      "outputSHA256": "600500095ea9e82c0a483c1b201e8c56e7169a60aae2e3c4bdd5dd2b6711e761"
     },
     {
       "path": "kotowaza.css",
@@ -1167,7 +2177,7 @@
     {
       "path": "language.html",
       "sourceSHA256": "7f0e13e6603e30d395c5339afa0fd2fe633c9e488aa4f4cbf5baa2b5ae8f8fe3",
-      "outputSHA256": "36ee8eb678b412ec8b56ad893a38a58fc0e43fa3edc42a9bd44b326e2aa50490"
+      "outputSHA256": "8d18ca9890f7531628c9abb40c68c154f23311a211106c0cb5364f8766604f22"
     },
     {
       "path": "leaderboard.js",
@@ -1177,12 +2187,12 @@
     {
       "path": "legacy-player-client.js",
       "sourceSHA256": "428b6a17520fe3cc5f52be33cfdfcdb2c69f3d4d7ba64be678860a718f2dd29d",
-      "outputSHA256": "e5c28b08f824c2dc9a60e30fcb17651534840c484fe3da5033b2218d036cd04b"
+      "outputSHA256": "f89604eba681d962e08d6ba4ca02d2b9a2763a0f8a8cde32009440e4c2f1c8be"
     },
     {
       "path": "line-quiz-game.js",
       "sourceSHA256": "8e2db83d126ee2b5e4f682bdba2d6d8ee3d2c7bfc311f54e50e79c8d4efdcacb",
-      "outputSHA256": "95e2ece4c534823b642125814c13720e0e2d4612b31530df710261e5df035a47"
+      "outputSHA256": "c1d1444e20458c22aa3f265aad03940b958b28dbebbd00b8a86c1c28410db989"
     },
     {
       "path": "line-quiz-model.js",
@@ -1212,17 +2222,17 @@
     {
       "path": "management-store.js",
       "sourceSHA256": "5417a485790684c7d729943df0c7bb7a4885d947681226413ea8c072d1bd30ab",
-      "outputSHA256": "e49013133bfc46f9735c0fbd6597f9d9b234bb027b22285fbe2d267f0e9155e0"
+      "outputSHA256": "4965841e5165709ae257e271e0bd3a3dda0b2a498e5523cc4452f8344ae6a5ad"
     },
     {
       "path": "math-calculation.html",
       "sourceSHA256": "6d7a3bced7647a227a303e85fa60347d557a05d17101da50c15c65639cab3c1f",
-      "outputSHA256": "02d6597b03ab222e17dcff1d0205fd53cc40de8fcc56c3b14f3d1067f0db9b57"
+      "outputSHA256": "a2cd18dde50fd6e1723ea636b60ece015074a2a934ca0e1c47d02fe687a40ff6"
     },
     {
       "path": "math-change-patterns.html",
       "sourceSHA256": "ee0b75d7edbb1981e82e829f05f9200a224e4487bd69483cd5d28ea61c9ab97d",
-      "outputSHA256": "3d7721a8e407da4739501e37299783663aaac8423abb7ce0653d1f9a47b8281c"
+      "outputSHA256": "5022e3d999398fe167fb7e18a671f54eac3836d9f1e448f6e1c5e505c69ae676"
     },
     {
       "path": "math-concepts-game.js",
@@ -1242,12 +2252,12 @@
     {
       "path": "math-fractions.html",
       "sourceSHA256": "225a4e01bdf987d07af3ca29fd7023bc357574552edefb43c52eac78d6760a1e",
-      "outputSHA256": "318c826bc5dfeaca23bffe4a5b783c3ffd46ea561784114991d245cb01a2200a"
+      "outputSHA256": "c2dcd1a9519c247cf78443fe08d69c996e747e748aaff79289c1064ec4b04bb7"
     },
     {
       "path": "math-geometry.html",
       "sourceSHA256": "63303b2a26215f71de60b32cd12f30017e9da92a39e1a06c78b671c13077aa8b",
-      "outputSHA256": "02965271122c9c17a3c285b564c1cafc1d5038da5ec4744e0c5940a0c8d5df15"
+      "outputSHA256": "d3d55b34147b29b30b7ef64dc856c695d559c7f1f79be720b9c33ef454f0f068"
     },
     {
       "path": "math-navigation.css",
@@ -1272,17 +2282,17 @@
     {
       "path": "math-second-term.html",
       "sourceSHA256": "78aac4a84c07462a2ccffb7a4bb430ac4c0af90e72b6b7b54f6615ac38f4dac1",
-      "outputSHA256": "3e22a4566e850613fe003822dbf5dff1e572b5314dfae38473768cf7440a1abe"
+      "outputSHA256": "5dab6bf8ec6a54b6ac8e4c6e8e501d7a27ffb434c6ade4aa9fecc06da07c2a14"
     },
     {
       "path": "math.html",
       "sourceSHA256": "c40d2ca123b3be04477751945522238ff736027937d96eed52f1995f3a58ae77",
-      "outputSHA256": "ad606f32d116b60ff2e8193178c70b26c5eda33dd91e55949bf210c0fc4a21cb"
+      "outputSHA256": "712ca6592e6db795da212c96b435e35086b282013879158841d985066d9e31d0"
     },
     {
       "path": "metal-heat-game.js",
       "sourceSHA256": "1f9bb8f52e2dc0a950c3f5e6c36b25d26adea1728f07a06c0431a66d28938f43",
-      "outputSHA256": "89bf0f971e3e7afd50e673ead34e04e04a81b4ddd9231e65c2e85cdfbb659de6"
+      "outputSHA256": "5cf1117309f28ca04857e4aafb1c6802d0f0082ab26a467eac4c72c1f026f6bb"
     },
     {
       "path": "metal-heat-list.js",
@@ -1322,12 +2332,12 @@
     {
       "path": "missing-alphabet-ranking-sync.js",
       "sourceSHA256": "787f22fbcf0cd1045653ea181e203929c9254a0828fc6128b376056b5881e76b",
-      "outputSHA256": "f74d9bbe70b4f31056c0abf37385bb8307b48fcf59bb5f986cdb85f9ed1c061a"
+      "outputSHA256": "34808498ce73f91b91476c23ea49e77dad43830b9e2b9c3406135c87d31ee754"
     },
     {
       "path": "modifier-words-game.js",
       "sourceSHA256": "0d4aa46d4cb5a15f398564cdddd2634ae7a3ac80241533bdbc78313c52349dbc",
-      "outputSHA256": "bb4e16a295cd27c2581ffebbf7b1eedbbfddcd14681a7068dcb5e943098a572f"
+      "outputSHA256": "81bb0b61bac761d5df7005a3b97686dbcb86fe8a5b2f602bce25bf5270fbcd1c"
     },
     {
       "path": "modifier-words-model.js",
@@ -1387,7 +2397,7 @@
     {
       "path": "parallel-ranking.js",
       "sourceSHA256": "4438d97eb84098a8b1c54fdc04ab892c335312aba5daa4e16874946ed4290170",
-      "outputSHA256": "058b02ad5d504cd4e1af02dcc852954386f5c3fcb1376120aa9377b62ad4cf5e"
+      "outputSHA256": "72ba3d03679993888c09a498b36d90ac14b236cd60225769d4f28e44c77b811f"
     },
     {
       "path": "parallel.css",
@@ -1402,7 +2412,7 @@
     {
       "path": "player-sync-api.js",
       "sourceSHA256": "9c4e4db7ca4e7b6787671f39ac55fba7ffcc19c84c343a4e3932b4c46dc2fddb",
-      "outputSHA256": "584be3ce4e9d68d7fe9ebb928dcbadbfa91cbb4e5962c783a473ba85317f1189"
+      "outputSHA256": "403b93b2534cef128f0cfb0c499221321db25850061a1f5b637b7741abedceb8"
     },
     {
       "path": "player-sync-model.js",
@@ -1412,12 +2422,12 @@
     {
       "path": "player-sync.js",
       "sourceSHA256": "3bf82875f05ab07a9c8a20d89cb8155f48a383d905433991616bbd59085513b0",
-      "outputSHA256": "683d164f32c9eb9453101c569abb7c99bfa4305f4ea6e215a8a05945c0a1fd46"
+      "outputSHA256": "7a5047880eb5ce11959e7c5935bf9cf8bb36b5a596d0ffc55917c335a39483f0"
     },
     {
       "path": "profile-catalog.js",
-      "sourceSHA256": "2bd9574bb2b45e3d0d4e4a774bcf96f905be50865ea3cde50047a436fde0cadd",
-      "outputSHA256": "8b722223ef95e670354c689518d0e9a7babdabef673a12d79af570e64fe74c8a"
+      "sourceSHA256": "2876f523e3c6e1fc48a6eed32b919a744742adfa108d451115c849212e85e799",
+      "outputSHA256": "bd4795194cb85b16854ebdcc60ff67ce9c75ae532ef44e6f49dc4601874c547d"
     },
     {
       "path": "profile-model.js",
@@ -1467,7 +2477,7 @@
     {
       "path": "quadrilateral-game.js",
       "sourceSHA256": "cae99bb1d6fd23b1baa85fe807ab2d46f11668556b1d3be8103ac8e7d8bd5ada",
-      "outputSHA256": "7b482afd4ea89ad87359493fdb5b60cb22acbba6cf59951213797890f0adf4da"
+      "outputSHA256": "981ab9a4224b8e699f1ae462ef631653a8a8b578c5288b869a5ca372564ca10b"
     },
     {
       "path": "quadrilateral-model.js",
@@ -1482,7 +2492,7 @@
     {
       "path": "ranking-page.js",
       "sourceSHA256": "8c28f91e2b353179a9fdfeb623b1cbdd88f5b389a72355247e49c46fb04c800b",
-      "outputSHA256": "809373cad3f8505a1b461557bdfb954b36f3540e7bc1fe2c7b41676f581cedeb"
+      "outputSHA256": "2f414112e92268aec8023a21350c42b8bdffdf4563e3235b0164ca32547cd6c8"
     },
     {
       "path": "ranking-sync-api.js",
@@ -1492,17 +2502,17 @@
     {
       "path": "ranking.html",
       "sourceSHA256": "1b605f5528c3a6ab6e4b0c0db89d7d6f7b382547f2440f2cda540df572b32b63",
-      "outputSHA256": "6fb38c5d511af62b4d7c04ec704c1e183cdb656cf5edc35c826f845bd1bbe093"
+      "outputSHA256": "0bb2577fb3291c4a084d791d569bb02ca39840f5461a172cafb17fac19586e63"
     },
     {
       "path": "science.html",
       "sourceSHA256": "60d3a4c8b7e9c19c64de3e97c9caafa9d973ba4c137d6ee39932eb56a23a7175",
-      "outputSHA256": "c21d714e4c2ec01e775d87f9c383235692b7d80c4c518622789480303edca975"
+      "outputSHA256": "3639de5d2ce81145c589d4cc2f876b09beadebd9bc5b17e5adb2ebcdd54dbbe5"
     },
     {
       "path": "second-term-game.js",
       "sourceSHA256": "381fa11f80a4f8f705dba15998100c102c0b9f216a7a90857303809252f3b6cf",
-      "outputSHA256": "25eb9f0d0cac3ccfb5d24c11517f53c61211e01b6dd16fff1cb1084e0eb95d8a"
+      "outputSHA256": "40eb4a673358c49d6760c57a418405d68042be74055c3bc96b99f4c04bbd4a8a"
     },
     {
       "path": "second-term-model.js",
@@ -1522,7 +2532,7 @@
     {
       "path": "shikakke-secrets-game.js",
       "sourceSHA256": "575da2d3832b5502a84f72ff12e106ffec0e62dca03a0a7d4a70ff10feb0d460",
-      "outputSHA256": "13fca2024522fd28fe2a9bfe2291e0c84863c4a56dd4ae116df8c35f06790272"
+      "outputSHA256": "477ff4e9edebcc19a3e567d16dc39243aff5ab31bbd6d0478e477c15ec518828"
     },
     {
       "path": "shikakke-secrets-model.js",
@@ -1542,7 +2552,7 @@
     {
       "path": "shop.html",
       "sourceSHA256": "2628daa1d9df3de0d7eda74a3ca05188cd077a2f347f0bfd27d19aeac8b325d6",
-      "outputSHA256": "7e37c2e9c1630f4689c95090f177de9b41ce48361ce8bbc1331964ec13010bff"
+      "outputSHA256": "524a64ec67764f26a042c1ad5740027f95c9b08243ad252cde213d868ce823bd"
     },
     {
       "path": "shop.js",
@@ -1552,17 +2562,17 @@
     {
       "path": "social-score-sync.js",
       "sourceSHA256": "60f6b16c4b54f3339fe2181be38cc4932f2db14bc1ebbd0546544167d756ab8c",
-      "outputSHA256": "292e8ed9cb7c09c30fc03cdf0baa68f6058cd56bcfc8281fe5a0261ef663c863"
+      "outputSHA256": "8f53c705b8b41ee5f9defe712fcd75d1e336b08a5dcb71949c0ed9c6ef5ca350"
     },
     {
       "path": "social.html",
-      "sourceSHA256": "7f04d523f0b8fb138bee20da82022475c63bce4ac1fcda03ee6c3b290d27753b",
-      "outputSHA256": "eee4908204a69dd98af4c5948151110c58cd1a23a532b7b58c458bf0bd2a0b65"
+      "sourceSHA256": "b9f426238ce39cf6ded8211f5145dd9186d13f4c49e872c807660fc82b5e14eb",
+      "outputSHA256": "9de95ac8d45f4be6f6b82b9341b34d1e5f58c32c4b9e2ba9e9e6efb683de71bb"
     },
     {
       "path": "spark-auth.js",
       "sourceSHA256": "43da53285fdf20e65590edc255372f9a353d958b865b6558d911dff72066dde3",
-      "outputSHA256": "22c2bae31967fae2e79ef6e175ef49a3b257f080e9d40be347b1abbbe84cee17"
+      "outputSHA256": "f9e3ad63d32b616458a8f8be3fff38b27ab027f05fe104c694bd278c5bdb099b"
     },
     {
       "path": "spark-config.js",
@@ -1597,7 +2607,7 @@
     {
       "path": "summary-ranking.html",
       "sourceSHA256": "b59240c3893be79d6f89d3cb49a4431221f570ec6c1b927c5a2330c343451f6a",
-      "outputSHA256": "6fb38c5d511af62b4d7c04ec704c1e183cdb656cf5edc35c826f845bd1bbe093"
+      "outputSHA256": "0bb2577fb3291c4a084d791d569bb02ca39840f5461a172cafb17fac19586e63"
     },
     {
       "path": "title-collection.css",
@@ -1607,7 +2617,7 @@
     {
       "path": "title-collection.js",
       "sourceSHA256": "4a5a2b2d34406d78fee588c19c1b272a18068a47019254dff633cb7d866873c0",
-      "outputSHA256": "7b212203941558171ab7422c667664e6808aa728394d16d1501da2cc07dfa3d8"
+      "outputSHA256": "02a60f6286d5930ab04d6277215641edb0fbfee30701c3b3eaf92f3132606ee0"
     },
     {
       "path": "title-progress-model.js",
@@ -1616,13 +2626,33 @@
     },
     {
       "path": "titles.html",
-      "sourceSHA256": "122f462b67943d812551ef6f247e3cc410dd6cde714040e7e3cde501bb5432e4",
-      "outputSHA256": "6fb38c5d511af62b4d7c04ec704c1e183cdb656cf5edc35c826f845bd1bbe093"
+      "sourceSHA256": "ca0525bb4412e7ee4983f857b97373f8434a3a9da6ae3a93398914b13c065ad2",
+      "outputSHA256": "0bb2577fb3291c4a084d791d569bb02ca39840f5461a172cafb17fac19586e63"
     },
     {
       "path": "upgrade-shared.js",
       "sourceSHA256": "a359ff67d146655c2b3c71d6a0b7f7c9910dea0871aeb0be8b54a98f8609a87d",
       "outputSHA256": "a359ff67d146655c2b3c71d6a0b7f7c9910dea0871aeb0be8b54a98f8609a87d"
+    },
+    {
+      "path": "world-flags-game.js",
+      "sourceSHA256": "e94c872fb4897b2977b8b14fe60fc878acee097466f1bc0094df4f555f678bdf",
+      "outputSHA256": "bbfe07a626e3d5e90e9a40489903edb643dabb352c738a2aa234ae5fc7decff0"
+    },
+    {
+      "path": "world-flags-model.js",
+      "sourceSHA256": "d79463dd3aab0833f83593bf017cae98c89eea88218ab4fa583fb90035a9c01b",
+      "outputSHA256": "d79463dd3aab0833f83593bf017cae98c89eea88218ab4fa583fb90035a9c01b"
+    },
+    {
+      "path": "world-flags-preview.js",
+      "sourceSHA256": "8157709758ce3c2a8e2327b155b012b77d12bce3e948f6e760a114e07701d8fa",
+      "outputSHA256": "8157709758ce3c2a8e2327b155b012b77d12bce3e948f6e760a114e07701d8fa"
+    },
+    {
+      "path": "world-flags.css",
+      "sourceSHA256": "39167429f52a924c328b9b29fe8c68d2ed7ddd07efd7ae2226b7f8d820889234",
+      "outputSHA256": "39167429f52a924c328b9b29fe8c68d2ed7ddd07efd7ae2226b7f8d820889234"
     }
   ]
 }
