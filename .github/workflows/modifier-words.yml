@@ -15,6 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        target: [preview, production]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +24,8 @@ jobs:
       - run: npm run build:preview
       - run: npm install --no-save --no-package-lock @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: |
+      - env:
+          MGL_MODIFIER_WORDS_TARGET: ${{ matrix.target }}
+        run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/modifier-words-http.log 2>&1 &
           npx playwright test tests/modifier-words.spec.mjs --browser ${{ matrix.browser }} --workers=1 --timeout=120000
