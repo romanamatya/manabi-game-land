@@ -1,6 +1,6 @@
-import { GAME, checkInput, createDeck, gradeAnswer } from './fraction-calculation-input-model.js?v=84f3db5ea087';
-import { startFractionGame } from './fraction-round.js?v=84f3db5ea087';
-import { attachCalculationMemo } from './fraction-calculation-memo.js?v=84f3db5ea087';
+import { GAME, checkInput, createDeck, gradeAnswer } from './fraction-calculation-input-model.js?v=cc3e54963666';
+import { startFractionGame } from './fraction-round.js?v=cc3e54963666';
+import { attachCalculationMemo } from './fraction-calculation-memo.js?v=cc3e54963666';
 
 const labels = { whole: '整数部分', top: '分子', bottom: '分母' };
 const directions = { add: 'たし算', subtract: 'ひき算' };

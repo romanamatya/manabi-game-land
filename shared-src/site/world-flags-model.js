@@ -36,3 +36,15 @@ export function createDeck(level,weak={},rng=Math.random,last=null,used=[]){
 }
 export function canonicalPrompt(p){if(!p||!scope(p.level).includes(p.code)||!Array.isArray(p.choices)||p.choices.length!==4||new Set(p.choices).size!==4||!p.choices.includes(p.code)||p.choices.some(c=>!scope(p.level).includes(c)))throw Error('invalid-world-flag');return {code:p.code,level:p.level,choices:[...p.choices]}}
 export function grade(p,a){try{return canonicalPrompt(p).code===a}catch{return false}}
+
+// Automatic progression: 12 basic flags, 12 additional flags, then 16 mixed questions.
+export const GOAL=40;
+export function practiceLevel(streak){return streak>=GOAL?null:streak>=24?3:streak>=12?2:1}
+export function practiceQuestion(streak,seen=[],weak={},rng=Math.random,last=null){
+ const level=practiceLevel(streak);if(!level)return null;
+ const targets=level===1?BASIC:level===2?FAMOUS.filter(c=>!BASIC.includes(c)):FAMOUS;
+ let available=targets.filter(c=>!seen.includes(c)&&c!==last);
+ if(!available.length)available=targets.filter(c=>c!==last);
+ const weighted=available.flatMap(c=>Array(1+Math.min(3,Math.max(0,Number(weak[c])||0))).fill(c));
+ return question(weighted[Math.floor(rng()*weighted.length)],level,rng);
+}
