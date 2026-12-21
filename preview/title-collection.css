@@ -74,3 +74,17 @@ body.title-collection-picker .title-game-row{
 .collection-title-grid li>small,.collection-title-grid li>span{font-size:12px}
 @media(max-width:600px){.collection-title-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-page main{padding:0 12px 18px}}
 .new-game-badge{display:none!important}
+
+/* Picture-only collection tiles. Names and conditions are available after tapping. */
+.collection-art-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:3px;border:1px solid transparent;border-radius:9px;background:transparent;cursor:pointer;color:inherit;touch-action:manipulation}
+.collection-art-button:hover,.collection-art-button:focus-visible{background:#eef5ff;border-color:#426bd9;outline:2px solid #426bd9;outline-offset:1px}
+.collection-overview-art{gap:2px}
+.collection-title-grid{grid-template-columns:repeat(auto-fit,minmax(72px,92px));justify-content:start;gap:7px}
+.collection-title-grid li{padding:4px;min-height:0;min-width:0;gap:0;justify-content:center}
+.collection-title-grid li .collection-art .mq-badge{--badge-size:60px!important}
+.collection-art-button .mq-title-text-only{font-size:28px!important}
+.collection-title-detail{max-width:360px;width:calc(100% - 28px);box-sizing:border-box;text-align:center;border:1px solid #d6e1ed;border-radius:18px;padding:20px;color:#253b50}
+.collection-title-detail::backdrop{background:#172c4570}
+.collection-title-detail h2{font-size:20px;margin:10px 0}
+.collection-title-detail p{margin:8px 0}
+.collection-title-detail .collection-link{border:0;cursor:pointer;margin-top:12px}

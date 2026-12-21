@@ -116,7 +116,7 @@ for(const [best,math,english,shown] of [[24,500,0,false],[25,499,500,true],[25,0
   await page.goto(preview+'/shop.html');
   const card=page.locator('[data-product-id="genki-kun"]');
   await expect(card).toHaveCount(shown?1:0);
-  if(shown)await expect(card.getByRole('button')).toBeDisabled();
+  if(shown){await card.getByRole('button').click();await expect(page.locator('#shopDetail .shop-detail-action')).toBeDisabled();await page.locator('#shopDetail .shop-detail-close').click();}
   else await expect(page.getByText('げんきくん',{exact:true})).toHaveCount(0);
   for(const subject of ['math','english'])expect(await page.evaluate(async subject=>{try{await ManabiEconomy.buy('genki-kun',subject);return false}catch{return true}},subject)).toBe(true);
   expect(await page.evaluate(()=>ManabiEconomy.snapshot().balances.math)).toBe(math);
