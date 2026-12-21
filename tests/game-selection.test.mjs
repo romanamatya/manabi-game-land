@@ -69,7 +69,7 @@ test('production subject pages expose play and title collection',async()=>{
  for(const file of ['japanese.html','social.html','language.html']){
   const html=await readFile(new URL('../'+file,import.meta.url),'utf8');
   const cards=[...html.matchAll(/<article class="card game-card" data-game-card="([^"]+)"(?: hidden)?>([\s\S]*?)<\/article>/g)];
-  assert.ok(cards.length>0,file);assert.match(html,/src="game-selection\.js\?v=(?:title-collection-production-v1|connecting-words-release-v1|modifier-words-release-v1)"/);
+  assert.ok(cards.length>0,file);assert.match(html,/src="game-selection\.js\?v=(?:title-collection-production-v1|connecting-words-release-v1|modifier-words-release-v1|world-flags-release-v1)"/);
   for(const [,id,body] of cards){assert.match(body,new RegExp('data-game-id="'+id+'"'));assert.match(body,/data-game-play[^>]*disabled/);assert.doesNotMatch(body,/data-game-ranking/);}
  }
 });
