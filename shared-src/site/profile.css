@@ -54,3 +54,17 @@
 @media (max-width:760px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.game-grid{grid-template-columns:1fr}}
 @media (min-width:761px) and (orientation:landscape){body.mq-subject{height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box;padding:8px 20px!important}body.mq-subject main{display:flex;flex-direction:column;width:100%;max-width:1180px!important;height:100%;min-height:0;margin:0 auto;box-sizing:border-box;padding:4px 0 8px}.mq-subject main>h1{font-size:clamp(24px,3vw,32px)!important;margin:2px 0 0}.mq-subject main>p{margin:2px 0 4px!important}.mq-subject main>.game-grid{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(8px,1vw,13px);margin-top:6px}.game-card{padding:clamp(10px,1.2vw,18px)!important}.game-summary strong{font-size:clamp(16px,1.8vw,22px)}.game-actions{margin-top:8px;gap:8px}.game-actions .play-button,.game-actions .rank-button{min-height:44px}}
+
+/* The account collection uses the whole available screen, not a narrow stack. */
+.mq-dialog.mq-collection-dialog{width:min(1510px,calc(100vw - 24px));padding:12px 16px;max-height:calc(100dvh - 20px)}
+.mq-collection-dialog .mq-dialog-head{top:-12px;padding:5px 0}
+.mq-collection-dialog .mq-dialog-head h2{font-size:20px}
+.mq-collection-dialog .mq-equipped-line{margin:4px 0 8px}
+.mq-title-collection-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:8px}
+.mq-collection-dialog .mq-title-collection-list .mq-item{margin:0;padding:8px;background:#fff;border:1px solid #d9e4ef;border-radius:12px;min-width:0}
+.mq-collection-dialog .mq-title-collection-list h3{font-size:13px;margin:0 0 6px;line-height:1.3}
+.mq-collection-dialog .mq-title-grid{display:flex;gap:3px;align-items:stretch}
+.mq-collection-dialog .mq-title-card{flex:1 1 0;padding:5px 2px!important;min-width:0;min-height:0;gap:3px;line-height:1.2;border-radius:7px}
+.mq-collection-dialog .mq-title-card .mq-badge{--badge-size:36px!important}
+.mq-collection-dialog .mq-title-card strong{font-size:10px;overflow-wrap:anywhere}
+.mq-collection-dialog .mq-title-card small{font-size:9px;line-height:1.15}
