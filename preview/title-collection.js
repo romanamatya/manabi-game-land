@@ -1,4 +1,4 @@
-import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=cc3e54963666';
+import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=185d27c1c243';
 
 const storage = window.manabiStorage;
 const catalog = window.ManabiProfileCatalog || [];
@@ -6,8 +6,9 @@ const config = window.MANABI_BACKEND_CONFIG || {};
 const subjectMap = window.ManabiEconomyCore?.games || {};
 const statuses = new Map(catalog.map(game => [game.id, (config.availabilityEnabled||config.visibilityGameIds?.includes(game.id)) ? 'checking' : 'published']));
 const activeBindings = [];
-let subject = new URL(location.href).searchParams.get('subject') || 'math';
-let selectedGame = new URL(location.href).searchParams.get('game');
+const params = new URL(location.href).searchParams;
+let selectedGame = params.get('game') || '';
+let subject = params.get('subject') || (selectedGame ? (catalog.find(g=>g.id===selectedGame)?.subject || subjectMap[selectedGame] || 'math') : 'all');
 const node = (tag, text, className) => {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -48,6 +49,28 @@ function artwork(game, title, size) {
   return wrap;
 }
 function view() { return collectionProgress(catalog, storage, statuses, subjectMap); }
+function rewardArtwork(game) {
+  const core = window.ManabiEconomyCore, model = window.ManabiProfile;
+  if (!core) return [];
+  const limited = (core.limitedRewards || []).filter(item => item.game === game.id);
+  const shop = (core.catalog || []).filter(item => item.kind === 'icon' && item.achievement?.split(':')[0] === game.id);
+  if (!limited.length && !shop.length) return [];
+  const owned = new Set(window.ManabiEconomy?.snapshot?.().owned || []);
+  const limitedOwned = new Set(model?.ownedLimited?.(storage) || []);
+  const rewards = [
+    ...limited.map(item => ({...item, acquired: limitedOwned.has(item.id) || game.best >= item.at, eligible: false})),
+    ...shop.map(item => ({...item, at: Number(item.achievement.split(':')[1]), acquired: owned.has(item.id), eligible: window.ManabiEconomy?.productEligible?.(item.id) === true}))
+  ];
+  return rewards.map(item => {
+    const state = item.acquired ? '獲得済み' : item.eligible ? '購入可能' : '未獲得';
+    const card = node('span', undefined, 'title-row-reward ' + (item.acquired ? 'earned' : item.eligible ? 'eligible' : 'locked'));
+    const label = item.name + '・' + item.at + '問連続' + (item.price ? '・' + item.price + 'pt' : '') + '・' + state;
+    card.setAttribute('role','img'); card.setAttribute('aria-label', label); card.title = label;
+    const img = document.createElement('img'); img.src = item.image; img.alt = '';
+    card.append(img, node('small', item.eligible && !item.acquired ? '購入可' : '限定'));
+    return card;
+  });
+}
 function decorateCards() {
   for (const card of document.querySelectorAll('[data-game-card]')) {
     const definition = catalog.find(game => game.id === card.dataset.gameCard);
@@ -62,7 +85,7 @@ function decorateCards() {
       const best = node('div', undefined, 'title-row-best');
       card.append(art, percent, best);
     }
-    art.replaceChildren(...game.titles.map(title => artwork(game, title, 46)));
+    art.replaceChildren(...game.titles.map(title => artwork(game, title, 46)), ...rewardArtwork(game));
     card.querySelector('.title-row-percent').replaceChildren(progressMeter(game.percent, game.name + 'の称号達成率'));
     const record = card.querySelector('.title-row-best');
     record.replaceChildren(node('small', '自己最高'), node('strong', game.best + '問'));
@@ -73,7 +96,6 @@ function decorateCards() {
     const play = card.querySelector('[data-game-play]');
     if (play) { play.disabled = status !== 'published'; play.textContent = status === 'published' ? 'プレイ' : '確認中'; }
   }
-  renderNewBadge();
 }
 function renderHome() {
   const host = document.getElementById('titleCollectionHome');
@@ -102,31 +124,45 @@ function renderCollection() {
   const result = view();
   const tabs = document.getElementById('collectionSubjects');
   tabs.replaceChildren();
-  for (const entry of result.subjects) {
+  for (const entry of [{id:'all', name:'全教科', percent:result.overall.percent}, ...result.subjects]) {
     const button = node('button', entry.name + ' ' + (entry.percent === null ? '―' : entry.percent + '％'));
     button.type = 'button'; button.setAttribute('aria-pressed', String(subject === entry.id));
-    button.onclick = () => { subject = entry.id; selectedGame = undefined; renderCollection(); };
+    button.onclick = () => { subject = entry.id; selectedGame = ''; renderCollection(); };
     tabs.append(button);
   }
-  const games = result.games.filter(game => game.subject === subject && (game.status === 'published' || game.earned > 0));
-  const chosen = games.find(game => game.id === selectedGame) || games[0];
+  const games = result.games.filter(game => (subject === 'all' || game.subject === subject) && (game.status === 'published' || game.earned > 0));
+  const chosen = games.find(game => game.id === selectedGame);
   host.replaceChildren();
-  if (!chosen) { host.append(node('p', 'この教科のゲームは準備中です。')); return; }
-  selectedGame = chosen.id;
+  if (!games.length) { host.append(node('p', 'この教科のゲームは準備中です。')); return; }
   const controls = node('div', undefined, 'collection-game-picker');
-  const label = node('label', 'ゲームを選ぶ'); label.htmlFor = 'collectionGame';
+  const label = node('label', 'ゲーム'); label.htmlFor = 'collectionGame';
   const select = document.createElement('select'); select.id = 'collectionGame';
-  for (const game of games) { const option = node('option', game.name); option.value = game.id;
-    option.selected = chosen.id === game.id; select.append(option); }
+  const all = node('option','すべて'); all.value = ''; select.append(all);
+  for (const game of games) { const option = node('option', game.name); option.value = game.id; select.append(option); }
+  select.value = chosen?.id || '';
   select.onchange = () => { selectedGame = select.value; renderCollection(); };
-  controls.append(label, select);
+  controls.append(label, select); host.append(controls);
+  if (!chosen) {
+    const list = node('div', undefined, 'collection-overview-grid');
+    for (const game of games) {
+      const row = node('section', undefined, 'collection-overview-game');
+      row.dataset.collectionGame = game.id;
+      const heading = node('button', game.name, 'collection-overview-heading');
+      heading.type='button'; heading.onclick=()=>{selectedGame=game.id;renderCollection()};
+      const count = node('span', game.earned + '/' + game.total + ' 個', 'collection-overview-count');
+      const art = node('div', undefined, 'collection-overview-art');
+      art.append(...game.titles.map(title=>artwork(game,title,42)));
+      row.append(heading,count,art);list.append(row);
+    }
+    host.append(list);return;
+  }
   const heading = node('div', undefined, 'collection-game-heading');
   heading.append(node('h2', chosen.name), progressMeter(chosen.percent, chosen.name + 'の称号達成率'));
   const titles = node('ol', undefined, 'collection-title-grid');
   titles.style.setProperty('--rank-count', chosen.total);
   for (const title of chosen.titles) {
     const item = node('li', undefined, title.earned ? 'earned' : 'locked');
-    item.append(artwork(chosen, title, 112), node('strong', title.name), node('span', title.at + '問連続正解'),
+    item.append(artwork(chosen, title, 82), node('strong', title.name), node('span', title.at + '問連続正解'),
       node('small', title.earned ? '獲得済み' : '未獲得'));
     titles.append(item);
   }
@@ -134,23 +170,9 @@ function renderCollection() {
   footer.append(node('strong', '自己最高記録 ' + chosen.best + '問'));
   if (chosen.status === 'published') { const play = node('a', 'プレイ', 'collection-link'); play.href = 'games/' + chosen.id + '.html'; footer.append(play); }
   else footer.append(node('p', 'お休み中のゲームです。獲得した称号は残っています。'));
-  host.append(controls, heading, titles, footer);
+  host.append(heading, titles, footer);
 }
-function renderNewBadge() {
-  for (const badge of document.querySelectorAll('.new-game-badge')) badge.remove();
-  const id = statuses.get(config.latestGameId) === 'published' ? config.latestGameId
-    : config.latestGameId === 'fractionBasics' ? 'shikakkeSecrets' : null;
-  if (!id || statuses.get(id) !== 'published') return;
-  const game = catalog.find(game => game.id === id);
-  if (!game) return;
-  const subjectId = game.subject || subjectMap[id];
-  const unit = window.ManabiMathUnits?.find(unit => unit.games.includes(id))?.id || (geometryGames.includes(id) ? 'geometry' : ['fractionBasics','fractionTransform','fractionTransformInput','fractionCompare','fractionCalculationInput'].includes(id) ? 'fractions' : 'calculation');
-  for (const card of document.querySelectorAll('[data-subject-card],[data-unit-games],[data-game-card]')) {
-    const matches = card.dataset.gameCard === id || card.dataset.subjectCard === subjectId
-      || (subjectId === 'math' && card.dataset.unitId === unit);
-    if (matches) { const badge = node('span', 'NEW', 'new-game-badge'); card.classList.add('has-new-game'); card.append(badge); }
-  }
-}
+
 function renderMathUnits() {
   const cards = document.querySelectorAll('.math-unit-row[data-unit-games]');
   if (!cards.length) return;

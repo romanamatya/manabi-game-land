@@ -12,3 +12,65 @@
 @media(max-height:650px) and (orientation:landscape){.collection-page main{padding-bottom:8px}}
 
 body.title-collection-picker:has(.title-game-row){height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+
+/* Compact game rows. Every child stays within its own row, including social artwork. */
+body.title-collection-picker .title-game-row{
+  grid-template-columns:minmax(150px,1.15fr) minmax(240px,1.65fr) 78px 76px 82px;
+  gap:10px;align-items:center;overflow:hidden;padding:8px 12px!important;
+}
+.title-collection-picker .title-game-row .game-summary{
+  display:flex;align-items:center;gap:9px;min-width:0;min-height:0;margin:0;
+}
+.title-collection-picker .title-game-row .game-summary>span:not(.record),
+.title-collection-picker .title-game-row .game-summary>img{flex:none;width:38px;height:38px;object-fit:contain;font-size:31px;line-height:38px;text-align:center;margin:0}
+.title-collection-picker .title-game-row .game-summary>small,
+.title-collection-picker .title-game-row .game-summary>p{display:none!important}
+.title-collection-picker .title-game-row .game-summary strong,
+.title-collection-picker .title-game-row .game-summary h2{font-size:16px!important;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.title-collection-picker .title-game-row .title-row-art{gap:2px;min-width:0;overflow:visible;flex-wrap:nowrap}
+.title-collection-picker .title-game-row .title-row-art .mq-badge{--badge-size:clamp(27px,3.6vw,43px)!important}
+.title-collection-picker .title-game-row .title-row-art .mq-title-text-only{width:34px;height:34px;font-size:7px}
+.title-collection-picker .title-game-row .title-row-best{gap:0}
+.title-collection-picker .title-game-row .title-row-percent .title-progress{gap:3px}
+.title-collection-picker .title-game-row .title-row-percent strong{font-size:18px}
+.title-collection-picker .title-game-row .game-actions{align-self:center}
+.title-row-reward{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;width:clamp(33px,4vw,48px);padding-left:3px;border-left:1px solid #d4deeb;color:#725214}
+.title-row-reward img{display:block;width:clamp(26px,3.3vw,42px);height:clamp(26px,3.3vw,42px);object-fit:contain}
+.title-row-reward small{font-size:9px;font-weight:700;line-height:1.15;color:inherit;white-space:nowrap}
+.title-row-reward.locked img{filter:grayscale(1);opacity:.38}
+.title-row-reward.locked{color:#798594}
+.title-row-reward.eligible{color:#176d47}
+.title-collection-picker .title-game-row .title-row-art .collection-art{flex-shrink:1}
+@media(max-width:850px){
+ body.title-collection-picker .title-game-row{grid-template-columns:minmax(115px,1.15fr) minmax(200px,1.65fr) 62px 62px 72px;gap:5px;padding:7px 8px!important}
+ .title-collection-picker .title-game-row .game-summary>span:not(.record),.title-collection-picker .title-game-row .game-summary>img{width:30px;height:30px;font-size:25px;line-height:30px}
+ .title-collection-picker .title-game-row .game-summary strong,.title-collection-picker .title-game-row .game-summary h2{font-size:14px!important}
+}
+@media(max-width:650px){
+ body.title-collection-picker .game-grid,body.title-collection-picker .unit-grid:has(.title-game-row){grid-auto-rows:auto!important}
+ body.title-collection-picker .title-game-row,body.title-collection-picker #mathCards>.title-game-row{height:auto!important;min-height:112px!important;max-height:none!important;grid-template-columns:1fr 62px 64px 72px;grid-template-rows:auto auto}
+ .title-game-row .game-summary{grid-column:1/4;grid-row:1}.title-game-row .title-row-art{grid-column:1/3;grid-row:2;justify-content:flex-start}.title-game-row .title-row-percent{grid-column:3;grid-row:2}.title-game-row .title-row-best{grid-column:4;grid-row:2}.title-game-row .game-actions{grid-column:4;grid-row:1}
+}
+/* An overview first, with compact title artwork and an optional single-game detail. */
+.collection-page main{width:min(100%,1540px);max-width:none;padding:0 20px 18px}
+.collection-page header{height:58px;padding:5px 20px}
+.collection-page header img{width:165px;height:46px}
+.collection-page h1{font-size:23px;margin:4px 0 10px}
+.collection-subject-tabs{flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.collection-subject-tabs button{padding:6px 10px;min-height:36px;font-size:13px}
+.collection-game-picker{gap:8px;margin-bottom:10px}
+.collection-game-picker select{min-width:200px;padding:6px 10px}
+.collection-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.collection-overview-game{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;padding:8px 10px;border:1px solid #d6e1ed;background:white;border-radius:12px}
+.collection-overview-heading{border:0;background:none;color:#294e70;font:700 13px/1.35 system-ui,sans-serif;text-align:left;cursor:pointer;min-width:0;padding:2px 0;overflow-wrap:anywhere}
+.collection-overview-count{font-size:11px;font-weight:700;color:#526980}
+.collection-overview-art{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap}
+.collection-overview-art .mq-badge{--badge-size:38px!important}
+.collection-overview-art .mq-title-text-only{width:38px;height:38px;font-size:8px}
+.collection-title-grid li{padding:10px 6px;gap:5px}
+.collection-title-grid li>strong{min-height:32px;font-size:13px}
+.collection-title-grid .collection-art .mq-badge{--badge-size:82px!important}
+.collection-title-grid .mq-title-text-only{width:70px;height:70px;font-size:11px}
+.collection-title-grid li>small,.collection-title-grid li>span{font-size:12px}
+@media(max-width:600px){.collection-title-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-page main{padding:0 12px 18px}}
+.new-game-badge{display:none!important}

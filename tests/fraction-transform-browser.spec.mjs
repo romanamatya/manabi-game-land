@@ -137,7 +137,7 @@ test('five formal titles, saved record and daily points cap survive reload; chal
   await expect(page.locator('#best')).toHaveText('51');
   await page.goto(base + 'math-fractions.html');
   const row = page.locator('[data-game-card="fractionTransform"]');
-  await expect(row.locator('.new-game-badge')).toHaveText('NEW');
+  await expect(row.locator('.new-game-badge')).toHaveCount(0);
   await expect(row.locator('.title-row-percent')).toContainText('100');
   await expect(row.locator('.title-row-best')).toContainText('51');
   await expect(page.locator('[data-game-card]:visible').first()).toHaveAttribute('data-game-card','fractionBasics');

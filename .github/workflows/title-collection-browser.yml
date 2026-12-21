@@ -42,7 +42,7 @@ jobs:
       - if: matrix.browser == 'webkit'
         run: npx playwright install --with-deps webkit
       - run: node tools/suichoku-smoke-server.mjs > /tmp/title-server.log 2>&1 &
-      - run: npx playwright test tests/title-collection-layout.spec.mjs --browser ${{ matrix.browser }}
+      - run: npx playwright test tests/title-collection-layout.spec.mjs tests/title-collection-compact.spec.mjs --browser ${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

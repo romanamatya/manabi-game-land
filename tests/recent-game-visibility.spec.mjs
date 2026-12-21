@@ -93,7 +93,7 @@ test('individual management hides cards, gates direct play and keeps local recor
     await toggle('published');
     await visit(student,list);
     await expect(card.getByRole('button',{name:'プレイ',exact:true})).toBeEnabled();
-    if (id==='fractionTransform') await expect(card.locator('.new-game-badge')).toHaveCount(1);
+    if (id==='fractionTransform') await expect(card.locator('.new-game-badge')).toHaveCount(0);
     await visit(student,'games/'+id+'.html');
     await expect(student.locator('#publicGameAccessStatus')).toHaveCount(0);
     if (['verticalParallel','quadrilateral','heikouPair','shikakkeSecrets','fractionBasics','fractionTransform','fractionTransformInput'].includes(id)) {
