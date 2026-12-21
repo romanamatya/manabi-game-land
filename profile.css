@@ -68,3 +68,7 @@
 .mq-collection-dialog .mq-title-card .mq-badge{--badge-size:36px!important}
 .mq-collection-dialog .mq-title-card strong{font-size:10px;overflow-wrap:anywhere}
 .mq-collection-dialog .mq-title-card small{font-size:9px;line-height:1.15}
+
+.mq-collection-dialog .mq-title-card{min-height:44px;justify-content:center;cursor:pointer}
+.mq-collection-dialog .mq-title-card[data-locked=true] .mq-badge,.mq-collection-dialog .mq-title-card[data-locked=true] .mq-title-text-only{filter:grayscale(1);opacity:.38}
+.mq-collection-dialog .mq-title-card .mq-title-text-only{font-size:25px;line-height:1}

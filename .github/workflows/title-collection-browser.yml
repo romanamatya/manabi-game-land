@@ -33,7 +33,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock @playwright/test@1.56.1
+      - name: Install isolated Playwright test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/manabi-playwright" --no-audit --no-fund @playwright/test@1.56.1
+          ln -s "$RUNNER_TEMP/manabi-playwright/node_modules" node_modules
       - name: Install Japanese fonts for the installed Chrome
         if: matrix.browser == 'chromium'
         run: |

@@ -48,6 +48,30 @@ function artwork(game, title, size) {
   wrap.title = title.name + '（' + title.at + '問連続）';
   return wrap;
 }
+// Illustration-only controls in the collection; details are read-only.
+function collectionTile(game, title, size) {
+  const b = node('button', undefined, 'collection-art-button');
+  b.type = 'button'; b.setAttribute('aria-label', title.name + '・' + (title.earned ? '獲得済み' : '未獲得'));
+  const art = artwork(game,title,size);
+  const fallback = art.querySelector('.mq-title-text-only');
+  if (fallback) fallback.textContent = '🏅';
+  b.append(art);
+  b.onclick = () => showCollectionTitle(game,title);
+  return b;
+}
+function showCollectionTitle(game,title) {
+  let dialog = document.getElementById('collectionTitleDetail');
+  if (!dialog) {
+    dialog = node('dialog',undefined,'collection-title-detail');
+    dialog.id = 'collectionTitleDetail';
+    dialog.setAttribute('aria-labelledby','collectionDetailName');
+    document.body.append(dialog);
+  }
+  const name = node('h2',title.name); name.id = 'collectionDetailName';
+  const close = node('button','閉じる','collection-link'); close.type = 'button'; close.onclick = () => dialog.close();
+  dialog.replaceChildren(artwork(game,title,140),name,node('p',game.name),node('p',title.at+'問連続正解・'+(title.earned?'獲得済み':'未獲得')),close);
+  if (!dialog.open) dialog.showModal();
+}
 function view() { return collectionProgress(catalog, storage, statuses, subjectMap); }
 function rewardArtwork(game) {
   const core = window.ManabiEconomyCore, model = window.ManabiProfile;
@@ -151,7 +175,7 @@ function renderCollection() {
       heading.type='button'; heading.onclick=()=>{selectedGame=game.id;renderCollection()};
       const count = node('span', game.earned + '/' + game.total + ' 個', 'collection-overview-count');
       const art = node('div', undefined, 'collection-overview-art');
-      art.append(...game.titles.map(title=>artwork(game,title,42)));
+      art.append(...game.titles.map(title=>collectionTile(game,title,42)));
       row.append(heading,count,art);list.append(row);
     }
     host.append(list);return;
@@ -162,8 +186,7 @@ function renderCollection() {
   titles.style.setProperty('--rank-count', chosen.total);
   for (const title of chosen.titles) {
     const item = node('li', undefined, title.earned ? 'earned' : 'locked');
-    item.append(artwork(chosen, title, 82), node('strong', title.name), node('span', title.at + '問連続正解'),
-      node('small', title.earned ? '獲得済み' : '未獲得'));
+    item.append(collectionTile(chosen,title,64));
     titles.append(item);
   }
   const footer = node('div', undefined, 'collection-game-footer');
