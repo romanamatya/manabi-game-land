@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {mockPublicVisibility} from './fixtures/public-visibility-browser.mjs';
+if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANNEL});
 const production=process.env.MGL_TITLE_TARGET==='production',site='http://127.0.0.1:4173/'+(production?'':'preview/'),scope=production?'':'manabi_public_preview:';
 for(const width of [960,1024,1732])test('compact rows, rewards, title collection and shop '+width,async({page},info)=>{
  await page.setViewportSize({width,height:width===1732?900:768});

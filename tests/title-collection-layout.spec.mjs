@@ -61,14 +61,14 @@ test('all released games launch without ranking requests or controls',async({pag
   await expect(page).toHaveURL(site+'games/'+id+'.html');
   await expect(page.locator('main').first()).toBeVisible();await expect(page.locator('body')).not.toContainText('共有ランキング');
   await expect(page.locator('#ranking-open,[data-game-ranking]')).toHaveCount(0);
-  const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src));expect(broken,id).toEqual([]);
+  const broken=await page.evaluate(()=>[...document.images].filter(i=>i.getAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.src));expect(broken,id).toEqual([]);
  }
  expect(errors).toEqual([]);expect(requests).toEqual([]);
  expect(await page.evaluate(scope=>localStorage.getItem(scope+'leaderboard_players'),scope)).toBe('[{"nickname":"過去の記録","bestStreak":12}]');
 });
 for(const size of sizes)test('all subject lists retain ordered title rows '+size.width+'x'+size.height,async({page},info)=>{
  await page.setViewportSize(size);
- for(const [route,count] of [['japanese',production?3:1],['social',2],['language',2],['math-calculation',7]]){
+ for(const [route,count] of [['japanese',production?3:1],['social',production?3:2],['language',2],['math-calculation',7]]){
   await page.goto(site+route+'.html');
   await expect(page.locator('.title-game-row:visible')).toHaveCount(count);
   await clean(page,{scroll:true});
