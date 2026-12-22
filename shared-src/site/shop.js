@@ -35,7 +35,7 @@ function render(){
  $('balances').replaceChildren(...Object.entries(labels).map(([id,name])=>{const card=el('div',undefined,'balance');card.append(el('span',name),el('strong',w.balances[id]+' pt'));return card}));
  const legacy=economy.legacyTotals();$('legacyNote').textContent=!window.MANABI_ENV?.preview&&(legacy.math||legacy.social||legacy.english)?'旧ポイントは保持中：算数 '+legacy.math+'pt・社会 '+legacy.social+'pt・英語 '+legacy.english+'pt。移行確認後に所持ポイントへ追加する。':'';
  $('products').replaceChildren();
- for(const item of model.icons.filter(i=>!i.game&&(!i.achievement||economy.productEligible(i.id))).sort((a,b)=>Number(!!b.achievement)-Number(!!a.achievement))){
+ for(const item of model.icons.filter(i=>!i.game&&(!i.achievement||economy.productEligible(i.id))&&(!i.seasonal||w.owned.includes(i.id)||(i.price>0&&window.ManabiChristmas?.shopOpen()))).sort((a,b)=>Number(!!b.achievement)-Number(!!a.achievement))){
   const free=core.freeIcons.includes(item.id),owned=free||w.owned.includes(item.id),active=profile.icon===item.id;
   const description=active?'選択中':owned?(free?'無料・獲得済み':'購入済み'):item.achievement?'算数 '+item.price+'pt':item.price+'pt';
   tile($('products'),item,size=>identity.avatar(item.id,'plain',size),description,owned?{label:active?'選択中':'装備',disabled:active,run:()=>economy.equip(item.id)}:{label:'購入',purchase:true,disabled:!!item.achievement&&w.balances.math<item.price},{active});
@@ -74,7 +74,7 @@ function updatePurchase(){
  $('confirmPurchase').disabled=!selectedSubject;
 }
 $('cancelPurchase').onclick=()=>{if(!busy)$('purchaseDialog').close()};$('purchaseDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault()});$('confirmPurchase').onclick=async()=>{if(busy||!selected||!selectedSubject)return;busy=true;$('confirmPurchase').disabled=true;try{await economy.buy(selected.id,selectedSubject);$('purchaseDialog').close();$('shopStatus').textContent=selected.name+'を購入した。使いたいときに選ぼう。';render()}catch(e){$('purchaseError').textContent=message(e);$('confirmPurchase').disabled=false}finally{busy=false}};
-window.addEventListener('manabi-economy-change',render);window.addEventListener('manabi-profile-change',render);render();if(!economy.testing)economy.refresh().catch(()=>{$('shopStatus').textContent='ポイントへの接続待ち。保存済みの残高を表示中。'});
+window.addEventListener('manabi-christmas-change',render);window.addEventListener('manabi-economy-change',render);window.addEventListener('manabi-profile-change',render);render();if(!economy.testing)economy.refresh().catch(()=>{$('shopStatus').textContent='ポイントへの接続待ち。保存済みの残高を表示中。'});
 })();
 
 
