@@ -16,11 +16,11 @@ function load(file, context = { window: {}, structuredClone }) {
 test('production preserves the original games and registers the fraction games', () => {
   const before = load('tests/fixtures/profile-catalog-before-production-summary.js').ManabiProfileCatalog;
   const after = load('profile-catalog.js').ManabiProfileCatalog;
-  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare', 'fractionCalculationInput', 'changePatterns','secondTermReviewLearn','secondTermReviewHard','connectingWords','modifierWords','worldFlags'];
+  const addedIds = ['keisanSummary', 'suichoku', 'parallelPair', 'missingAlphabet', 'verticalParallel', 'quadrilateral', 'heikouPair', 'shikakkeSecrets', 'fractionBasics', 'fractionTransform', 'fractionTransformInput', 'metalHeat', 'fractionCompare', 'fractionCalculationInput', 'changePatterns','secondTermReviewLearn','secondTermReviewHard','connectingWords','modifierWords','worldFlags','compassDirections'];
   const config = load('environment.js', { window: {}, location: { pathname: '/' } }).MANABI_BACKEND_CONFIG;
   const legacyMathIds = ['multiplicationProperties', 'shapeExpressions'];
   const releasedIds = [...before.map(game => game.id), ...addedIds, ...legacyMathIds].sort();
-  assert.equal(releasedIds.length, 30);
+  assert.equal(releasedIds.length, 31);
   assert.deepEqual([...config.gameIds, ...config.staticLocalGameIds].sort(), releasedIds);
   assert.deepEqual([...config.rankingGameIds].sort(), []);
   assert.ok(config.managedVisibilityGameIds.includes('fractionTransformInput'));
