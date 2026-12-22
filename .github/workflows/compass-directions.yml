@@ -1,0 +1,39 @@
+name: Compass directions browser
+on:
+  pull_request:
+    paths:
+      - 'shared-src/site/**'
+      - 'preview/**'
+      - 'tests/compass-directions*'
+      - 'environments/preview.json'
+      - '.github/workflows/compass-directions.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      MGL_CHROME_CHANNEL: ${{ matrix.browser == 'chromium' && 'chrome' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build:preview
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/manabi-playwright" --no-audit --no-fund @playwright/test@1.56.1
+          ln -s "$RUNNER_TEMP/manabi-playwright/node_modules" node_modules
+      - if: matrix.browser == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: |
+          node tools/suichoku-smoke-server.mjs >/tmp/compass-http.log 2>&1 &
+          npx playwright test tests/compass-directions.spec.mjs --browser ${{ matrix.browser }} --workers=1 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compass-${{ matrix.browser }}
+          path: test-results/

@@ -1,4 +1,4 @@
-import {GAME,createDeck,grade,canonicalPrompt,hint} from './modifier-words-model.js?v=7c9eaf8bdd11';
+import {GAME,createDeck,grade,canonicalPrompt,hint} from './modifier-words-model.js?v=2342a8e501c7';
 globalThis.ManabiModifierWordsQuestions={grade,canonicalPrompt};
 const $=id=>document.getElementById(id),storage=window.manabiStorage,economy=window.ManabiEconomy,core=window.ManabiChallenge120Core,settings=window.ManabiModifierWordsPreview,catalog=window.ManabiProfileCatalog?.find(g=>g.id===GAME);
 if(settings&&catalog&&economy&&core){
