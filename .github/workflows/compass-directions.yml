@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'shared-src/site/**'
+      - 'compass-directions*'
+      - 'games/compassDirections.html'
       - 'preview/**'
       - 'tests/compass-directions*'
       - 'environments/preview.json'
@@ -16,7 +18,9 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        target: [preview, production]
     env:
+      MGL_COMPASS_TARGET: ${{ matrix.target }}
       MGL_CHROME_CHANNEL: ${{ matrix.browser == 'chromium' && 'chrome' || '' }}
     steps:
       - uses: actions/checkout@v4
@@ -35,5 +39,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: compass-${{ matrix.browser }}
+          name: compass-${{ matrix.target }}-${{ matrix.browser }}
           path: test-results/

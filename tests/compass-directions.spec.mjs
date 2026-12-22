@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {DIRECTIONS,VECTORS} from '../shared-src/site/compass-directions-model.js';
-const base='http://127.0.0.1:4173/preview/',url=base+'games/compassDirections.html',scope='manabi_public_preview:';
+const production=process.env.MGL_COMPASS_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),url=base+'games/compassDirections.html',scope=production?'':'manabi_public_preview:';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANNEL});
 async function setup(page,seed){await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(({scope,seed})=>{if(sessionStorage.getItem('compass-fixture'))return;sessionStorage.setItem('compass-fixture','1');localStorage.setItem(scope+'mgl_nickname','確認用');if(seed)localStorage.setItem(scope+'mgl_compassDirections',JSON.stringify(seed))},{scope,seed})}
@@ -9,15 +9,23 @@ async function answer(page,correct=true){const p=await page.locator('#question')
  const b=correct?page.locator(selector):page.locator('#visual button:not([data-direction="'+d+'"]),#choices button:not([data-choice="'+d+'"])').first();
  await expect(b).toBeEnabled();await b.tap();await b.evaluate(n=>n.click());return d}
 test('hidden, retry three times and direct touch, automatic phases and gallery',async({page},info)=>{
- await setup(page);await page.goto(url);await expect(page.locator('#access')).toBeVisible();await page.goto(url+'?review=1');await expect(page.locator('#playing')).toBeVisible();await expect(page.locator('#titles li')).toHaveCount(5);
+ await setup(page);await page.goto(url);if(!production){await expect(page.locator('#access')).toBeVisible();await page.goto(url+'?review=1');}await expect(page.locator('#playing')).toBeVisible();await expect(page.locator('#titles li')).toHaveCount(5);
  const boxes=await Promise.all(['.stats','main','.titles'].map(s=>page.locator(s).boundingBox()));expect(boxes[0].x+boxes[0].width).toBeLessThan(boxes[1].x);expect(boxes[1].x+boxes[1].width).toBeLessThan(boxes[2].x);
  const original=await page.locator('#question').innerText();for(let i=1;i<=3;i++){await answer(page,false);await expect(page.locator('#verdict')).toHaveText('×');await expect(page.locator('#hint-text')).not.toBeEmpty();if(i>=2)await expect(page.locator('#hint-visual .compass')).toBeVisible();if(i===3)await expect(page.locator('#hint-visual .highlight')).toBeVisible();await page.clock.runFor(550);await expect(page.locator('#question')).toHaveText(original)}
  let last=-1;for(let i=1;i<=12;i++){const d=await answer(page);expect(d).not.toBe(last);last=d;await expect(page.locator('#streak')).toHaveText(String(i));await expect(page.locator('#points')).toHaveText(String(i));await page.clock.runFor(550);if([3,5,10].includes(i))await page.clock.runFor(1100)}
  await page.screenshot({path:info.outputPath('game.png')});await page.goto(base+'social.html');await expect(page.locator('[data-game-card="compassDirections"] [data-game-play]')).toBeEnabled();await page.goto(base+'titles.html?subject=social&game=compassDirections');await expect(page.locator('.collection-title-grid li.earned')).toHaveCount(3);
 });
 test('25 title/unlock, per-game point cap under double campaign, 120s record',async({page})=>{
- await setup(page,{best:24,streak:24,titles:[3,5,10,15].map(n=>'compassDirections:'+n),challengeBest:0});await page.goto(url+'?review=1');await page.evaluate(()=>ManabiCompassDirectionsPreview.setCampaign(true));
+ await setup(page,{best:24,streak:24,titles:[3,5,10,15].map(n=>'compassDirections:'+n),challengeBest:0});await page.goto(url+'?review=1');if(!production)await page.evaluate(()=>ManabiCompassDirectionsPreview.setCampaign(true));
  await answer(page);await expect(page.locator('#best')).toHaveText('25');await expect(page.locator('#titles li.earned')).toHaveCount(5);await page.clock.runFor(550);await expect(page.locator('.mgl-celebration__title-card')).toBeVisible();await page.clock.runFor(1100);await expect(page.locator('#challenge-menu')).toBeEnabled();
- for(let i=1;i<27;i++){await answer(page);await expect(page.locator('#points')).toHaveText(String(Math.min(50,(i+1)*2)));await page.clock.runFor(550)}
+ for(let i=1;i<(production?52:27);i++){await answer(page);await expect(page.locator('#points')).toHaveText(String(Math.min(50,(i+1)*(production?1:2))));await page.clock.runFor(550)}
  await page.locator('#challenge-menu').tap();await page.locator('#challenge-start').tap();await expect(page.locator('#clock')).toContainText('2:00');for(let i=0;i<4;i++){await answer(page);await page.clock.runFor(550)}await page.clock.fastForward(120000);await expect(page.locator('#gate-message')).toContainText('今回の正解 4問');await page.reload();await expect(page.locator('#challenge-best')).toContainText('4問');await expect(page.locator('#points')).toHaveText('50');
+});
+
+if(production)test('production points and other game records remain isolated, preview data untouched',async({page})=>{
+ await setup(page);
+ await page.addInitScript(()=>{if(sessionStorage.getItem('compass-isolation'))return;sessionStorage.setItem('compass-isolation','1');localStorage.setItem('mgl_economy_v1',JSON.stringify({version:1,balances:{math:83,japanese:10,social:49,science:4,english:5},owned:['icon-005'],daily:{date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),games:{compassDirections:49,worldFlags:9}},migrationVersion:1,legacy:{math:83,social:0,english:0},legacyJapaneseImported:true,legacyMirror:{math:83,japanese:10}}));localStorage.setItem('mgl_points','83');localStorage.setItem('mgl_kotowaza_points_v1',JSON.stringify({version:1,balance:10,date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),used:0,claims:[]}));localStorage.setItem('mgl_worldFlags','{"best":40,"streak":40}');localStorage.setItem('manabi_public_preview:mgl_compassDirections','{"best":25}')});
+ await page.goto(url);await answer(page);await expect(page.locator('#points')).toHaveText('50');await page.clock.runFor(550);await answer(page);await page.clock.runFor(550);await expect(page.locator('#points')).toHaveText('50');
+ const state=await page.evaluate(()=>({wallet:ManabiEconomy.snapshot(),flags:localStorage.getItem('mgl_worldFlags'),preview:localStorage.getItem('manabi_public_preview:mgl_compassDirections')}));
+ expect(state.wallet.daily.games.compassDirections).toBe(50);expect(state.wallet.daily.games.worldFlags).toBe(9);expect(state.wallet.balances.math).toBe(83);expect(state.wallet.owned).toContain('icon-005');expect(state.flags).toBe('{"best":40,"streak":40}');expect(state.preview).toBe('{"best":25}');
 });

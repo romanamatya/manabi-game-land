@@ -74,6 +74,7 @@ async function flush(){
      const {questionFromPrompt}=await import('./metal-heat-model.js');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
+    if(item.game==='compassDirections'&&!globalThis.ManabiCompassDirectionsQuestions)globalThis.ManabiCompassDirectionsQuestions=await import('./compass-directions-model.js?v=compass-release-v1');
     if(item.game==='worldFlags'&&!globalThis.ManabiWorldFlagsQuestions)globalThis.ManabiWorldFlagsQuestions=await import('./world-flags-model.js?v=world-flags-release-v1');
     if(item.game==='modifierWords'&&!globalThis.ManabiModifierWordsQuestions)globalThis.ManabiModifierWordsQuestions=await import('./modifier-words-model.js?v=modifier-words-release-v1');
     if(item.game==='connectingWords'&&!globalThis.ManabiConnectingWordsQuestions)globalThis.ManabiConnectingWordsQuestions=await import('./connecting-words-model.js?v=connecting-words-release-v1');
