@@ -1,4 +1,4 @@
-name: Christmas event preview browser
+name: Christmas event browser
 on:
   pull_request:
     paths: ['shared-src/site/**','tests/christmas-event*','.github/workflows/christmas-event-review.yml']
@@ -11,6 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        target: [preview, production]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +24,7 @@ jobs:
       - if: matrix.browser == 'webkit'
         run: npx playwright install --with-deps webkit
       - env:
+          MGL_CHRISTMAS_TARGET: ${{ matrix.target }}
           MGL_CHROME_CHANNEL: ${{ matrix.browser == 'chromium' && 'chrome' || '' }}
         run: |
           node tools/suichoku-smoke-server.mjs >/tmp/christmas-http.log 2>&1 &
@@ -30,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: christmas-${{ matrix.browser }}
+          name: christmas-${{ matrix.browser }}-${{ matrix.target }}
           path: test-results/

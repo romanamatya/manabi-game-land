@@ -45,7 +45,7 @@ async function repairExistingClaims(){
 }
 async function answer(context,value){
  if(!context||context.answered||testing||!accessReady())return false;
- const item={id:context.id,game:context.game,prompt:context.prompt,answer:structuredClone(value),answeredAt:Date.now(),eventVersion:preview&&window.ManabiChristmas?.active()?'xmas2026':null,
+ const item={id:context.id,game:context.game,prompt:context.prompt,answer:structuredClone(value),answeredAt:Date.now(),...(preview&&window.ManabiChristmas?.active()?{eventVersion:'xmas2026'}:{}),
   policy:context.policy&&[1,2].includes(context.policy.multiplier)&&context.policy.cap===50?{multiplier:context.policy.multiplier,cap:50}:null};
  context.answered=true;
  if(durableQueue){
