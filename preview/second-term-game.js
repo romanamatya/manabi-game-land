@@ -1,5 +1,5 @@
-import {createDeck,grade,hint,IDS,makeQuestion,divisionDiagram} from './second-term-model.js?v=58e68626b04e';
-import {attachCalculationMemo} from './fraction-calculation-memo.js?v=58e68626b04e';
+import {createDeck,grade,hint,IDS,makeQuestion,divisionDiagram} from './second-term-model.js?v=8d212ba475dd';
+import {attachCalculationMemo} from './fraction-calculation-memo.js?v=8d212ba475dd';
 globalThis.ManabiSecondTermQuestions={makeQuestion,grade};
 const $=id=>document.getElementById(id),game=document.body.dataset.scoreGame,hard=game===IDS[1],storage=window.manabiStorage,economy=window.ManabiEconomy,core=window.ManabiChallenge120Core,settings=window.ManabiSecondTermPreview,catalog=window.ManabiProfileCatalog?.find(g=>g.id===game);
 if(settings&&catalog&&economy&&core){
