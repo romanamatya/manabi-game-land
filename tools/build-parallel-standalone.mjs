@@ -9,6 +9,8 @@ let html=await fs.readFile(path.join(source,'games/parallelPair.html'),'utf8');
 html=html.replace(/<script src="\.\.\/(?:environment|environment-runtime|economy|storage-adapters)\.js"><\/script>/g,'').replace(/<script type="module" src="\.\.\/parallel-ranking\.js"><\/script>/g,'');
 html=html.replace(/<link rel="stylesheet" href="\.\.\/challenge-ranking\.css\?[^"]+">/g,'')
  .replace(/<script src="\.\.\/public-firebase-session\.js\?[^"]+"><\/script>/g,'');
+// Seasonal UI is web-preview-only and must not leak network dependencies into the offline review.
+html=html.replace(/<script(?: defer)? src="\.\.\/christmas-event-[^"]+"><\/script>/g,'').replace(/<link rel="stylesheet" href="\.\.\/christmas-event\.css[^"]*">/g,'');
 html=html.replace(/script-src [^;]+;/,"script-src 'self' 'unsafe-inline';").replace(/connect-src [^;]+;/,"connect-src 'none';");
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="\.\.\/([^"?]+)">/g)])html=html.replace(match[0],'<style>'+await fs.readFile(path.join(source,match[1]),'utf8')+'</style>');
 for(const match of [...html.matchAll(/<script src="\.\.\/([^"?]+)"><\/script>/g)]){
