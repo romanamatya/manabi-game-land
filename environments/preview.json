@@ -54,7 +54,8 @@
     "secondTermReviewHard",
     "connectingWords",
     "modifierWords",
-    "worldFlags"
+    "worldFlags",
+    "compassDirections"
   ],
   "rankingsRetired": true,
   "latestGameId": "fractionTransform",
@@ -71,7 +72,8 @@
     "secondTermReviewHard",
     "connectingWords",
     "modifierWords",
-    "worldFlags"
+    "worldFlags",
+    "compassDirections"
   ],
   "managedVisibilityGameIds": [
     "verticalParallel",
