@@ -72,3 +72,12 @@
 .mq-collection-dialog .mq-title-card{min-height:44px;justify-content:center;cursor:pointer}
 .mq-collection-dialog .mq-title-card[data-locked=true] .mq-badge,.mq-collection-dialog .mq-title-card[data-locked=true] .mq-title-text-only{filter:grayscale(1);opacity:.38}
 .mq-collection-dialog .mq-title-card .mq-title-text-only{font-size:25px;line-height:1}
+
+/* Seasonal portraits: zoom into the original face, preserving the approved PNG and profile ownership. */
+.mq-avatar>.mq-png-face:has(>.mq-avatar-image[src*="/christmas-2026/"]){overflow:hidden!important;border-radius:50%!important}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/"]{left:var(--xmas-focus-x,50%)!important;top:var(--xmas-focus-y,62%)!important;transform:translate(-50%,-50%) scale(var(--xmas-zoom,2.4))!important}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/santa.png"]{--xmas-zoom:2.5;--xmas-focus-x:38%;--xmas-focus-y:66%}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/reindeer.png"]{--xmas-zoom:2.65;--xmas-focus-x:43%;--xmas-focus-y:61%}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/snowman.png"]{--xmas-zoom:2.5;--xmas-focus-x:44%;--xmas-focus-y:63%}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/dragon.png"]{--xmas-zoom:2.4;--xmas-focus-x:50%;--xmas-focus-y:62%}
+.mq-avatar .mq-avatar-image[src*="/christmas-2026/gold-dragon.png"]{--xmas-zoom:2.4;--xmas-focus-x:32%;--xmas-focus-y:79%}

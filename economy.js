@@ -45,7 +45,7 @@ async function repairExistingClaims(){
 }
 async function answer(context,value){
  if(!context||context.answered||testing||!accessReady())return false;
- const item={id:context.id,game:context.game,prompt:context.prompt,answer:structuredClone(value),answeredAt:Date.now(),
+ const item={id:context.id,game:context.game,prompt:context.prompt,answer:structuredClone(value),answeredAt:Date.now(),eventVersion:window.ManabiChristmas?.active()?'xmas2026':null,
   policy:context.policy&&[1,2].includes(context.policy.multiplier)&&context.policy.cap===50?{multiplier:context.policy.multiplier,cap:50}:null};
  context.answered=true;
  if(durableQueue){
@@ -57,7 +57,8 @@ async function answer(context,value){
 function reward(adapter,wallet,item,policy){
  if(core.hasClaimed(wallet,item.id))return;
  const prompt=core.canonicalPrompt(item.game,item.prompt);
- const result=core.reward(wallet,item.game,core.correct(item.game,prompt,item.answer),core.dayKey(),policy);
+ const correct=core.correct(item.game,prompt,item.answer),result=core.reward(wallet,item.game,correct,core.dayKey(),policy);
+ if(correct&&item.eventVersion==='xmas2026'&&window.ManabiChristmas)window.ManabiChristmas.record(result.wallet,core.games[item.game],item.id,item.answeredAt);
  result.wallet.claimed=[...(wallet.claimed||[]),item.id].slice(-CLAIM_LIMIT);
  adapter.commit(result.wallet);
 }

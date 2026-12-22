@@ -16,3 +16,26 @@ html.xmas #playerWelcome{background:#fffffff2;border-radius:18px;padding:16px}
 @media(max-width:700px){.plaza-layout{grid-template-columns:1fr}.tree-scene{height:55dvh}.gift-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.xmas-entry{padding:8px;gap:8px}.xmas-entry img{width:48px;height:66px}.xmas-entry .xmas-link{padding:8px}.xmas-entry strong{font-size:17px}}
 
 .christmas-plaza [hidden],.xmas-entry[hidden]{display:none!important}
+
+/* The entrance fills the middle without altering the five-subject grid. */
+.xmas-entry{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) minmax(90px,148px) auto;gap:16px;padding:14px 22px;border:3px solid #e9c87d;border-radius:24px;background:radial-gradient(circle at 10% 10%,#fff7dd 0 2px,transparent 3px),linear-gradient(112deg,#fff9e8,#f4e4cd 72%,#faecdb);background-size:31px 34px,100% 100%;box-shadow:0 5px 0 #ad8346,0 8px 24px #061f3170;min-height:132px;color:#244d3f}
+.xmas-entry>img{width:108px;height:110px;filter:drop-shadow(0 5px 4px #50371644)}
+.xmas-entry-info{min-width:0}.xmas-entry strong{font-size:clamp(21px,2.9vw,33px);color:#a43d3f;line-height:1.15;letter-spacing:.02em;margin-bottom:6px}
+.xmas-entry-lead{font-size:clamp(13px,1.7vw,19px);font-weight:800}.xmas-entry-progress{font-size:13px;color:#526e59;margin-top:7px;font-weight:700}
+.xmas-entry-reward{display:flex!important;flex-direction:column;align-items:center;text-align:center;font-size:11px;color:#85472c;font-weight:800;gap:4px}
+.xmas-entry-reward img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 2px 4px #0002)}
+.xmas-entry .xmas-link{background:linear-gradient(#ce484e,#9c2e3a);border:2px solid #ffdeb2;box-shadow:0 3px 0 #7a2834;color:#fff;padding:13px 17px;font-size:clamp(14px,1.7vw,19px);text-align:center;white-space:nowrap}
+.xmas-entry:focus-visible{outline:4px solid #f7e294;outline-offset:4px}
+.plaza-instruction{font-size:clamp(17px,2vw,22px);font-weight:900;line-height:1.45;color:#ffe8a3;margin:8px 0 14px}
+.tree-reward{display:flex;align-items:center;gap:10px;background:#f9edcf;color:#55401c;border-radius:14px;padding:10px;line-height:1.25}
+.tree-reward strong{display:block;font-size:14px;color:#a34535}.tree-reward p{font-size:14px;font-weight:800;margin:4px 0}.tree-reward div>span{font-size:12px}
+.tree-reward.achieved{box-shadow:0 0 16px #ffe28f}
+.reward-portrait{display:inline-block;position:relative;width:clamp(86px,11vw,128px);aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle,#fffbe9,#dfb76b);border:2px solid #fce6a0;box-shadow:0 2px 8px #0003;vertical-align:middle}
+.reward-portrait img.reward-icon{position:absolute;width:100%;height:100%;object-fit:contain;left:50%;top:50%;transform:translate(-50%,-50%) scale(2.4)}
+.reward-portrait img[src$="/santa.png"]{left:38%;top:66%;transform:translate(-50%,-50%) scale(2.5)}
+.reward-portrait img[src$="/gold-dragon.png"]{left:32%;top:79%;transform:translate(-50%,-50%) scale(2.4)}
+.mission-reward{margin:14px auto 0}.mission-reward h2{margin:8px 0;font-size:clamp(18px,2.5vw,27px);color:#ffe1a0}
+.mission-reward .reward-portrait{width:clamp(132px,19vw,220px)}.mission-reward p{font-weight:800;font-size:17px;margin:10px 0}
+@media(max-width:700px){.xmas-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:8px;padding:10px;min-height:100px}.xmas-entry>img{width:56px;height:76px}.xmas-entry-reward{display:none!important}.xmas-entry .xmas-link{white-space:normal;padding:8px;font-size:12px}.xmas-entry-progress{font-size:11px}}
+
+.xmas-entry-reward .reward-portrait{width:76px;height:76px}.xmas-entry-reward .reward-portrait .reward-icon{width:100%;height:100%}
