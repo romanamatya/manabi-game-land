@@ -1,4 +1,4 @@
-import { GAME, WIDTH, HEIGHT, LABELS, createDeck, hitCandidate } from './heikou-pair-model.js?v=755f37012b88';
+import { GAME, WIDTH, HEIGHT, LABELS, createDeck, hitCandidate } from './heikou-pair-model.js?v=ea046dcd41ab';
 
 const $ = id => document.getElementById(id);
 const environment = window.MANABI_ENV;
