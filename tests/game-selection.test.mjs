@@ -69,7 +69,7 @@ test('production subject pages expose play and title collection',async()=>{
  for(const file of ['japanese.html','social.html','language.html']){
   const html=await readFile(new URL('../'+file,import.meta.url),'utf8');
   const cards=[...html.matchAll(/<article class="card game-card" data-game-card="([^"]+)"(?: hidden)?>([\s\S]*?)<\/article>/g)];
-  assert.ok(cards.length>0,file);assert.match(html,/src="game-selection\.js\?v=(?:title-collection-production-v1|connecting-words-release-v1|modifier-words-release-v1|world-flags-release-v1|compass-release-v1)"/);
+  assert.ok(cards.length>0,file);assert.match(html,/src="game-selection\.js\?v=(?:title-collection-production-v1|connecting-words-release-v1|modifier-words-release-v1|world-flags-release-v1|compass-release-v1|visibility-recovery-v1)"/);
   for(const [,id,body] of cards){assert.match(body,new RegExp('data-game-id="'+id+'"'));assert.match(body,/data-game-play[^>]*disabled/);assert.doesNotMatch(body,/data-game-ranking/);}
  }
 });
@@ -95,4 +95,51 @@ test('math navigation renders the two parallel units and keeps vertical only in 
  const calculation=await render('calculation');assert.ok(!calculation.children.some(x=>['suichoku','parallelPair'].includes(x.dataset.gameCard)));
  const geometry=await render('geometry');assert.deepEqual(geometry.children.map(x=>x.dataset.gameCard),['suichoku','parallelPair']);assert.equal(geometry.children[0].children[0].children[0].textContent,'垂直を見つけよう！');
  const calcPage=await readFile(new URL('../math-calculation.html',import.meta.url),'utf8'),geometryPage=await readFile(new URL('../math-geometry.html',import.meta.url),'utf8');assert.match(calcPage,/data-unit="calculation"/);assert.match(geometryPage,/data-unit="geometry"/);
+});
+
+test('released cards stay visible while checking, but never playable without server confirmation',async()=>{
+ const c=card();let value,fail;
+ const binding=bindGameAvailability(c,{enabled:true,publishedOnly:true,showUnconfirmed:true,retryDelays:[],settings:{subscribeGame(id,onValue,onError){value=onValue;fail=onError;return ()=>{}}}});
+ assert.equal(c.hidden,false);assert.equal(c.play.disabled,true);
+ await binding.ready;
+ value({exists:()=>true,data:()=>({status:'published'}),metadata:{fromCache:true}});
+ assert.equal(c.play.disabled,true);assert.equal(c.hidden,false);
+ value({exists:()=>true,data:()=>({status:'published'}),metadata:{fromCache:false}});
+ assert.equal(c.play.disabled,false);
+ value({exists:()=>true,data:()=>({status:'hidden'}),metadata:{fromCache:false}});
+ assert.equal(c.hidden,true);assert.equal(c.play.disabled,true);
+ fail();assert.equal(c.hidden,true);assert.equal(c.play.disabled,true);
+ binding.dispose();
+});
+test('temporary subscription failure retries and recovers automatically without enabling stale callbacks',async()=>{
+ const c=card(),calls=[];let stops=0;
+ const binding=bindGameAvailability(c,{enabled:true,hideHidden:true,showUnconfirmed:true,retryDelays:[1],settings:{subscribeGame(id,onValue,onError){calls.push({onValue,onError});return ()=>{stops++}}}});
+ await binding.ready;calls[0].onError(Error('network'));
+ assert.equal(c.dataset.gameAvailability,'unknown');assert.equal(c.hidden,false);assert.equal(c.play.disabled,true);
+ await new Promise(resolve=>setTimeout(resolve,20));
+ assert.equal(calls.length,2);assert.equal(stops,1);
+ calls[0].onValue({exists:()=>true,data:()=>({status:'published'})});
+ assert.equal(c.play.disabled,true);
+ calls[1].onValue({exists:()=>true,data:()=>({status:'published'}),metadata:{fromCache:false}});
+ assert.equal(c.play.disabled,false);
+ await binding.retry();assert.equal(c.play.disabled,true);assert.equal(calls.length,3);
+ binding.dispose();assert.equal(stops,3);
+});
+test('a slow or cached-only response becomes unknown, and later server confirmation recovers',async()=>{
+ const c=card();let value;
+ const binding=bindGameAvailability(c,{enabled:true,showUnconfirmed:true,publishedOnly:true,timeoutMs:5,settings:{subscribeGame(id,onValue){value=onValue;return ()=>{}}}});
+ await binding.ready;
+ await new Promise(resolve=>setTimeout(resolve,20));assert.equal(c.dataset.gameAvailability,'unknown');assert.equal(c.play.disabled,true);
+ value({exists:()=>true,data:()=>({status:'published'}),metadata:{fromCache:false}});
+ assert.equal(c.play.disabled,false);
+ binding.dispose();
+});
+test('picker owns visibility, title decoration does not run a competing settings subscription, and cached navigation rechecks',async()=>{
+ for(const folder of ['../','../shared-src/site/']){
+  const picker=await readFile(new URL(folder+'game-selection.js',import.meta.url),'utf8');
+  const titles=await readFile(new URL(folder+'title-collection.js',import.meta.url),'utf8');
+  assert.match(picker,/pageshow[\s\S]*?event\.persisted\)recheck\(true\)/);
+  assert.match(titles,/if \(!window\.ManabiGameSelection\) \{[\s\S]*?card\.hidden = status !== 'published'/);
+  assert.match(titles,/!window\.ManabiGameSelection \|\| document\.querySelector/);
+ }
 });

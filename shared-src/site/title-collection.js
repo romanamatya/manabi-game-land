@@ -113,12 +113,16 @@ function decorateCards() {
     card.querySelector('.title-row-percent').replaceChildren(progressMeter(game.percent, game.name + 'の称号達成率'));
     const record = card.querySelector('.title-row-best');
     record.replaceChildren(node('small', '自己最高'), node('strong', game.best + '問'));
-    const status = statuses.get(game.id);
-    card.dataset.gameAvailability=status;
+    // The picker alone controls visibility and buttons. Never overwrite its state
+    // from a second independent Firestore subscription.
     card.querySelectorAll('[data-game-ranking],.rank-button').forEach(n=>n.remove());
-    card.hidden = status !== 'published';
-    const play = card.querySelector('[data-game-play]');
-    if (play) { play.disabled = status !== 'published'; play.textContent = status === 'published' ? 'プレイ' : '確認中'; }
+    if (!window.ManabiGameSelection) {
+      const status = statuses.get(game.id);
+      card.dataset.gameAvailability=status;
+      card.hidden = status !== 'published';
+      const play = card.querySelector('[data-game-play]');
+      if (play) { play.disabled = status !== 'published'; play.textContent = status === 'published' ? 'プレイ' : '確認中'; }
+    }
   }
 }
 function renderHome() {
@@ -215,7 +219,7 @@ function start() {
   if (!config.rankingsRetired) return;
   if(document.querySelector('#mathCards,[data-game-card]'))document.body.classList.add('title-collection-picker');
   update();
-  if ((config.availabilityEnabled||config.visibilityGameIds?.length) && window.ManabiPublicSettings) {
+  if ((!window.ManabiGameSelection || document.querySelector('#titleCollectionHome,#titleCollection,.math-unit-row[data-unit-games]')) && (config.availabilityEnabled||config.visibilityGameIds?.length) && window.ManabiPublicSettings) {
     for (const game of catalog.filter(g=>config.availabilityEnabled||config.visibilityGameIds?.includes(g.id))) {
       Promise.resolve(window.ManabiPublicSettings.subscribeGame(game.id, snapshot => {
         const explicitPublication = game.id === 'metalHeat' || game.id === 'fractionTransformInput' || game.id === 'fractionCompare' || game.id === 'fractionCalculationInput' || (game.id === 'fractionTransform' && config.mode === 'production');

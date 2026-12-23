@@ -99,10 +99,16 @@ for (const status of [null,'hidden','preparing','read-error']) {
   test('list and direct URL are closed for '+status, async ({page}) => {
     await mockPublicVisibility(page,{metalHeat:status});
     await page.goto(base+'index.html');
-    await expect(page.getByRole('link',{name:'理科 準備中'})).toBeVisible();
-    await page.getByRole('link',{name:'理科 準備中'}).click();
-    await expect(page.locator('[data-science-empty]')).toBeVisible();
-    await expect(page.locator('[data-game-card="metalHeat"]')).toBeHidden();
+    const label=status==='hidden'?'理科 現在遊べるゲームなし':status==='preparing'?'理科 準備中':'理科 公開状態を確認できません';
+    await expect(page.getByRole('link',{name:label})).toBeVisible();
+    await page.getByRole('link',{name:label}).click();
+    if(status==='read-error'){
+      await expect(page.locator('[data-game-card="metalHeat"]')).toBeVisible();
+      await expect(page.locator('[data-game-card="metalHeat"] [data-game-play]')).toBeDisabled();
+    }else{
+      await expect(page.locator('[data-game-card="metalHeat"]')).toBeHidden();
+      await expect(page.locator('[data-science-empty]')).toBeVisible();
+    }
     await page.goto(url);
     await expect(page.locator('#access')).toBeVisible();
     await expect(page.locator('#access')).not.toContainText('確認しています');

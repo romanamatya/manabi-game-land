@@ -1,0 +1,28 @@
+name: Visibility recovery verification
+on:
+  pull_request:
+    paths:
+      - 'game-selection*.js'
+      - 'metal-heat-list.js'
+      - 'title-collection.js'
+      - 'tests/visibility-recovery.spec.mjs'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/game-selection.test.mjs tests/public-firebase-session.test.mjs tests/public-admin-availability-links.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/manabi-playwright" --no-audit --no-fund @playwright/test@1.56.1
+          ln -s "$RUNNER_TEMP/manabi-playwright/node_modules" node_modules
+      - run: npx playwright install chromium
+      - run: node tools/suichoku-smoke-server.mjs > /tmp/visibility-server.log 2>&1 &
+      - run: npx playwright test tests/visibility-recovery.spec.mjs --browser chromium
