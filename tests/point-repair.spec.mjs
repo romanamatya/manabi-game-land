@@ -173,3 +173,26 @@ test('a paid older journal is archived without rolling later balances, daily cap
   expect(after).toEqual(original);
   expect(await page.evaluate(() => localStorage.getItem('mgl_economy_commit_v2'))).toBeNull();
 });
+
+test('without a journal, reconcile the two saved balances and resume the queue without re-awarding old receipts', async({page})=>{
+ await seed(page);
+ await page.evaluate(()=>{
+  localStorage.removeItem('mgl_economy_commit_v2');
+  localStorage.setItem('mgl_points','94');
+  const j=JSON.parse(localStorage.getItem('mgl_kotowaza_points_v1'));j.balance=37;j.claims.push('old-legacy-paid');localStorage.setItem('mgl_kotowaza_points_v1',JSON.stringify(j));
+  localStorage.setItem('mgl_point_pending:economy:old-legacy-paid',JSON.stringify({id:'old-legacy-paid',game:'alphabet',prompt:'A',answer:'a'}));
+  localStorage.setItem('mgl_point_pending:economy:new-unpaid',JSON.stringify({id:'new-unpaid',game:'alphabet',prompt:'A',answer:'a',policy:{multiplier:1,cap:50}}));
+ });
+ await page.reload();
+ await expect(page.locator('#mirrorChoices')).toBeVisible();
+ await expect(page.locator('#mirrorChoices')).toContainText('共通 80pt ／ 旧保存 94pt');
+ await expect(page.locator('#mirrorChoices')).toContainText('共通 20pt ／ 旧保存 37pt');
+ await page.getByRole('button',{name:'表示の残高でバックアップして復旧'}).click();
+ await expect(page.locator('#status')).toContainText('保存データを整理しました',{timeout:30000});
+ const rows=await receipts(page);expect(rows['answer:economy:old-legacy-paid']).toBe(1);
+ await openEconomy(page);await page.evaluate(()=>ManabiEconomy.flush());
+ await expect.poll(()=>page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('mgl_point_pending:')).length),{timeout:30000}).toBe(0);
+ const wallet=await page.evaluate(()=>ManabiEconomy.snapshot());
+ expect(wallet.balances).toEqual({japanese:37,math:94,social:30,science:10,english:41});
+ expect(wallet.owned).toEqual(['icon-005','frame-11']);expect(wallet.customTitles).toEqual(['keep-title']);
+});

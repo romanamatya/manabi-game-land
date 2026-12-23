@@ -153,6 +153,64 @@ export function planRecovery(storage, session, core) {
   return { entries, receipts };
 }
 
+// A missing journal is a different recovery case: the old and common
+// balances can disagree because an older page wrote only one of the stores.
+// Never infer a balance from response counts; the teacher chooses one of the
+// two actually saved amounts after inspecting both.
+export function mirrorEvidence(storage) {
+  if (storage.getItem(JOURNAL) || storage.getItem('mgl_math_concepts_commit_v1')) fail('pending-journal');
+  const rawWallet=storage.getItem(WALLET), rawJapanese=storage.getItem(JAPANESE), rawMath=storage.getItem('mgl_points');
+  if(!rawWallet||!rawJapanese||rawMath===null||!/^\d+$/.test(rawMath))fail('missing-mirror-data');
+  const wallet=parse(rawWallet), japanese=parse(rawJapanese), math=Number(rawMath);
+  if(!validWallet(wallet)||!wallet.legacyJapaneseImported||!amount(math))fail('invalid-wallet');
+  if(japanese?.version!==1||!amount(japanese.balance)||!amount(japanese.used)||japanese.used>50)fail('invalid-japanese-wallet');
+  claims(wallet.claimed);claims(japanese.claims);
+  return {rawWallet,rawJapanese,rawMath,wallet,japanese,math,
+    amounts:{math:[wallet.balances.math,math],japanese:[wallet.balances.japanese,japanese.balance]}};
+}
+export function planMirrorRecovery(storage, session, core, resolution, eventCore, now=Date.now()) {
+  const e=mirrorEvidence(storage);
+  if(!resolution||resolution.rawWallet!==e.rawWallet||resolution.rawJapanese!==e.rawJapanese||resolution.rawMath!==e.rawMath)fail('mirror-data-changed');
+  const {wallet,japanese}=e;
+  for(const subject of ['math','japanese'])if(!e.amounts[subject].includes(resolution[subject]))fail('unverified-balance-choice');
+  const today=core.dayKey(now),validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today;
+  const mathRaw=storage.getItem('mgl_math_added_daily_v1'),mathLedger=mathRaw?parse(mathRaw):null;
+  const mathGames={};
+  if(mathLedger&&validDay(mathLedger.day)){
+    for(const [game,g] of Object.entries(mathLedger.games||{})){if(!Object.hasOwn(core.games,game)||core.games[game]!=='math'||!amount(g?.count)||g.count>50)continue;mathGames[game]=g.count;}
+  }
+  const extra=[{date:mathLedger?.day,games:mathGames},{date:japanese.date,games:{kotowaza:japanese.used}}];
+  const next=structuredClone(wallet);
+  // Recover event credit from dated evidence before selecting the newest day.
+  eventCore?.reconcile?.(next,core.games,now,eventCore.settingsDefault(),Date.parse('2026-12-23T00:00:00+09:00'),extra);
+  const ledgers=[wallet.daily,...extra].filter(x=>validDay(x.date)),latest=ledgers.map(x=>x.date).sort().at(-1)||today;
+  next.daily={date:latest,games:{}};
+  for(const entry of ledgers.filter(x=>x.date===latest)){
+    for(const [game,used] of Object.entries(entry.games||{})){
+      if(Object.hasOwn(core.games,game)&&amount(used)&&used<=100)next.daily.games[game]=Math.max(next.daily.games[game]||0,used);
+    }
+  }
+  next.balances.math=resolution.math;next.balances.japanese=resolution.japanese;
+  next.legacyMirror={...next.legacyMirror,math:resolution.math,japanese:resolution.japanese};
+  next.legacyJapaneseImported=true;
+  // With no unfinished journal, each persisted legacy claim is a receipt
+  // of a handled answer (including incorrect and capped answers).
+  // Keep every receipt in IDB, not just the latest 128 wallet IDs.
+  const receipts=[...new Set([...claims(wallet.claimed),...claims(japanese.claims)])];
+  if(mathLedger&&validDay(mathLedger.day))for(const [game,g] of Object.entries(mathLedger.games||{})){
+    if(Object.hasOwn(mathGames,game)&&Array.isArray(g.ids))for(const id of g.ids)if(typeof id==='string'&&id&&!receipts.includes(id))receipts.push(id);
+  }
+  next.claimed=wallet.claimed.slice(-128);
+  const japaneseAfter={...japanese,balance:resolution.japanese,date:latest,used:Math.min(50,next.daily.games.kotowaza||0),claims:japanese.claims.slice(-128)};
+  const entries=[
+    {key:MARKER,before:storage.getItem(MARKER),after:'1'},
+    {key:WALLET,before:e.rawWallet,after:JSON.stringify(next)},
+    {key:'mgl_points',before:e.rawMath,after:String(resolution.math)},
+    {key:JAPANESE,before:e.rawJapanese,after:JSON.stringify(japaneseAfter)},
+  ];
+  return {entries,receipts};
+}
+
 function openDatabase(indexedDB) {
   return new Promise((resolve, reject) => {
     let expired = false;
@@ -193,7 +251,7 @@ function backupEntries(storage) {
   return entries;
 }
 
-export async function recoverDevice({ storage, session, indexedDB, locks, id, core }) {
+export async function recoverDevice({ storage, session, indexedDB, locks, id, core, mirrorResolution, eventCore }) {
   if (!locks?.request || !indexedDB) fail('safe-recovery-unavailable');
   return locks.request('manabi-production-economy-v1', async () => {
     const db = await openDatabase(indexedDB);
@@ -209,7 +267,7 @@ export async function recoverDevice({ storage, session, indexedDB, locks, id, co
               return;
             }
             if (projection.result) fail('other-pending-projection');
-            const plan = planRecovery(storage, session, core);
+            const plan = mirrorResolution ? planMirrorRecovery(storage, session, core, mirrorResolution, eventCore) : planRecovery(storage, session, core);
             for (const { key, before } of plan.entries) {
               const shadow = session.getItem('manabi_storage_fallback:' + key);
               if (shadow !== null && shadow !== before) fail('session-state-different');
@@ -273,16 +331,35 @@ export function recoveryEvidence(storage) {
 }
 
 if (typeof document !== 'undefined') {
-  const button = document.getElementById('repair');
+  const button = document.getElementById('repair'), status = document.getElementById('status');
+  let evidence=null, selectors={};
+  try{
+    if(!localStorage.getItem(JOURNAL)&&document.getElementById('mirrorChoices')){
+      evidence=mirrorEvidence(localStorage);
+      const region=document.getElementById('mirrorChoices');
+      region.hidden=false;
+      for(const [subject,label] of [['math','算数'],['japanese','国語']]){
+        const [common,legacy]=evidence.amounts[subject],row=document.createElement('label'),select=document.createElement('select');
+        row.textContent=label+'：共通 '+common+'pt ／ 旧保存 '+legacy+'pt　残す残高 ';
+        for(const value of [...new Set([common,legacy])].sort((a,b)=>b-a)){
+          const option=document.createElement('option');option.value=String(value);option.textContent=value+'pt';select.append(option);
+        }
+        selectors[subject]=select;row.append(select);region.append(row);
+      }
+      button.textContent='表示の残高でバックアップして復旧';
+    }
+  }catch(err){status.textContent='確認コード：'+err.message+'。書き込みはしていません。';}
   if (button) button.onclick = async () => {
     button.disabled = true;
-    const status = document.getElementById('status');
     status.textContent = '端末内にバックアップを保存し、整合性を確認しています…';
     try {
+      const mirrorResolution=evidence?{rawWallet:evidence.rawWallet,rawJapanese:evidence.rawJapanese,rawMath:evidence.rawMath,
+        math:Number(selectors.math.value),japanese:Number(selectors.japanese.value)}:undefined;
       const result = await recoverDevice({ storage: localStorage, session: sessionStorage,
-        indexedDB: window.indexedDB, locks: navigator.locks, id: crypto.randomUUID(), core: window.ManabiEconomyCore });
+        indexedDB: window.indexedDB, locks: navigator.locks, id: crypto.randomUUID(), core: window.ManabiEconomyCore,
+        mirrorResolution,eventCore:window.ManabiChristmasCore });
       status.textContent = '保存データを整理しました。バックアップ番号 ' + result.id
-        + '。加算済み識別子 ' + result.receiptCount + '件を保護しました。ホームへ戻ってゲームを確認してください。';
+        + '。処理済み識別子 ' + result.receiptCount + '件を保護しました。ホームへ戻り、保存待ちの回答が反映されるまでお待ちください。';
     } catch (error) {
       status.textContent = '復旧を保留しました。確認コード：' + (error.name === 'QuotaExceededError' ? 'storage-full' : error.message)
         + '。' + recoveryEvidence(localStorage) + '。この表示全体を先生に渡してください。';

@@ -185,3 +185,43 @@ test('a refused recovery reports only receipt counts and comparison results', ()
   assert(!report.includes('paid-'));
   assert(!report.includes('private-test-name'));
 });
+
+test('mirror mismatch without a journal preserves chosen balances, all historical receipts, pending records and existing rewards', async()=>{
+ const {mirrorEvidence,planMirrorRecovery}=await import('../support/point-repair.js');
+ for(const scenario of [{math:94,japanese:20,oldClaims:128,walletClaims:128,pending:654,oldPending:0},{math:80,japanese:37,oldClaims:1389,walletClaims:156,pending:1666,oldPending:538}]){
+  const {storage,values,wallet,japanese}=fixture();values.delete('mgl_economy_commit_v2');
+  wallet.claimed=Array.from({length:scenario.walletClaims},(_,i)=>'common-'+i);
+  wallet.christmas2026={counts:{japanese:0,math:7,social:0,science:0,english:0},total:7,claims:{},days:{}};
+  japanese.balance=scenario.japanese;japanese.claims=Array.from({length:scenario.oldClaims},(_,i)=>'old-'+i);
+  values.set('mgl_economy_v1',JSON.stringify(wallet));values.set('mgl_kotowaza_points_v1',JSON.stringify(japanese));values.set('mgl_points',String(scenario.math));
+  for(let i=0;i<scenario.pending;i++)values.set('mgl_point_pending:economy:pending-'+i,JSON.stringify({id:'pending-'+i,game:'alphabet',prompt:'A',answer:'a'}));
+  values.set('mgl_economy_outbox_v1',JSON.stringify(Array.from({length:scenario.oldPending},(_,i)=>({id:'old-pending-'+i,game:'alphabet',prompt:'A',answer:'a'}))));
+  const before=[...values],e=mirrorEvidence(storage),plan=planMirrorRecovery(storage,undefined,core,{...e,math:Math.max(...e.amounts.math),japanese:Math.max(...e.amounts.japanese)});
+  assert.deepEqual([...values],before);assert.equal(plan.receipts.length,scenario.oldClaims+scenario.walletClaims);
+  const next=JSON.parse(plan.entries.find(x=>x.key==='mgl_economy_v1').after);
+  assert.equal(next.balances.math,scenario.math);assert.equal(next.balances.japanese,scenario.japanese);assert.equal(next.balances.social,30);
+  assert.deepEqual(next.owned,wallet.owned);assert.deepEqual(next.christmas2026,wallet.christmas2026);assert.equal(next.claimed.length,128);
+  assert.equal(JSON.parse(plan.entries.find(x=>x.key==='mgl_kotowaza_points_v1').after).claims.length,128);
+  assert(!plan.entries.some(x=>/outbox|pending|profile|verticalParallel/.test(x.key)));
+ }
+});
+test('mirror recovery refuses invented amounts, changed bytes, and a concurrent journal',async()=>{
+ const {mirrorEvidence,planMirrorRecovery}=await import('../support/point-repair.js');
+ const {storage,values}=fixture();values.delete('mgl_economy_commit_v2');values.set('mgl_points','91');
+ const e=mirrorEvidence(storage),resolution={...e,math:91,japanese:20};
+ assert.throws(()=>planMirrorRecovery(storage,undefined,core,{...resolution,math:1000}),/unverified-balance-choice/);
+ values.set('mgl_points','92');assert.throws(()=>planMirrorRecovery(storage,undefined,core,resolution),/mirror-data-changed/);
+ values.set('mgl_math_concepts_commit_v1','{}');assert.throws(()=>mirrorEvidence(storage),/pending-journal/);
+});
+
+test('mirror repair reconciles current event points from both daily stores without double counting',async()=>{
+ const {mirrorEvidence,planMirrorRecovery}=await import('../support/point-repair.js');
+ const {storage,values,wallet,japanese}=fixture();values.delete('mgl_economy_commit_v2');
+ wallet.daily={date:'2026-12-23',games:{kotowaza:5,alphabet:10}};japanese.date='2026-12-23';japanese.used=10;
+ values.set('mgl_economy_v1',JSON.stringify(wallet));values.set('mgl_kotowaza_points_v1',JSON.stringify(japanese));
+ values.set('mgl_math_added_daily_v1',JSON.stringify({day:'2026-12-23',games:{multiplicationProperties:{count:15,ids:[]}}}));
+ const eventCtx={};vm.runInNewContext(fs.readFileSync('christmas-event-core.js','utf8'),eventCtx);
+ const e=mirrorEvidence(storage),plan=planMirrorRecovery(storage,undefined,core,{...e,math:80,japanese:20},eventCtx.ManabiChristmasCore,Date.parse('2026-12-23T10:00:00+09:00'));
+ const next=JSON.parse(plan.entries.find(x=>x.key==='mgl_economy_v1').after);
+ assert.equal(next.christmas2026.total,35);assert.equal(next.daily.games.kotowaza,10);
+});
