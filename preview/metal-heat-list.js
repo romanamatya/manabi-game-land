@@ -1,4 +1,4 @@
-import {watchGameAvailability} from './game-selection-model.js?v=8dd287a8bc76';
+import {watchGameAvailability} from './game-selection-model.js?v=755f37012b88';
 (() => {
   const card = document.querySelector('[data-game-card="metalHeat"]');
   const empty = document.querySelector('[data-science-empty]');

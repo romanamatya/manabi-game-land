@@ -1,4 +1,4 @@
-import {BY_CODE} from './world-flags-model.js?v=8dd287a8bc76';
+import {BY_CODE} from './world-flags-model.js?v=755f37012b88';
 // Short visual/geographic clues for every country; descriptions follow the bundled illustrations.
 const lines=`
 AF|中央アジアと南アジアの間にあり、山が多い国

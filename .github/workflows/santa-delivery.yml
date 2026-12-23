@@ -1,0 +1,30 @@
+name: Santa delivery preview
+on:
+  pull_request:
+    paths:
+      - 'shared-src/site/santa-delivery*'
+      - 'preview/santa-delivery*'
+      - 'tests/santa-delivery*'
+      - '.github/workflows/santa-delivery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/santa-delivery.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/manabi-playwright" --no-audit --no-fund @playwright/test@1.56.1
+          ln -s "$RUNNER_TEMP/manabi-playwright/node_modules" node_modules
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          node tools/suichoku-smoke-server.mjs >/tmp/delivery-http.log 2>&1 &
+          npx playwright test tests/santa-delivery.spec.mjs --browser ${{ matrix.browser }} --workers=1 --timeout=120000
