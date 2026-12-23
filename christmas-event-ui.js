@@ -20,12 +20,12 @@
    const tree=$('plazaTree'),src=asset('tree-'+shown+'.png');if(tree.src!==src)tree.src=src;tree.alt=['飾りのないツリー','飾り付きツリー','点灯したツリー','プレゼント付きツリー','完成したツリー'][shown];
    $('treeTotal').textContent=shownTotal.toLocaleString('ja-JP');$('treeGoal').textContent=' / '+goal.toLocaleString('ja-JP')+'pt';$('treeProgress').max=goal;$('treeProgress').value=Math.min(goal,shownTotal);$('treePercent').textContent=Math.min(100,Math.floor(shownTotal/goal*100))+'％';
    $('treeMessage').textContent=shownTotal>=goal?'自分のクリスマスツリーが完成したよ！': 'あと '+(goal-shownTotal).toLocaleString('ja-JP')+'ptで完成！';
-   $('treeReward').hidden=false;$('treeReward').classList.toggle('achieved',shownTotal>=goal);$('treeRewardText').textContent=shownTotal>=goal?'ツリー完成！ 聖夜のゴールドドラゴン':goal+'ptでツリー完成！ スペシャルアイコンがもらえるよ！';$('sampleNotice').textContent=sampleStage===null?'1問正解で1イベントpt。この端末に保存されます。':'成長段階の見本です。報酬・実際の記録は変化しません。';
+   $('treeReward').hidden=false;$('treeReward').classList.toggle('achieved',shownTotal>=goal);$('treeRewardText').textContent=shownTotal>=goal?'ツリー完成！ 聖夜のゴールドドラゴン':goal+'ptでツリー完成！ スペシャルアイコンがもらえるよ！';$('sampleNotice').textContent=sampleStage===null?'今日の教科ポイントも自動で反映。この端末に保存され、通常ポイントは消費しません。':'成長段階の見本です。報酬・実際の記録は変化しません。';
    $('milestones').replaceChildren(...['開始','飾り','点灯','プレゼント','完成'].map((name,i)=>{const n=el('span');n.append(el('b',Math.floor(goal*i/4).toLocaleString('ja-JP')),el('br'),el('span',name));return n}));
   }
   if($('giftGrid')){
    $('missionMain').hidden=!now;$('eventEnded').hidden=now;if(!now)return;
-   $('giftGrid').replaceChildren(...c.SUBJECTS.map((sub,i)=>{const n=el('a');n.href=new URL(routes[i]+'.html',base);const count=s.counts[sub],target=cfg.individual||10,done=count>=target;if(done)n.classList.add('done');n.append(el('span',done?'🎁':'🔒','gift'),el('strong',names[i]),el('span',Math.min(count,target)+' / '+target+'問'));const bar=el('progress');bar.max=target;bar.value=Math.min(count,target);n.append(bar);return n}));
+   $('giftGrid').replaceChildren(...c.SUBJECTS.map((sub,i)=>{const n=el('a');n.href=new URL(routes[i]+'.html',base);const count=s.counts[sub],target=cfg.individual||10,done=count>=target;if(done)n.classList.add('done');n.append(el('span',done?'🎁':'🔒','gift'),el('strong',names[i]),el('span',Math.min(count,target)+' / '+target+'pt'));const bar=el('progress');bar.max=target;bar.value=Math.min(count,target);n.append(bar);return n}));
    $('missionReward').textContent=c.SUBJECTS.every(k=>s.counts[k]>=cfg.individual)?'サンタクロースを獲得しました。':'5教科すべてクリアすると、スペシャルアイコン「サンタクロース」がもらえるよ！';
   }
   if($('xmasAdminStats')){$('xmasAdminStats').textContent='個人イベント正解数：'+total+'問 ／ 個人達成：'+(c.SUBJECTS.every(k=>s.counts[k]>=cfg.individual)?'達成':'未達成')+' ／ 獲得・購入：'+(wallet().owned?.filter(id=>id.startsWith('xmas2026-')).length||0)+'個';}

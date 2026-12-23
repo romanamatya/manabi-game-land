@@ -27,6 +27,18 @@ function removeQueued(id){durableQueue?.remove(id);for(const [store,keyName] of 
 function needsClaimCompaction(w){const j=read('mgl_kotowaza_points_v1',null);return (Array.isArray(w?.claimed)&&w.claimed.length>CLAIM_LIMIT)||(Array.isArray(j?.claims)&&j.claims.length>CLAIM_LIMIT)}
 function backupClaimsBeforeCompaction(w){if(backupPromise)return backupPromise;backupPromise=new Promise((resolve,reject)=>{const idb=window.indexedDB;if(!idb){reject(Error('claim-backup-unavailable'));return}const request=idb.open('manabi-economy-repair-backups',1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('backups'))request.result.createObjectStore('backups',{keyPath:'id'})};request.onerror=()=>reject(request.error||Error('claim-backup-failed'));request.onsuccess=()=>{const db=request.result;try{const tx=db.transaction('backups','readwrite'),store=tx.objectStore('backups'),get=store.get('claim-history-v1');get.onsuccess=()=>{if(!get.result)store.put({id:'claim-history-v1',createdAt:Date.now(),wallet:structuredClone(w),other:{math:storage.getItem('mgl_points'),japanese:(()=>{const j=read('mgl_kotowaza_points_v1',null);return j?{version:j.version,balance:j.balance,date:j.date,used:j.used,claims:(w.claimed||[]).slice(-CLAIM_LIMIT)}:null})()},profile:storage.getItem('mgl_profile'),best:storage.getItem('mgl_best')})};tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error||Error('claim-backup-failed'))};tx.onabort=()=>{db.close();reject(tx.error||Error('claim-backup-failed'))}}catch(e){db.close();reject(e)}}}) ;return backupPromise.catch(e=>{backupPromise=null;throw e})}
 async function compactClaims(w){if(!needsClaimCompaction(w))return w;await backupClaimsBeforeCompaction(w);return localStore.commit({...w,claimed:(w.claimed||[]).slice(-CLAIM_LIMIT)})}
+async function syncChristmas(){
+ if(testing||!accessReady()||!window.ManabiChristmas?.active()||!window.ManabiChristmas?.reconcile)return false;
+ const sync=source=>{
+  const adapter=window.ManabiStorageAdapters.create(source,core,mode),wallet=adapter.snapshot(),before=JSON.stringify(wallet);
+  window.ManabiChristmas.reconcile(wallet,source);
+  if(before===JSON.stringify(wallet))return false;
+  if(source.getItem(key)===null)adapter.commit(wallet);else source.setItem(key,JSON.stringify(wallet));
+  return true;
+ };
+ const changed=pointFallback.use()?await pointFallback.locked(sync):await localLock(()=>sync(window.ManabiPointStorage||storage));
+ if(changed)notify();return changed;
+}
 async function repairExistingClaims(){
  if(testing||!accessReady())return;
  try{
@@ -41,6 +53,7 @@ async function repairExistingClaims(){
     });
    }
   }else await localLock(async()=>{const wallet=snapshot();if(needsClaimCompaction(wallet))await compactClaims(wallet)});
+  await syncChristmas();
  }catch{lastError='ポイント保存待ち。元データを保持中。';renderBalance()}
 }
 async function answer(context,value){
@@ -54,11 +67,13 @@ async function answer(context,value){
  else await localLock(()=>queueItem(item));
  return flush();
 }
-function reward(adapter,wallet,item,policy){
+function reward(adapter,wallet,item,policy,source=storage){
  if(core.hasClaimed(wallet,item.id))return;
+ window.ManabiChristmas?.reconcile?.(wallet,source);
  const prompt=core.canonicalPrompt(item.game,item.prompt);
  const correct=core.correct(item.game,prompt,item.answer),result=core.reward(wallet,item.game,correct,core.dayKey(),policy);
- if(correct&&item.eventVersion==='xmas2026'&&window.ManabiChristmas)window.ManabiChristmas.record(result.wallet,core.games[item.game],item.id,item.answeredAt);
+ if(correct&&Number.isFinite(item.answeredAt)&&window.ManabiChristmas?.active(item.answeredAt))window.ManabiChristmas.record(result.wallet,core.games[item.game],item.id,item.answeredAt);
+ window.ManabiChristmas?.reconcile?.(result.wallet,source);
  result.wallet.claimed=[...(wallet.claimed||[]),item.id].slice(-CLAIM_LIMIT);
  adapter.commit(result.wallet);
 }
@@ -92,7 +107,7 @@ async function flush(){
      await pointFallback.locked(disk=>{
       if(!accessReady())throw Error('player-access-unavailable');
       const adapter=window.ManabiStorageAdapters.create(disk,core,mode);
-      reward(adapter,adapter.snapshot(),item,policy);
+      reward(adapter,adapter.snapshot(),item,policy,disk);
      },'economy:'+item.id);
      removed=removeQueued(item.id);
     }else{

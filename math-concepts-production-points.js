@@ -12,15 +12,16 @@ function commit(item,s){
  ledger.games||={};const g=ledger.games[item.game]||{count:0,ids:[]};
  if(!Number.isInteger(g.count)||g.count<0||g.count>50||!Array.isArray(g.ids))throw Error('existing-daily-ledger-review-required');
  if(g.ids.includes(item.id)||!correct(item))return;
- const seasonal=item.eventVersion==='xmas2026'&&window.ManabiChristmas;
+ const seasonal=Number.isFinite(item.answeredAt)&&window.ManabiChristmas?.active(item.answeredAt)&&window.ManabiChristmas,repair=window.ManabiChristmas?.active()&&window.ManabiChristmas?.reconcile;
  let wallet=read('mgl_economy_v1',null,s);
- if(seasonal&&!wallet)wallet=window.ManabiStorageAdapters.create(s,window.ManabiEconomyCore,'production').snapshot();
+ if((seasonal||repair)&&!wallet)wallet=window.ManabiStorageAdapters.create(s,window.ManabiEconomyCore,'production').snapshot();
  if(wallet&&(wallet.version!==1||!wallet.balances||integer(wallet.balances.math)!==balance))throw Error('existing-wallet-conflict');
  if(wallet?.daily?.date===day()){const used=wallet.daily.games?.[item.game]||0;if(!Number.isInteger(used)||used<0||used>50)throw Error('existing-daily-ledger-review-required');g.count=Math.max(g.count,used);}
  const earned=g.count<50,entries=[];
  if(earned){integer(balance+1);g.count++;g.ids.push(item.id);ledger.games[item.game]=g;entries.push({key:'mgl_points',before:raw,after:String(balance+1)},{key:ledgerKey,before:s.getItem(ledgerKey),after:JSON.stringify(ledger)});}
- if(wallet&&(seasonal||earned)){const next=structuredClone(wallet);if(earned){next.balances.math=balance+1;if(next.legacyMirror)next.legacyMirror.math=balance+1;next.daily||={date:day(),games:{}};if(next.daily.date!==day())next.daily={date:day(),games:{}};next.daily.games[item.game]=g.count;}
+ if(wallet&&(seasonal||repair||earned)){const next=structuredClone(wallet);if(repair)window.ManabiChristmas.reconcile(next,s);if(earned){next.balances.math=balance+1;if(next.legacyMirror)next.legacyMirror.math=balance+1;next.daily||={date:day(),games:{}};if(next.daily.date!==day())next.daily={date:day(),games:{}};next.daily.games[item.game]=g.count;}
  if(seasonal)window.ManabiChristmas.record(next,'math',item.id,item.answeredAt);
+ if(repair)window.ManabiChristmas.reconcile(next,s);
  const nextRaw=JSON.stringify(next);if(nextRaw!==s.getItem('mgl_economy_v1'))entries.push({key:'mgl_economy_v1',before:s.getItem('mgl_economy_v1'),after:nextRaw});}
  if(entries.length){s.setItem(journalKey,JSON.stringify({entries}));recover(s);}
 }

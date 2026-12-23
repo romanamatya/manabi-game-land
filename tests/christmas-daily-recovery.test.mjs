@@ -1,0 +1,25 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import fs from 'node:fs';import vm from 'node:vm';
+const ctx={};vm.runInNewContext(fs.readFileSync('christmas-event-core.js','utf8'),ctx);
+const c=ctx.ManabiChristmasCore,at=Date.parse('2026-12-23T10:00:00+09:00'),start=Date.parse('2026-12-23T00:00:00+09:00'),tomorrow=at+86400000,settings=c.settingsDefault(),games={k:'japanese',math:'math',s:'social',n:'science',e:'english',m2:'math'};
+const make=(daily={date:'2026-12-23',games:{}})=>({owned:[],balances:{math:300,social:70},daily}),sync=(w,t=at,extra=[])=>c.reconcile(w,games,t,settings,start,extra);
+test('restore already-earned points from all subjects, with mirrored ledger dedup, no balance changes',()=>{const w=make({date:'2026-12-23',games:{k:10,math:20,s:10,n:10,e:10,m2:40}});sync(w,at,[{date:'2026-12-23',games:{math:20,m2:40}}]);assert.equal(w.christmas2026.total,100);assert.deepEqual(JSON.parse(JSON.stringify(w.christmas2026.counts)),{japanese:10,math:60,social:10,science:10,english:10});assert.deepEqual(w.owned,['xmas2026-santa','xmas2026-gold-dragon']);assert.equal(w.balances.math,300);const before=JSON.stringify(w);sync(w);sync(w);assert.equal(JSON.stringify(w),before);});
+test('old event count and earned points overlap; future correct answers count once even at daily cap',()=>{const w=make({date:'2026-12-23',games:{math:50}});w.christmas2026={counts:{japanese:0,math:20,social:0,science:0,english:0},claims:{old:true},total:20};sync(w);assert.equal(w.christmas2026.total,50);c.record(w,'math','next',at,settings,start);sync(w);c.record(w,'math','next',at,settings,start);assert.equal(w.christmas2026.total,51);});
+test('new day preserves prior progress, daily rewards are floors, double points count as earned',()=>{const w=make({date:'2026-12-23',games:{math:20}});sync(w);w.daily={date:'2026-12-24',games:{math:3}};sync(w,tomorrow);assert.equal(w.christmas2026.total,23);c.record(w,'math','new',tomorrow,settings,start);w.daily.games.math=5;sync(w,tomorrow);assert.equal(w.christmas2026.total,25);sync(w,tomorrow);assert.equal(w.christmas2026.total,25);});
+test('pre-event, future dates, invalid entries, total balance and post-event dates never imported',()=>{const w=make({date:'2026-12-22',games:{math:50}});sync(w,at,[{date:'2026-12-24',games:{math:50}},{date:'2026-12-23',games:{math:-1,s:51,e:1.5,unknown:30}}]);assert.equal(w.christmas2026,undefined);w.daily={date:'2027-01-01',games:{math:50}};sync(w,c.END);assert.equal(w.christmas2026,undefined);});
+test('cached old client increments aggregate, repair does not roll it back',()=>{const w=make({date:'2026-12-23',games:{math:20}});sync(w);w.christmas2026.counts.math+=2;w.christmas2026.total+=2;sync(w);assert.equal(w.christmas2026.total,22);w.daily={date:'2026-12-24',games:{math:3}};sync(w,tomorrow);assert.equal(w.christmas2026.total,25);});
+test('production economy reconciles persisted daily points on page entry and advances at cap without altering balances',async()=>{
+ const {randomUUID}=await import('node:crypto');
+ class FixedDate extends Date {constructor(...args){super(...(args.length?args:[at]));}static now(){return at;}}
+ const storageMap=new Map(),storage={getItem:k=>storageMap.get(k)??null,setItem:(k,v)=>storageMap.set(k,String(v)),removeItem:k=>storageMap.delete(k)};
+ const listeners={};const context={Date:FixedDate,URL,structuredClone,crypto:{randomUUID},location:{href:'https://example.test/index.html'},navigator:{locks:{request:(_,fn)=>Promise.resolve().then(fn)}},document:{readyState:'complete',body:{dataset:{}},getElementById:()=>null},Event:class{constructor(type){this.type=type}},addEventListener:(name,fn)=>{(listeners[name]??=[]).push(fn)},dispatchEvent:()=>{},setInterval:()=>{},manabiStorage:storage,MANABI_ENV:{preview:false},MANABI_BACKEND_CONFIG:{mode:'production',expectedProjectId:'manabi-game-land',campaignsEnabled:false}};
+ context.window=context;vm.createContext(context);
+ const run=name=>vm.runInContext(fs.readFileSync(name,'utf8'),context);
+ run('christmas-event-core.js');run('christmas-event-runtime.js');run('economy-core.js');run('storage-adapters.js');
+ const w=context.ManabiEconomyCore.initial();w.balances.english=75;w.daily={date:'2026-12-23',games:{alphabet:50}};w.claimed=[];w.legacyMirror={math:0,japanese:0};w.legacyJapaneseImported=true;
+ storage.setItem('mgl_economy_v1',JSON.stringify(w));storage.setItem('mgl_points','0');
+ run('economy.js');await new Promise(r=>setTimeout(r,30));
+ let saved=context.ManabiEconomy.snapshot();assert.equal(saved.christmas2026.total,50);assert.equal(saved.balances.english,75);
+ const q=context.ManabiEconomy.begin('alphabet','A');await context.ManabiEconomy.answer(q,'a');await context.ManabiEconomy.answer(q,'a');saved=context.ManabiEconomy.snapshot();assert.equal(saved.christmas2026.total,51);assert.equal(saved.balances.english,75);
+ for(const fn of listeners.pageshow||[])fn();await new Promise(r=>setTimeout(r,30));assert.equal(context.ManabiEconomy.snapshot().christmas2026.total,51);
+});
