@@ -13,7 +13,7 @@ const icons=[
 icons.slice(0,4).forEach((item,i)=>item.image='assets/avatars/icon_'+String(i+1).padStart(3,'0')+'.png');
 icons.push(...(window.ManabiEconomyCore?.catalog||[]).filter(p=>p.kind==='icon').map(p=>({...p,shop:true})));
 if(window.MANABI_ENV?.preview)icons.push({id:"xmas2026-star-reindeer",name:"聖夜のトナカイ",image:"assets/christmas-delivery/reward.png",deliveryReward:true,seasonal:true});
-if(window.MANABI_ENV?.preview)icons.push({id:'holiday-2026-owl',name:'聖夜の賢者',image:'assets/holiday-quest/bingo/complete_owl.png',holidayReward:'bingo-complete',seasonal:true},{id:'holiday-2026-fox',name:'聖夜の雪ぎつね',image:'assets/holiday-quest/spirit/03_final.png',holidayReward:'spirit-complete',seasonal:true});
+if(['preview','production'].includes(window.MANABI_ENV?.environment))icons.push({id:'holiday-2026-owl',name:'聖夜の賢者',image:'assets/holiday-quest/bingo/complete_owl.png',holidayReward:'bingo-complete',seasonal:true},{id:'holiday-2026-fox',name:'聖夜の雪ぎつね',image:'assets/holiday-quest/spirit/03_final.png',holidayReward:'spirit-complete',seasonal:true});
 function holidayOwned(id){try{const disk=window.ManabiPointStorage,st=window.manabiStorage,player=st.getItem('mgl_nickname');if(!player?.trim())return false;const key='mgl_holiday_quest:2026:'+encodeURIComponent(st.getItem('localPlayerId')||'device')+':'+encodeURIComponent(player.trim());const state=JSON.parse(disk.getItem(key)||'null');return state?.schema===1&&state.rewards?.includes(id)&&(id==='bingo-complete'?state.bingo?.length===24&&state.bingo.every(n=>n===5):state.spirit?.dates?.length===3&&state.spirit.correct?.length===60)}catch{return false}}
 const limited=window.ManabiEconomyCore?.limitedRewards||[];icons.push(...limited);
 const limitedFrames=window.ManabiEconomyCore?.limitedFrames||[];

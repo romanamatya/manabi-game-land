@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {questions} from '../shared-src/site/holiday-quest-questions.js';
 import {fresh,GROUPS} from '../shared-src/site/holiday-quest-core.js';
-import {divisionSteps} from '../shared-src/site/holiday-quest-diagrams.js';
-const base='http://127.0.0.1:4173/preview/',scope='manabi_public_preview:',who='holiday-browser-test',player='テスト児童';
+import {divisionSteps,divisionInputOrder} from '../shared-src/site/holiday-quest-diagrams.js';
+const production=process.env.MGL_CHRISTMAS_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),scope=production?'':'manabi_public_preview:',who='holiday-browser-test',player='テスト児童';
 const key='mgl_holiday_quest:2026:'+who+':'+encodeURIComponent(player);
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANNEL});
@@ -14,7 +14,7 @@ async function setup(page,state=fresh(),day=24){
    sessionStorage.setItem('holiday-seed','1');
    localStorage.setItem(scope+'mgl_nickname',player);localStorage.setItem(scope+'localPlayerId',who);
    localStorage.setItem(scope+key,JSON.stringify(state));
-   localStorage.setItem('mgl_points','314159');localStorage.setItem(scope+'mgl_points','200');
+   if(scope)localStorage.setItem('mgl_points','314159');localStorage.setItem(scope+'mgl_points','200');
   }
   // Stub only the speech engine. Navigation, rendering, choices, grading, persistence use the real application.
   const spoken=[];let generation=0;
@@ -34,6 +34,8 @@ async function pick(page,q,rewardScreenshot){
  const next=bingo?before.bingo[group]+1:before.spirit.correct.length+1;
  await expect(main).toBeVisible();
  await expect(main.locator('h2')).not.toContainText('\\frac');
+ if(q.id==='B003'){const f=await main.locator('h2 .fraction').boundingBox(),m=await main.locator('h2 .math-text').boundingBox();expect(Math.abs(f.y+f.height/2-(m.y+m.height/2))).toBeLessThan(3);}
+ if(q.id==='B001')expect(await main.locator('.numberpad button').allTextContents()).toEqual(['1','2','3','4','5','6','7','8','9','0','⌫','全消去']);
  const notes=page.locator('.notes');
  if(q.audio){
   await expect(main.getByRole('button',{name:'もう一度聞く'})).toBeVisible();
@@ -47,7 +49,7 @@ async function pick(page,q,rewardScreenshot){
   // Actual geographic location in Saitama, within the zoomed map.
   await c.tap({position:{x:box.width*(20+(139.52-137.8)/3.2*600)/640,y:box.height*(20+(37.5-35.95)/3*460)/500}});
  }else if(divisionSteps(q.id)){
-  for(const digit of divisionSteps(q.id).correct)await main.locator('.numberpad').getByRole('button',{name:digit,exact:true}).tap();
+  const div=divisionSteps(q.id);for(const i of divisionInputOrder(div)){await expect(main.locator('.division .entry').nth(i)).toHaveClass(/selected/);await main.locator('.numberpad').getByRole('button',{name:div.correct[i],exact:true}).tap()}
   await main.getByRole('button',{name:'これで決定！'}).tap();
  }else if(q.fractions){
   const entries=main.locator('.mixed .entry');const values=q.fractions[0];
@@ -72,7 +74,7 @@ for(let group=0;group<24;group++)test('Bingo '+GROUPS[group]+' five questions, U
  await setup(page);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'holiday-quest.html?mode=bingo');
- if(group===0){await expect(page.locator('.bingo')).toBeVisible();await page.screenshot({path:info.outputPath('bingo-board.png')});}
+ if(group===0){await expect(page.locator('.bingo')).toBeVisible();const box=await page.locator('.cell').first().boundingBox();expect(Math.abs(box.width-box.height)).toBeLessThan(2);await page.screenshot({path:info.outputPath('bingo-board.png')});}
  await page.locator('.cell').filter({hasText:GROUPS[group]}).tap();
  for(const q of questions.slice(group*5,group*5+5)){
   if(['B021','B051','B076'].includes(q.id))await page.screenshot({path:info.outputPath(q.id+'.png')});
@@ -81,13 +83,13 @@ for(let group=0;group<24;group++)test('Bingo '+GROUPS[group]+' five questions, U
  expect((await state(page)).bingo[group]).toBe(5);expect(errors).toEqual([]);
  await expect(page.locator('.bingo')).toBeVisible();
  await page.reload();await expect(page.locator('.cell.complete')).toHaveCount(1);
- expect(await page.evaluate(()=>localStorage.getItem('mgl_points'))).toBe('314159');
+ if(scope)expect(await page.evaluate(()=>localStorage.getItem('mgl_points'))).toBe('314159');
  expect(await page.evaluate(scope=>localStorage.getItem(scope+'mgl_points'),scope)).toBe('200');
 });
 for(let day=0;day<3;day++)test('Spirit day '+(day+1)+' twenty questions, UI and dates',async({page},info)=>{
  const initial=fresh();initial.spirit.correct=questions.slice(120,120+day*20).map(q=>q.id);initial.spirit.dates=Array.from({length:day},(_,i)=>'2026-12-'+(24+i));
  await setup(page,initial,24+day);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'holiday-quest.html?mode=spirit');await page.screenshot({path:info.outputPath('stage-'+day+'.png')});
+ await page.goto(base+'holiday-quest.html?mode=spirit');await expect(page.locator('.reward-bar img')).toHaveAttribute('src',/00_egg\.png$/);await page.screenshot({path:info.outputPath('stage-'+day+'.png')});
  await page.getByRole('button',{name:'育てる',exact:true}).tap();
  for(const q of questions.slice(120+day*20,140+day*20))await pick(page,q,q.id==='S060'?info.outputPath('spirit-complete.png'):undefined);
  const saved=await state(page);expect(saved.spirit.correct.length).toBe(20*(day+1));expect(saved.spirit.dates.length).toBe(day+1);expect(errors).toEqual([]);
@@ -116,4 +118,15 @@ test('bingo final line and permanent reward are awarded once',async({page},info)
  await page.screenshot({path:info.outputPath('bingo-complete.png')});
  await page.reload();await expect(page.locator('.bingo .cell.complete')).toHaveCount(24);
  expect((await state(page)).rewards).toHaveLength(4);
+});
+
+test('home four rewards and plaza show egg until evolution; locked fox absent from initial picker',async({page})=>{
+ await setup(page);
+ await page.goto(base+'index.html');
+ await expect(page.locator('#christmasEntry [data-holiday-home]')).toHaveCount(2);
+ await expect(page.locator('[data-holiday-home="spirit"] img')).toHaveAttribute('src',/00_egg\.png$/);
+ await expect(page.locator('#registrationAvatarChoices [data-icon="holiday-2026-fox"]')).toHaveCount(0);
+ await page.goto(base+'christmas-plaza.html');
+ await expect(page.locator('#holidayQuestEntries a')).toHaveCount(2);
+ await expect(page.locator('#holidayQuestEntries a[href*="mode=spirit"] img')).toHaveAttribute('src',/00_egg\.png$/);
 });
