@@ -19,3 +19,12 @@ test('all compound fraction expressions render as stacked fraction parts without
  }
  assert.deepEqual(M.mathParts(rows.find(x=>x.id==='B005').prompt),[{whole:'2',num:'1',den:'6'},{text:'-'},{whole:'',num:'4',den:'6'}]);
 });
+test('replacement curriculum prompts and consistent lowercase language',()=>{
+ const q=id=>rows.find(r=>r.id===id);
+ assert.equal(q('B013').answer,'埼玉県');assert.equal(q('B018').answer,'気温が低くなるから');
+ for(const [i,letter] of [...'ABMR'].entries())assert.equal(q('S0'+(17+i)).prompt,letter+' の小文字は何？');
+});
+test('long division focus follows computation rather than visual rows',async()=>{
+ const {divisionSteps,divisionInputOrder}=await import('../shared-src/site/holiday-quest-diagrams.js');
+ for(let n=51;n<=55;n++){const d=divisionSteps('B0'+n),order=divisionInputOrder(d);assert.equal(new Set(order).size,d.correct.length);assert.equal(order[0],0);assert.equal(order[1],2);assert.equal(order[order.indexOf(1)-1],2+d.rows[2].length+d.rows[3].length-1);}
+});

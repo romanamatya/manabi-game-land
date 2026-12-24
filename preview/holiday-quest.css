@@ -12,3 +12,15 @@
 dialog[data-stage="1"] #rewardArt,dialog[data-stage="2"] #rewardArt{animation:birth .9s ease-out}dialog[data-stage="3"] #rewardArt{background:radial-gradient(ellipse,#fff,#d3f0ff 60%,transparent 75%);animation:birth 1.4s ease-out}
 @keyframes birth{0%{transform:scale(.7);filter:brightness(2);opacity:.15}100%{transform:scale(1);filter:brightness(1);opacity:1}}
 .data-table.show-arrows td{position:relative}.data-table.show-arrows tr:first-child td::after{content:'↕';position:absolute;bottom:-12px;left:calc(50% - .35em);color:#bd5c17;font-weight:bold;z-index:2}.data-table.show-arrows td:not(:last-child)::before{content:'→';position:absolute;right:-8px;top:2px;color:#bd5c17;font-weight:bold;z-index:2}
+
+/* Square, evenly spaced bingo cells; align mixed numbers and operators at the fraction bar. */
+.bingo{width:min(100%,500px);max-width:500px;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.bingo .cell{aspect-ratio:1;min-height:0;width:100%;padding:4px;font-size:clamp(12px,1.8vw,17px);line-height:1.25;overflow-wrap:anywhere}
+.bingo .cell small{font-size:clamp(11px,1.5vw,14px)}
+.math-expression{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.12em;vertical-align:middle;max-width:100%;line-height:1.3}
+.math-expression .math-text,.math-expression .mixed,.math-expression .whole-number{display:inline-flex;align-items:center;align-self:center}
+.math-expression .fraction{display:inline-grid;grid-template-rows:auto auto;line-height:1.1;align-items:center;justify-items:stretch}
+.math-expression .fraction>span{display:block;min-width:1.4em;text-align:center;padding:.08em .14em}
+.numberpad{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,480px)}
+.numberpad button{min-height:44px;padding:5px;background:#edf6ff;color:#203950;border:1px solid #9cbfdf;border-radius:8px;font-size:20px;font-weight:800}
+@media(max-width:550px){.bingo{gap:4px}.bingo .cell{font-size:11px;padding:2px}.numberpad{grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -23,4 +23,4 @@ test('seasonal purchase uses selected subject, duplicate blocked, keeps equipped
 });
 
 // Register the two limited events only in the isolated preview test run.
-if(!production) await import('./holiday-quest-browser-cases.mjs');
+await import('./holiday-quest-browser-cases.mjs');

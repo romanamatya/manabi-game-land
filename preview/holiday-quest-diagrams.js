@@ -24,6 +24,14 @@ B053:{dividend:'156',divisor:'6',rows:['26','156','12','36','36','0'],correct:['
 B054:{dividend:'144',divisor:'12',rows:['12','144','12','24','24','0'],correct:['1','2','1','2','2','4','2','4','0']},
 B055:{dividend:'325',divisor:'15',rows:['21','325','30','25','15','10'],correct:['2','1','3','0','2','5','1','5','1','0']}
 })[id]}
+// Quotient digit, multiply, subtract/bring down, next quotient digit, multiply, remainder.
+// Keep grading in the visual row order while moving focus in calculation order.
+export function divisionInputOrder(division){
+ const [quo,,first,bring,second,last]=division.rows;
+ const range=(start,count)=>Array.from({length:count},(_,i)=>start+i);
+ const firstAt=quo.length,bringAt=firstAt+first.length,secondAt=bringAt+bring.length,lastAt=secondAt+second.length;
+ return [0,...range(firstAt,first.length),...range(bringAt,bring.length),1,...range(secondAt,second.length),...range(lastAt,last.length)];
+}
 export function special(q,container,choose,{hint=false}={}){
  const id=q.id,n=Number(id.slice(1)),b=id[0]==='B';
  if(id==='S058'&&hint){sheet(panel(container,'時こくのヒント'),x=>{circle(x,240,145,112,'#fff');for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;label(x,String(i),240+86*Math.cos(a),153+86*Math.sin(a))}path(x,[[240,145],[240,54]],'#294a60',5);const a=(7*30-90)*Math.PI/180;path(x,[[240,145],[240+60*Math.cos(a),145+60*Math.sin(a)]],'#c84535',8);circle(x,240,145,5,'#294a60')},'7時をさす時計');return false}

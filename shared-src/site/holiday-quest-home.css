@@ -1,0 +1,7 @@
+.xmas-entry.holiday-four-rewards{grid-template-columns:90px minmax(0,1fr) minmax(245px,300px) auto;gap:10px;padding:12px 14px}
+.xmas-entry.holiday-four-rewards>img{width:85px;height:98px}
+.holiday-four-rewards .santa-delivery-rewards,.holiday-four-rewards .xmas-rewards-pair{display:flex!important;align-items:center;justify-content:space-around;gap:4px;width:100%}
+.holiday-four-rewards .xmas-entry-reward{flex:1;min-width:0;font-size:10px;line-height:1.15}
+.holiday-four-rewards .xmas-entry-reward img,.holiday-four-rewards .santa-delivery-rewards .reward-portrait{width:clamp(43px,6vw,64px);height:clamp(43px,6vw,64px);object-fit:contain}
+.holiday-four-rewards .xmas-entry-reward span{white-space:normal}
+@media(max-width:740px){.xmas-entry.holiday-four-rewards{grid-template-columns:56px minmax(0,1fr) auto;gap:6px;padding:8px}.holiday-four-rewards .santa-delivery-rewards,.holiday-four-rewards .xmas-rewards-pair{grid-column:2/4;grid-row:2}.xmas-entry.holiday-four-rewards>img{width:56px;height:70px}.holiday-four-rewards .xmas-entry-reward img,.holiday-four-rewards .santa-delivery-rewards .reward-portrait{width:50px;height:50px}}

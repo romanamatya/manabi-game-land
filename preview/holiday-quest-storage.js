@@ -1,8 +1,8 @@
-import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=8c475e86fc9c';
-// Preview-only: never modify production's point wallet, rules or rankings.
+import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=b8325d22db68';
+// Approved seasonal release. Keep existing per-environment local storage, wallet, rules and rankings separate.
 export const START=Date.parse('2026-12-24T00:00:00+09:00');
 export const now=()=>Date.now();
-export const available=()=>window.MANABI_ENV?.preview===true&&active(now(),START);
+export const available=()=>(window.MANABI_ENV?.environment==='preview'||window.MANABI_ENV?.environment==='production')&&active(now(),START);
 export function playerKey(){
  const name=window.manabiStorage?.getItem('mgl_nickname');
  if(!name||!name.trim())throw Error('player required');
