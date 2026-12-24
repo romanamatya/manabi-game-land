@@ -1,0 +1,100 @@
+import {test,expect} from '@playwright/test';
+import {questions} from '../shared-src/site/holiday-quest-questions.js';
+import {fresh,GROUPS} from '../shared-src/site/holiday-quest-core.js';
+import {divisionSteps} from '../shared-src/site/holiday-quest-diagrams.js';
+const base='http://127.0.0.1:4173/preview/',scope='manabi_public_preview:',who='holiday-browser-test',player='テスト児童';
+const key='mgl_holiday_quest:2026:'+who+':'+encodeURIComponent(player);
+test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
+if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANNEL});
+async function setup(page,state=fresh(),day=24){
+ await page.clock.install({time:new Date('2026-12-'+day+'T09:00:00+09:00')});
+ await page.route('https://**/*',r=>r.abort());
+ await page.addInitScript(({scope,key,who,player,state})=>{
+  if(!sessionStorage.getItem('holiday-seed')){
+   sessionStorage.setItem('holiday-seed','1');
+   localStorage.setItem(scope+'mgl_nickname',player);localStorage.setItem(scope+'localPlayerId',who);
+   localStorage.setItem(scope+key,JSON.stringify(state));
+   localStorage.setItem('mgl_points','314159');localStorage.setItem(scope+'mgl_points','200');
+  }
+  // Stub only the speech engine. Navigation, rendering, choices, grading, persistence use the real application.
+  const spoken=[];let generation=0;
+  Object.defineProperty(window,'__holidaySpeech',{value:spoken});
+  Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}},configurable:true});
+  Object.defineProperty(window,'speechSynthesis',{value:{
+   getVoices:()=>[{lang:'en-US',localService:true}],resume(){},
+   cancel(){spoken.push({cancel:true});generation++},
+   speak(u){const g=generation;spoken.push({text:u.text,lang:u.lang,rate:u.rate,volume:u.volume});setTimeout(()=>{if(g===generation){u.onstart?.();u.onend?.()}},100)}
+  },configurable:true});
+ },{scope,key,who,player,state});
+}
+const state=page=>page.evaluate(({scope,key})=>JSON.parse(localStorage.getItem(scope+key)),{scope,key});
+async function pick(page,q){
+ const main=page.locator('[data-question-id="'+q.id+'"]');
+ await expect(main).toBeVisible();
+ const notes=page.locator('.notes');
+ if(q.audio){
+  await expect(main.getByRole('button',{name:'もう一度聞く'})).toBeVisible();
+  await main.getByRole('button',{name:'もう一度聞く'}).tap();
+  await page.clock.runFor(900);
+  expect(await page.evaluate(()=>window.__holidaySpeech.filter(x=>x.text).at(-1).rate)).toBe(.8);
+ }
+ if(q.id==='B011'){
+  await notes.getByRole('button',{name:'関東地方を拡大'}).tap();
+  const c=notes.locator('canvas').first(),box=await c.boundingBox();
+  // Actual geographic location in Saitama, within the zoomed map.
+  await c.tap({position:{x:box.width*(20+(139.52-137.8)/3.2*600)/640,y:box.height*(20+(37.5-35.95)/3*460)/500}});
+ }else if(divisionSteps(q.id)){
+  for(const digit of divisionSteps(q.id).correct)await main.locator('.numberpad').getByRole('button',{name:digit,exact:true}).tap();
+  await main.getByRole('button',{name:'これで決定！'}).tap();
+ }else if(q.fractions){
+  const entries=main.locator('.mixed .entry');const values=q.fractions[0];
+  for(let i=0;i<3;i++)if(values[i]!==null){await entries.nth(i).tap();for(const digit of String(values[i]))await main.locator('.numberpad').getByRole('button',{name:digit,exact:true}).tap()}
+  await main.getByRole('button',{name:'これで決定！'}).tap();
+ }else if(q.numeric){
+  for(const digit of q.answer)await main.locator('.numberpad').getByRole('button',{name:digit,exact:true}).tap();
+  await main.getByRole('button',{name:'これで決定！'}).tap();
+ }else if(q.id==='S009'||q.id==='S012'){
+  await notes.locator('[data-answer="'+q.answer+'"]').tap();
+ }else{
+  await page.locator('.quiz').getByRole('button',{name:q.answer,exact:true}).first().tap();
+ }
+ await expect(page.locator('#feedback')).toHaveText('○');
+ await page.clock.runFor(600);
+ if(await page.locator('#reward').isVisible())await page.getByRole('button',{name:'つづける'}).tap();
+}
+for(let group=0;group<24;group++)test('Bingo '+GROUPS[group]+' five questions, UI and progress',async({page},info)=>{
+ await setup(page);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'holiday-quest.html?mode=bingo');
+ await page.locator('.cell').filter({hasText:GROUPS[group]}).tap();
+ for(const q of questions.slice(group*5,group*5+5)){
+  if(['B021','B051','B076'].includes(q.id))await page.screenshot({path:info.outputPath(q.id+'.png')});
+  await pick(page,q);
+ }
+ expect((await state(page)).bingo[group]).toBe(5);expect(errors).toEqual([]);
+ await expect(page.locator('.bingo')).toBeVisible();
+ await page.reload();await expect(page.locator('.cell.complete')).toHaveCount(1);
+ expect(await page.evaluate(()=>localStorage.getItem('mgl_points'))).toBe('314159');
+ expect(await page.evaluate(scope=>localStorage.getItem(scope+'mgl_points'),scope)).toBe('200');
+});
+for(let day=0;day<3;day++)test('Spirit day '+(day+1)+' twenty questions, UI and dates',async({page},info)=>{
+ const initial=fresh();initial.spirit.correct=questions.slice(120,120+day*20).map(q=>q.id);initial.spirit.dates=Array.from({length:day},(_,i)=>'2026-12-'+(24+i));
+ await setup(page,initial,24+day);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'holiday-quest.html?mode=spirit');await page.screenshot({path:info.outputPath('stage-'+day+'.png')});
+ await page.getByRole('button',{name:'育てる',exact:true}).tap();
+ for(const q of questions.slice(120+day*20,140+day*20))await pick(page,q);
+ const saved=await state(page);expect(saved.spirit.correct.length).toBe(20*(day+1));expect(saved.spirit.dates.length).toBe(day+1);expect(errors).toEqual([]);
+ if(day===2)expect(saved.rewards).toContain('spirit-complete');
+ await expect(page.getByRole('button',{name:'育てる',exact:true})).toHaveCount(0);
+ await page.screenshot({path:info.outputPath('stage-'+(day+1)+'.png')});
+});
+test('speech failure stays playable; replays and expiry do not touch wallet',async({page})=>{
+ await setup(page);
+ await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:null,configurable:true})});
+ await page.goto(base+'holiday-quest.html?mode=bingo');await page.locator('.cell').filter({hasText:'英語'}).tap();
+ await expect(page.locator('.speech-status')).toContainText('英語音声を利用できません');
+ await page.getByRole('button',{name:'もう一度聞く'}).tap();await expect(page.locator('.speech-status')).toContainText('英語音声を利用できません');
+ await page.getByRole('button',{name:'りんご',exact:true}).tap();await page.clock.runFor(600);expect((await state(page)).bingo[4]).toBe(1);
+ await page.clock.setSystemTime(new Date('2027-01-01T00:00:00+09:00'));await page.clock.runFor(1100);await expect(page.locator('#app')).toContainText('イベントは終了しました');
+ expect((await state(page)).bingo[4]).toBe(1);
+});
