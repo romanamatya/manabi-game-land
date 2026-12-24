@@ -22,7 +22,9 @@ html = html.replace(/<script[^>]*\ssrc="[^"]+"[^>]*><\/script>/g, '')
   .replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]+/,
     "$1default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'");
 const css = await read('fraction-transform-input.css');
-html = html.replace(/<link rel="stylesheet"[^>]*>/, '<style>\n' + css + '\n</style>');
+html = html.replace(/<link rel="stylesheet"[^>]*href="\.\.\/fraction-transform-input\.css(?:\?[^"]*)?"[^>]*>/, '<style>\n' + css + '\n</style>');
+// The standalone review does not initialize the seasonal UI; remove its optional stylesheet.
+html = html.replace(/<link rel="stylesheet"[^>]*href="\.\.\/christmas-event\.css(?:\?[^"]*)?"[^>]*>/, '');
 
 const classic = await Promise.all(['economy-core.js', 'storage-adapters.js', 'economy.js',
   'challenge120-core.js', 'celebration-effects.js'].map(read));

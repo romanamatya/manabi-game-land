@@ -28,9 +28,12 @@ async function setup(page,state=fresh(),day=24){
  },{scope,key,who,player,state});
 }
 const state=page=>page.evaluate(({scope,key})=>JSON.parse(localStorage.getItem(scope+key)),{scope,key});
-async function pick(page,q){
+async function pick(page,q,rewardScreenshot){
  const main=page.locator('[data-question-id="'+q.id+'"]');
+ const before=await state(page);const group=Math.floor((Number(q.id.slice(1))-1)/5);const bingo=q.id.startsWith('B');
+ const next=bingo?before.bingo[group]+1:before.spirit.correct.length+1;
  await expect(main).toBeVisible();
+ await expect(main.locator('h2')).not.toContainText('\\frac');
  const notes=page.locator('.notes');
  if(q.audio){
   await expect(main.getByRole('button',{name:'もう一度聞く'})).toBeVisible();
@@ -58,14 +61,18 @@ async function pick(page,q){
  }else{
   await page.locator('.quiz').getByRole('button',{name:q.answer,exact:true}).first().tap();
  }
+ // Chromium's real Web Locks callback is asynchronous even with the virtual clock.
+ // Wait for the persisted answer rather than relying on a previous feedback glyph.
+ await expect.poll(async()=>{const saved=await state(page);return bingo?saved.bingo[group]:saved.spirit.correct.length}).toBe(next);
  await expect(page.locator('#feedback')).toHaveText('○');
  await page.clock.runFor(600);
- if(await page.locator('#reward').isVisible())await page.getByRole('button',{name:'つづける'}).tap();
+ if(await page.locator('#reward').isVisible()){if(rewardScreenshot)await page.screenshot({path:rewardScreenshot});await page.getByRole('button',{name:'つづける'}).tap();}
 }
 for(let group=0;group<24;group++)test('Bingo '+GROUPS[group]+' five questions, UI and progress',async({page},info)=>{
  await setup(page);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'holiday-quest.html?mode=bingo');
+ if(group===0){await expect(page.locator('.bingo')).toBeVisible();await page.screenshot({path:info.outputPath('bingo-board.png')});}
  await page.locator('.cell').filter({hasText:GROUPS[group]}).tap();
  for(const q of questions.slice(group*5,group*5+5)){
   if(['B021','B051','B076'].includes(q.id))await page.screenshot({path:info.outputPath(q.id+'.png')});
@@ -82,7 +89,7 @@ for(let day=0;day<3;day++)test('Spirit day '+(day+1)+' twenty questions, UI and 
  await setup(page,initial,24+day);const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'holiday-quest.html?mode=spirit');await page.screenshot({path:info.outputPath('stage-'+day+'.png')});
  await page.getByRole('button',{name:'育てる',exact:true}).tap();
- for(const q of questions.slice(120+day*20,140+day*20))await pick(page,q);
+ for(const q of questions.slice(120+day*20,140+day*20))await pick(page,q,q.id==='S060'?info.outputPath('spirit-complete.png'):undefined);
  const saved=await state(page);expect(saved.spirit.correct.length).toBe(20*(day+1));expect(saved.spirit.dates.length).toBe(day+1);expect(errors).toEqual([]);
  if(day===2)expect(saved.rewards).toContain('spirit-complete');
  await expect(page.getByRole('button',{name:'育てる',exact:true})).toHaveCount(0);
@@ -94,7 +101,19 @@ test('speech failure stays playable; replays and expiry do not touch wallet',asy
  await page.goto(base+'holiday-quest.html?mode=bingo');await page.locator('.cell').filter({hasText:'英語'}).tap();
  await expect(page.locator('.speech-status')).toContainText('英語音声を利用できません');
  await page.getByRole('button',{name:'もう一度聞く'}).tap();await expect(page.locator('.speech-status')).toContainText('英語音声を利用できません');
- await page.getByRole('button',{name:'りんご',exact:true}).tap();await page.clock.runFor(600);expect((await state(page)).bingo[4]).toBe(1);
+ await page.getByRole('button',{name:'りんご',exact:true}).tap();await expect.poll(async()=>(await state(page)).bingo[4]).toBe(1);await page.clock.runFor(600);
  await page.clock.setSystemTime(new Date('2027-01-01T00:00:00+09:00'));await page.clock.runFor(1100);await expect(page.locator('#app')).toContainText('イベントは終了しました');
  expect((await state(page)).bingo[4]).toBe(1);
+});
+
+test('bingo final line and permanent reward are awarded once',async({page},info)=>{
+ const initial=fresh();initial.bingo.fill(5);initial.bingo[23]=4;initial.rewards=['bingo-1','bingo-3','bingo-6'];
+ await setup(page,initial);await page.goto(base+'holiday-quest.html?mode=bingo');
+ await page.locator('.cell').filter({hasText:'超難問'}).tap();
+ await pick(page,questions.find(q=>q.id==='B120'),info.outputPath('bingo-clear-reward.png'));
+ await expect(page.locator('.bingo .cell.complete')).toHaveCount(24);
+ expect((await state(page)).rewards).toEqual(['bingo-1','bingo-3','bingo-6','bingo-complete']);
+ await page.screenshot({path:info.outputPath('bingo-complete.png')});
+ await page.reload();await expect(page.locator('.bingo .cell.complete')).toHaveCount(24);
+ expect((await state(page)).rewards).toHaveLength(4);
 });

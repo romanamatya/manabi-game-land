@@ -64,3 +64,16 @@ export function persist(storage,key,transform){
  }
  return {old,next,newRewards:next.rewards.filter(r=>!old.rewards.includes(r))};
 }
+
+// Convert every fraction in an expression, including mixed and compound expressions.
+export function mathParts(value){
+ const text=String(value).replace(/\$/g,'');
+ const re=/(?:(\d+))?\\frac\{(\d+)\}\{(\d+)\}/g;
+ const result=[];let at=0;
+ for(const m of text.matchAll(re)){
+  if(m.index>at)result.push({text:text.slice(at,m.index)});
+  result.push({whole:m[1]??'',num:m[2],den:m[3]});at=m.index+m[0].length;
+ }
+ if(at<text.length)result.push({text:text.slice(at)});
+ return result;
+}

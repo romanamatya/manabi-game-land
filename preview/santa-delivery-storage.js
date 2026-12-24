@@ -1,4 +1,4 @@
-import {KEY,readState,active,advanceMission} from './santa-delivery-model.js?v=26c2f4159a41';
+import {KEY,readState,active,advanceMission} from './santa-delivery-model.js?v=8c475e86fc9c';
 const disk=()=>window.ManabiPointStorage;
 export function eventAvailable(){return window.MANABI_ENV?.preview===true&&active()}
 export function getDelivery(){return readState(disk().getItem(KEY))}

@@ -1,8 +1,8 @@
-import {createEnglishSpeech} from './english-speech.js?v=26c2f4159a41';
-import * as M from './holiday-quest-core.js?v=26c2f4159a41';
-import {questions,passages} from './holiday-quest-questions.js?v=26c2f4159a41';
-import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=26c2f4159a41';
-import {special,divisionSteps} from './holiday-quest-diagrams.js?v=26c2f4159a41';
+import {createEnglishSpeech} from './english-speech.js?v=8c475e86fc9c';
+import * as M from './holiday-quest-core.js?v=8c475e86fc9c';
+import {questions,passages} from './holiday-quest-questions.js?v=8c475e86fc9c';
+import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=8c475e86fc9c';
+import {special,divisionSteps} from './holiday-quest-diagrams.js?v=8c475e86fc9c';
 const mode=new URL(location.href).searchParams.get('mode')==='spirit'?'spirit':'bingo',name=mode==='spirit'?'雪のせいれい育成クエスト':'クリスマスビンゴ';
 const $=id=>document.getElementById(id),app=$('app'),h=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const click=(text,fn,cls)=>{const e=h('button',text,cls);e.type='button';e.onclick=fn;return e};
@@ -14,8 +14,11 @@ let key,s,group=null,activeQuestion=null,busy=false,retry=0,closed=false;
 if(new URL(location.href).searchParams.has('adminTest'))document.querySelectorAll('header a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('adminTest','1');a.href=u.href});
 $('title').textContent=name;document.title=name+'｜マナビクエスト';
 function texts(el,text){
- const re=/\$(?:(\d+)?\\frac\{(\d+)\}\{(\d+)\})\$/g;
- let i=0;for(const m of text.matchAll(re)){el.append(document.createTextNode(text.slice(i,m.index)));const f=h('span',undefined,'fraction');f.append(h('span',m[2]),h('span',m[3]));const mix=h('span',undefined,'mixed');if(m[1])mix.append(h('span',m[1]));mix.append(f);el.append(mix);i=m.index+m[0].length}el.append(document.createTextNode(text.slice(i)));return el
+ for(const part of M.mathParts(text)){
+  if('text' in part){el.append(document.createTextNode(part.text));continue}
+  const f=h('span',undefined,'fraction');f.append(h('span',part.num),h('span',part.den));
+  const mix=h('span',undefined,'mixed');if(part.whole)mix.append(h('span',part.whole));mix.append(f);el.append(mix);
+ }return el;
 }
 let speechStatus=null;
 const speech=createEnglishSpeech({notify(state){
@@ -62,7 +65,7 @@ function numberEntry(container,q,submit){let vals=['','',''],idx=0;const f=q.fra
 }
 function math(q){let n=Number(q.id.slice(1));return q.id[0]==='S'?n%20>=5&&n%20<=8:[0,6,10,13,15,19,22,23].includes(Math.floor((n-1)/5))}
 function displayPrompt(q){
- let p=q.prompt, id=q.id,n=Number(id.slice(1));if(q.audio)return '英語を聞いて、意味に合うものをえらぼう。';if(id[0]==='B'&&n>=6&&n<=10)return '「　」の中の読み方をえらぼう。\n'+p;if(id[0]==='B'&&n>=31&&n<=35)return '四捨五入しよう。\n'+p;if(id[0]==='B'&&n>=76&&n<=80)return '図の「？」は何'+(n===78?'cm':'度')+'でしょう。';if(id[0]==='B'&&n>=96&&n<=100||id==='S046')return id==='B099'?'表を見て、式をえらぼう。':id==='B100'?'赤が15個のとき、青は何個？':id==='S046'?'5箱では何個？':'表の「？」に入る数は？';return p;
+ let p=q.prompt, id=q.id,n=Number(id.slice(1));if(q.audio)return '英語を聞いて、意味に合うものをえらぼう。';if(id[0]==='B'&&n>=6&&n<=10)return '「　」の中の読み方をえらぼう。\n'+p;if(id[0]==='B'&&n>=31&&n<=35)return '四捨五入しよう。\n'+p;if(id[0]==='B'&&n>=76&&n<=80)return '図の「？」は何'+(n===78?'cm':'度')+'でしょう。';if(id==='B096')return '赤と白は合わせて12個。表の「？」に入る数は？';if(id[0]==='B'&&n>=96&&n<=100||id==='S046')return id==='B099'?'表を見て、式をえらぼう。':id==='B100'?'赤が15個のとき、青は何個？':id==='S046'?'5箱では何個？':'表の「？」に入る数は？';return p;
 }
 function shuffle(values){const a=[...values];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function question(){if(!safety())return;refresh();stopAudio();busy=false;retry=0;status('');const id=mode==='bingo'?M.currentBingo(s,group):M.currentSpirit(s,now());if(!id){home();return}const q=questions.find(q=>q.id===id);activeQuestion=q;app.replaceChildren();const layout=h('div',undefined,'quiz'),left=h('aside',undefined,'panel center'),main=h('article',undefined,'question'),right=h('aside',undefined,'notes');main.dataset.questionId=q.id;left.append(click(mode==='bingo'?'← ビンゴ盤':'← 育成画面',home),h('h2',mode==='bingo'?M.GROUPS[group]:'雪のせいれい'),h('p',mode==='bingo'?s.bingo[group]+'/5問':s.spirit.correct.length%20+'/20問'),progress(mode==='bingo'?s.bingo[group]:s.spirit.correct.length%20,mode==='bingo'?5:20),art(mode==='bingo'?'bingo':'spirit',mode==='bingo'?'complete_owl.png':spiritArt[M.stage(s)],'', 'mascot'));
@@ -72,10 +75,10 @@ function question(){if(!safety())return;refresh();stopAudio();busy=false;retry=0
  if(result.status==='incomplete'||result.status==='invalid'){status('答えを全部入れてください。');return}
  busy=true;stopAudio();status('');const correct=result.status==='correct';let commit;try{commit=await saveState(key,old=>M.transition(old,{mode,group,id:q.id,correct,now:now(),start:START}));s=commit.next;if(!safety())return;if(correct&&JSON.stringify(commit.old)===JSON.stringify(commit.next)){question();return}}catch(e){busy=false;showError(e);return}
  const f=$('feedback');f.hidden=false;f.classList.toggle('wrong',!correct);f.textContent=correct?'○':'×';setTimeout(()=>f.hidden=true,correct?500:850);
- if(!correct){retry++;hintBox.replaceChildren(h('p','選んだ答え：'+(typeof value==='string'?value:'入力した答え')));hintBox.append(texts(h('p'),q.hint));if(mode==='bingo'||retry>=2)hintBox.append(texts(h('p'),'正答：'+q.answer));hintBox.hidden=false;
- if(mode==='bingo'){hintBox.append(click('このマスをもう一度',question,'primary'))}else{hintBox.append(click('もう一度答える',()=>{busy=false;hintBox.hidden=true;status('')},'primary'))}if(q.id==='B015'){right.hidden=false;if(!right.querySelector('.diagram'))special(q,right,()=>{}, {hint:true});}
+ if(!correct){retry++;hintBox.replaceChildren(h('p','選んだ答え：'+(typeof value==='string'?value:'入力した答え')));hintBox.append(texts(h('p'),q.hint));if(mode==='bingo'||retry>=2){hintBox.append(texts(h('p'),'正答：'+q.answer));const div=divisionSteps(q.id);if(div){const [quo,_,prod,rem,prod2,last]=div.rows;hintBox.append(h('p','商 '+quo+'／最初の積 '+prod+'／おろした数 '+rem+'／次の積 '+prod2+'／あまり '+last))}}hintBox.hidden=false;
+ if(mode==='bingo'){hintBox.append(click('このマスをもう一度',question,'primary'))}else{hintBox.append(click('もう一度答える',()=>{busy=false;hintBox.hidden=true;status('')},'primary'))}if(q.id==='B015'||q.id==='S058'){right.hidden=false;if(!right.querySelector('.diagram'))special(q,right,()=>{}, {hint:true});}
  if((/^B09[6-9]$/.test(q.id)||q.id==='B100'||q.id==='S046')&&!right.querySelector('.table-hint')){
- const note=h('p','右へ → どれだけふえる？　上下 ↕ の数をくらべよう。','table-hint');right.append(note);
+ const note=h('p','右へ → どれだけふえる？　上下 ↕ の数をくらべよう。','table-hint');right.querySelector('.data-table')?.classList.add('show-arrows');right.append(note);
  }return}
  const changed=commit.newRewards.length>0,stageChanged=M.stage(commit.old)!==M.stage(commit.next),lineNow=M.completeLines(s).filter(i=>!M.completeLines(commit.old).includes(i)),cellDone=mode==='bingo'&&s.bingo[group]===5;
  setTimeout(()=>{if(activeQuestion!==q||!safety())return;if(changed||stageChanged||lineNow.length){celebrate(commit,stageChanged,lineNow,()=>cellDone||stageChanged?home():question());}else if(cellDone)home();else question()},500)

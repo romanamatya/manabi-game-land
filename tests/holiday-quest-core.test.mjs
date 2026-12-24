@@ -11,3 +11,11 @@ test('spirit across midnight, incorrect, same-day lock, nonconsecutive days and 
 test('Dec29–31 completion and deadline closure',()=>{let s=M.fresh();for(let d=5;d<=7;d++)for(let i=0;i<20;i++)s=spirit(s,day(d));assert.equal(M.stage(s),3);assert.equal(M.active(M.END-1,start),true);assert.equal(M.active(M.END,start),false);assert.equal(play(s,0,true,M.END),s);assert.deepEqual(s.rewards,['spirit-complete'])});
 test('fraction forms B004 B005 S045, invalid reduced denominator, missing and zero',()=>{for(const [id,valids] of [['B004',[{whole:'2',num:'3',den:'4'}]],['B005',[{whole:'1',num:'3',den:'6'},{num:'9',den:'6'}]],['S045',[{whole:'1',num:'2',den:'6'},{num:'8',den:'6'}]]]){const q=rows.find(r=>r.id===id);for(const x of valids)assert.equal(M.score(q,x).status,'correct');assert.equal(M.score(q,{num:'2'}).status,'incomplete');assert.equal(M.score(q,{num:'2',den:'0'}).status,'incorrect');}assert.equal(M.score(rows.find(r=>r.id==='B005'),{whole:'1',num:'1',den:'2'}).status,'incorrect')});
 test('independent storage and failed writes',()=>{const data=new Map();const d={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};M.persist(d,'a',s=>play(s,0));assert.equal(M.persist(d,'a',s=>s).next.bingo[0],1);assert.equal(M.persist(d,'b',s=>s).next.bingo[0],0);assert.throws(()=>M.persist({...d,setItem:()=>{}},'a',s=>play(s,0)),/save failed/);});
+test('all compound fraction expressions render as stacked fraction parts without LaTeX',()=>{
+ for(const q of rows)for(const value of [q.prompt,q.answer,q.hint]){
+  const parts=M.mathParts(value);
+  assert(!parts.some(p=>p.text?.includes('\\frac')||p.text?.includes('$')),q.id);
+  assert.equal(parts.filter(p=>'num' in p).length,(value.match(/\\frac/g)||[]).length,q.id);
+ }
+ assert.deepEqual(M.mathParts(rows.find(x=>x.id==='B005').prompt),[{whole:'2',num:'1',den:'6'},{text:'-'},{whole:'',num:'4',den:'6'}]);
+});

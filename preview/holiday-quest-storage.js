@@ -1,4 +1,4 @@
-import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=26c2f4159a41';
+import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=8c475e86fc9c';
 // Preview-only: never modify production's point wallet, rules or rankings.
 export const START=Date.parse('2026-12-24T00:00:00+09:00');
 export const now=()=>Date.now();
