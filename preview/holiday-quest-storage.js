@@ -1,4 +1,4 @@
-import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=b8325d22db68';
+import {END,active,completeLines,fresh,persist,validate} from './holiday-quest-core.js?v=51ba4bbd45c2';
 // Approved seasonal release. Keep existing per-environment local storage, wallet, rules and rankings separate.
 export const START=Date.parse('2026-12-24T00:00:00+09:00');
 export const now=()=>Date.now();

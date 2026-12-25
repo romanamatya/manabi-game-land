@@ -1,5 +1,5 @@
-import {challengeHint} from './world-flags-challenge-hints.js?v=b8325d22db68';
-import {GAME,BY_CODE,COUNTRIES,REGIONS,createDeck,grade,canonicalPrompt,hint,GOAL,practiceLevel,practiceQuestion} from './world-flags-model.js?v=b8325d22db68';
+import {challengeHint} from './world-flags-challenge-hints.js?v=51ba4bbd45c2';
+import {GAME,BY_CODE,COUNTRIES,REGIONS,createDeck,grade,canonicalPrompt,hint,GOAL,practiceLevel,practiceQuestion} from './world-flags-model.js?v=51ba4bbd45c2';
 globalThis.ManabiWorldFlagsQuestions={grade,canonicalPrompt};
 const $=id=>document.getElementById(id),storage=window.manabiStorage,economy=window.ManabiEconomy,settings=window.ManabiWorldFlagsPreview,catalog=window.ManabiProfileCatalog?.find(g=>g.id===GAME);
 const path=code=>'../assets/world-flags/'+code.toLowerCase()+'.svg';

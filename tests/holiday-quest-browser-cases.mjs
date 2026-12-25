@@ -130,3 +130,21 @@ test('home four rewards and plaza show egg until evolution; locked fox absent fr
  await expect(page.locator('#holidayQuestEntries a')).toHaveCount(2);
  await expect(page.locator('#holidayQuestEntries a[href*="mode=spirit"] img')).toHaveAttribute('src',/00_egg\.png$/);
 });
+
+test('Christmas home entrance keeps four reward icons, text and action separate at every width',async({page})=>{
+ await setup(page);
+ await page.goto(base+'index.html');
+ await expect(page.locator('#christmasEntry .xmas-entry-reward')).toHaveCount(4);
+ for(const width of [1194,1024,960,820,768,600,390]){
+  await page.setViewportSize({width,height:768});
+  const result=await page.locator('#christmasEntry').evaluate(entry=>{
+   const box=e=>e.getBoundingClientRect(),bounds=box(entry),inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+   const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+   const children=[...entry.children].filter(e=>e.getBoundingClientRect().width>0);
+   const rewards=[...entry.querySelectorAll('.xmas-entry-reward')];
+   const separate=items=>items.every((a,i)=>items.slice(i+1).every(b=>!overlaps(box(a),box(b))));
+   return {inside:children.every(e=>inside(box(e),bounds)),separate:separate(children),rewardSeparate:separate(rewards),labelsInside:rewards.every(e=>[...e.children].every(c=>inside(box(c),box(e)))),visible:rewards.every(e=>box(e).width>0&&box(e).height>0)};
+  });
+  expect(result,'viewport '+width).toEqual({inside:true,separate:true,rewardSeparate:true,labelsInside:true,visible:true});
+ }
+});
