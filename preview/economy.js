@@ -73,16 +73,16 @@ async function flush(){
    while(true){
     const item=firstQueued();if(!item)break;
     if(item.game==='metalHeat'&&!globalThis.ManabiMetalHeatQuestions){
-     const {questionFromPrompt}=await import('./metal-heat-model.js?v=b8325d22db68');
+     const {questionFromPrompt}=await import('./metal-heat-model.js?v=51ba4bbd45c2');
      globalThis.ManabiMetalHeatQuestions={answer:prompt=>questionFromPrompt(prompt).answer};
     }
-    if(item.game==='compassDirections'&&!globalThis.ManabiCompassDirectionsQuestions)globalThis.ManabiCompassDirectionsQuestions=await import('./compass-directions-model.js?v=b8325d22db68');
-    if(item.game==='worldFlags'&&!globalThis.ManabiWorldFlagsQuestions)globalThis.ManabiWorldFlagsQuestions=await import('./world-flags-model.js?v=b8325d22db68');
-    if(item.game==='modifierWords'&&!globalThis.ManabiModifierWordsQuestions)globalThis.ManabiModifierWordsQuestions=await import('./modifier-words-model.js?v=b8325d22db68');
-    if(item.game==='connectingWords'&&!globalThis.ManabiConnectingWordsQuestions)globalThis.ManabiConnectingWordsQuestions=await import('./connecting-words-model.js?v=b8325d22db68');
-    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=b8325d22db68');}
+    if(item.game==='compassDirections'&&!globalThis.ManabiCompassDirectionsQuestions)globalThis.ManabiCompassDirectionsQuestions=await import('./compass-directions-model.js?v=51ba4bbd45c2');
+    if(item.game==='worldFlags'&&!globalThis.ManabiWorldFlagsQuestions)globalThis.ManabiWorldFlagsQuestions=await import('./world-flags-model.js?v=51ba4bbd45c2');
+    if(item.game==='modifierWords'&&!globalThis.ManabiModifierWordsQuestions)globalThis.ManabiModifierWordsQuestions=await import('./modifier-words-model.js?v=51ba4bbd45c2');
+    if(item.game==='connectingWords'&&!globalThis.ManabiConnectingWordsQuestions)globalThis.ManabiConnectingWordsQuestions=await import('./connecting-words-model.js?v=51ba4bbd45c2');
+    if(['secondTermReviewLearn','secondTermReviewHard'].includes(item.game)&&!globalThis.ManabiSecondTermQuestions){globalThis.ManabiSecondTermQuestions=await import('./second-term-model.js?v=51ba4bbd45c2');}
     if(item.game==='changePatterns'&&item.prompt?.stage!==undefined&&!globalThis.ManabiChangePatternsQuestions){
-     const module=await import('./change-patterns-model.js?v=b8325d22db68');
+     const module=await import('./change-patterns-model.js?v=51ba4bbd45c2');
      globalThis.ManabiChangePatternsQuestions=module;
     }
     const policy=item.policy||await campaignPolicy(item.game,item.answeredAt||0);
