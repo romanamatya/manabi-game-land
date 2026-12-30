@@ -1,4 +1,4 @@
-import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=51ba4bbd45c2';
+import { subjects, geometryGames, gameProgress, collectionProgress, summarizePublished } from './title-progress-model.js?v=03cb62105dcb';
 
 const storage = window.manabiStorage;
 const catalog = window.ManabiProfileCatalog || [];
@@ -158,6 +158,8 @@ function renderCollection() {
     button.onclick = () => { subject = entry.id; selectedGame = ''; renderCollection(); };
     tabs.append(button);
   }
+  const selectedSummary=subject==='all'?result.overall:result.subjects.find(s=>s.id===subject);
+  let totals=document.getElementById('adventureTitleTotals'); if(totals&&selectedSummary)totals.textContent=selectedSummary.earned+' / '+selectedSummary.total+' 個';
   const games = result.games.filter(game => (subject === 'all' || game.subject === subject) && (game.status === 'published' || game.earned > 0));
   const chosen = games.find(game => game.id === selectedGame);
   host.replaceChildren();
@@ -174,7 +176,7 @@ function renderCollection() {
     const list = node('div', undefined, 'collection-overview-grid');
     for (const game of games) {
       const row = node('section', undefined, 'collection-overview-game');
-      row.dataset.collectionGame = game.id;
+      row.dataset.collectionGame = game.id; row.classList.toggle('adventure-complete', game.total>0&&game.earned===game.total);
       const heading = node('button', game.name, 'collection-overview-heading');
       heading.type='button'; heading.onclick=()=>{selectedGame=game.id;renderCollection()};
       const count = node('span', game.earned + '/' + game.total + ' 個', 'collection-overview-count');
@@ -214,7 +216,7 @@ function renderMathUnits() {
     card.querySelector('.math-unit-count').textContent = summary.games + 'ゲーム';
   }
 }
-function update() { decorateCards(); renderHome(); renderCollection(); renderMathUnits(); }
+function update() { decorateCards(); renderHome(); renderCollection(); renderMathUnits(); window.dispatchEvent(new Event('manabi-title-progress-change')); }
 function start() {
   if (!config.rankingsRetired) return;
   if(document.querySelector('#mathCards,[data-game-card]'))document.body.classList.add('title-collection-picker');

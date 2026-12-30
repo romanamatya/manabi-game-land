@@ -27,6 +27,7 @@ export function gameProgress(game, storage, subjectMap = {}) {
   for (const title of titles) if (title.earned) best = Math.max(best, title.at);
   const earned = titles.filter(title => title.earned).length;
   return { ...game, subject: game.subject || subjectMap[game.id], best, titles,
+    attempted:best>0||sources.some(source=>['attempts','totalAnswered','totalCorrect','played','correctCount','points'].some(key=>count(source[key])>0)),
     earned, total: titles.length, percent: titles.length ? Math.round(100 * earned / titles.length) : null };
 }
 export function summarizePublished(rows) {

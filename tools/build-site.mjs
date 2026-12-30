@@ -98,6 +98,11 @@ for (const rel of sourceFiles) {
       text = text.replace('</body>', '<section role="status" style="position:fixed;inset:0;background:white;z-index:2147483647;padding:3rem;font:20px system-ui"><h1>本番向け確認出力・未承認</h1><p>本番の認証・Rules・公開承認が未確認のため、全スクリプトを停止している。Firebaseへの通信とデータ保存は行わない。</p></section></body>');
     }
   }
+  // Isolated adventure redesign: root production files are not changed.
+  if (mode === 'preview' && rel.endsWith('.html') && (/^(index|math|math-calculation|math-geometry|math-fractions|math-change-patterns|math-second-term|japanese|social|science|language|titles|shop)\.html$/.test(rel) || rel.startsWith('games/'))) {
+    const prefix=rel.startsWith('games/')?'../':'';
+    text=text.replace('</head>',`<link rel="stylesheet" href="${prefix}adventure.css"><script type="module" src="${prefix}adventure-ui.js"></script></head>`);
+  }
   // A source/config digest invalidates caches consistently across both environments.
   const relativeModule = new RegExp(`([\"'])((?:\\.\\.?/)[^\"'\\s?]+\\.js)\\1`, 'g');
   text = text.replace(relativeModule, `$1$2?v=${buildId}$1`);
