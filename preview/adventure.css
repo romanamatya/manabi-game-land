@@ -122,3 +122,15 @@ body.adventure-quest .game-card[hidden],body.adventure-quest .game-card.adventur
 .adventure-event #christmasEntry.holiday-four-rewards .xmas-entry-reward>span:not(.reward-portrait){white-space:normal!important;overflow-wrap:anywhere}
 .adventure-event #christmasEntry.holiday-four-rewards .xmas-link{grid-area:action;min-height:22px!important}
 @media(max-width:760px){.adventure-home .subject-card{width:clamp(92px,min(22vw,29vh),176px)!important}}
+/* Keep the original hidden-card policy stronger than the decorative grid rules. */
+body.adventure-map-page main .adventure-map-source,
+body.adventure-map-page main .game-card.adventure-map-source,
+body.adventure-quest main .game-card[hidden],
+body.adventure-quest main .game-card[data-game-availability="hidden"],
+body.adventure-quest main .game-card.adventure-unit-hidden{display:none!important}
+body.adventure-map-page main,body.adventure-quest main{width:100%!important;min-width:0!important;box-sizing:border-box}
+.adventure-map,.adventure-map-scroll{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.adventure-home .home-top{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+.adventure-home-stage{height:clamp(285px,calc(100dvh - 170px),650px)}
+.adventure-home .home-top .santa-secret.home-secret{position:fixed;left:auto;right:16px;top:8px;z-index:50}
+@media(max-height:650px){.adventure-home-stage{height:clamp(270px,calc(100dvh - 160px),490px)}.adventure-home-links a{min-height:44px;padding:4px 10px}.adventure-home-links img{height:32px;width:32px}.adventure-home .subject-card{width:clamp(90px,min(19vw,27vh),176px)!important}}

@@ -35,7 +35,7 @@ function render(){
  $('balances').replaceChildren(...Object.entries(labels).map(([id,name])=>{const card=el('div',undefined,'balance');card.append(el('span',name),el('strong',w.balances[id]+' pt'));return card}));
  const legacy=economy.legacyTotals();$('legacyNote').textContent=!window.MANABI_ENV?.preview&&(legacy.math||legacy.social||legacy.english)?'旧ポイントは保持中：算数 '+legacy.math+'pt・社会 '+legacy.social+'pt・英語 '+legacy.english+'pt。移行確認後に所持ポイントへ追加する。':'';
  $('products').replaceChildren();
- for(const item of model.icons.filter(i=>!i.game&&(!i.achievement||economy.productEligible(i.id))&&(!i.seasonal||w.owned.includes(i.id)||(i.price>0&&window.ManabiChristmas?.shopOpen()))).sort((a,b)=>Number(!!b.achievement)-Number(!!a.achievement))){
+ for(const item of model.icons.filter(i=>!i.game&&(!i.newyearReward||w.owned.includes(i.id)||window.ManabiNewYear?.eligible(i.newyearReward))&&(!i.achievement||economy.productEligible(i.id))&&(!i.seasonal||w.owned.includes(i.id)||(i.price>0&&window.ManabiChristmas?.shopOpen()))).sort((a,b)=>Number(!!b.achievement)-Number(!!a.achievement))){
   const free=core.freeIcons.includes(item.id),owned=free||w.owned.includes(item.id),active=profile.icon===item.id;
   const description=active?'選択中':owned?(free?'無料・獲得済み':'購入済み'):item.achievement?'算数 '+item.price+'pt':item.price+'pt';
   tile($('products'),item,size=>identity.avatar(item.id,'plain',size),description,owned?{label:active?'選択中':'装備',disabled:active,run:()=>economy.equip(item.id)}:{label:'購入',purchase:true,disabled:!!item.achievement&&w.balances.math<item.price},{active});

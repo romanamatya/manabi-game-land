@@ -82,6 +82,7 @@ for (const rel of sourceFiles) {
     if (!text.includes('src="environment.js') && !text.includes('src="../environment.js')) {
       text = text.replace('<head>', `<head><script src="${rel.startsWith('games/') ? '../' : ''}environment.js"></script>`);
     }
+    if(mode==='preview')text=text.replace(/(<script[^>]+src="((?:\.\.\/)?)economy-core\.js[^"]*"><\/script>)/, '<script src="$2newyear-core.js"></script>$1');
     text = text.replace(/(<script[^>]+src="(?:\.\.\/)?economy-core\.js[^\"]*"><\/script>)/, `$1<script src="${rel.startsWith('games/') ? '../' : ''}storage-adapters.js"></script>`);
     if (mode === 'production' && rel === 'index.html') text = text.replace(/<a class="mq-admin-login"[^>]*>[\s\S]*?<\/a>/g, '');
     if (mode === 'production') {
@@ -103,6 +104,7 @@ for (const rel of sourceFiles) {
     const prefix=rel.startsWith('games/')?'../':'';
     text=text.replace('</head>',`<link rel="stylesheet" href="${prefix}adventure.css"><script type="module" src="${prefix}adventure-ui.js"></script></head>`);
   }
+  if(mode==='preview'&&rel==='index.html')text=text.replace('</head>','<link rel="stylesheet" href="newyear-home.css"><script type="module" src="newyear-entry.js"></script></head>');
   // A source/config digest invalidates caches consistently across both environments.
   const relativeModule = new RegExp(`([\"'])((?:\\.\\.?/)[^\"'\\s?]+\\.js)\\1`, 'g');
   text = text.replace(relativeModule, `$1$2?v=${buildId}$1`);
