@@ -1,0 +1,35 @@
+name: New Year 2027 preview
+on:
+  pull_request:
+    paths: ['shared-src/site/newyear*','shared-src/site/assets/newyear2027/**','tests/newyear*','tools/build-site.mjs']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build:preview
+      - run: node --test tests/newyear-2027.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/manabi-playwright" --no-audit --no-fund @playwright/test@1.56.1
+          ln -s "$RUNNER_TEMP/manabi-playwright/node_modules" node_modules
+      - if: matrix.browser == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - env:
+          MGL_CHROME_CHANNEL: ${{ matrix.browser == 'chromium' && 'chrome' || '' }}
+        run: |
+          node tools/suichoku-smoke-server.mjs >/tmp/newyear-http.log 2>&1 &
+          npx playwright test tests/newyear-2027.spec.mjs --browser ${{ matrix.browser }} --workers=1 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newyear-${{ matrix.browser }}
+          path: test-results/

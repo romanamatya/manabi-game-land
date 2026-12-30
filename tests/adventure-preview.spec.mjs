@@ -29,3 +29,10 @@ test('treasury and shop retain actual controls and assets',async({page},info)=>{
  await page.goto(base+'titles.html?subject=math');await expect(page.locator('.adventure-treasury .collection-overview-game').first()).toBeVisible();await page.locator('.collection-art-button').first().tap();await expect(page.locator('#collectionTitleDetail')).toBeVisible();await page.locator('#collectionTitleDetail button').tap();await page.screenshot({path:info.outputPath('treasury.png')});
  await page.goto(base+'shop.html');await expect(page.locator('.adventure-shop-tabs button')).toHaveCount(5);await expect(page.locator('#products .product').first()).toBeVisible();await page.locator('#products .product-art').first().tap();await expect(page.locator('#shopDetail')).toBeVisible();await page.locator('#shopDetail .shop-detail-close').tap();await page.screenshot({path:info.outputPath('shop.png')});
 });
+
+for(const size of [{width:960,height:540},{width:1194,height:834}])test('map is contained and original game grid stays hidden '+size.width,async({page})=>{
+ await page.setViewportSize(size);
+ await page.goto(base+'math.html');await expect(page.locator('.adventure-map')).toBeVisible();
+ await expect(page.locator('#mathCards')).toBeHidden();
+ for(const route of ['japanese.html','social.html','language.html']){await page.goto(base+route);await expect(page.locator('.adventure-map')).toBeVisible();await expect(page.locator('.game-grid')).toBeHidden(); expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width+1);}
+});
