@@ -37,7 +37,7 @@ export function createPreviewChallengeRanking(F, db, uid, game) {
 export async function openChallengeRanking(game, config = window.MANABI_BACKEND_CONFIG, env = window.MANABI_ENV) {
   if (!challengeRankingEnabled(game, config, env)) throw Error('challenge-ranking-disabled');
   if (!env.preview) {
-    const { challengeRankingClient } = await import('./ranking-sync-api.js?v=c3ccd9b433f6');
+    const { challengeRankingClient } = await import('./ranking-sync-api.js?v=7515a329944c');
     const api = await challengeRankingClient();
     return {
       rows: () => api.rankings(game),

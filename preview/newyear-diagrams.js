@@ -1,4 +1,4 @@
-import {prefectures} from './newyear-map.js?v=c3ccd9b433f6';
+import {prefectures} from './newyear-map.js?v=7515a329944c';
 const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
 function canvas(host,label,draw,w=420,h=185){const c=el('canvas','ny-diagram');c.width=w*2;c.height=h*2;c.style.aspectRatio=w+'/'+h;c.setAttribute('role','img');c.setAttribute('aria-label',label);host.append(c);const x=c.getContext('2d');x.scale(2,2);x.lineWidth=2;x.lineJoin='round';x.lineCap='round';x.strokeStyle='#274c65';x.fillStyle='#274c65';x.font='bold 15px system-ui';draw(x);return c}
 const line=(x,pts,color='#274c65',width=2)=>{x.beginPath();x.strokeStyle=color;x.lineWidth=width;pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()};

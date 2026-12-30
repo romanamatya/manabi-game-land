@@ -6,5 +6,6 @@
  const previewEnd=Date.parse('2026-12-31T00:00:00+09:00');
  const active=(at=Date.now())=>at<previewEnd&&core.active(at)&&settings().event;
  const shopOpen=()=>active()&&settings().shop;
- window.ManabiChristmas=Object.freeze({settings,active,shopOpen,record:(w,subject,id,at)=>active(at)?core.record(w,subject,id,at,settings()):w,saveReviewSettings(p){storage()?.setItem(settingsKey,JSON.stringify({...settings(),...p}));window.dispatchEvent(new Event('manabi-christmas-change'))}});
+ const decorate=(at=Date.now())=>at<previewEnd&&core.active(at)&&settings().decor;
+ window.ManabiChristmas=Object.freeze({settings,active,shopOpen,decorate,record:(w,subject,id,at)=>active(at)?core.record(w,subject,id,at,settings()):w,saveReviewSettings(p){storage()?.setItem(settingsKey,JSON.stringify({...settings(),...p}));window.dispatchEvent(new Event('manabi-christmas-change'))}});
 })();

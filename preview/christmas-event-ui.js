@@ -7,7 +7,7 @@
  const names=['国語','算数','社会','理科','英語'],routes=['japanese','math','social','science','language'];
  let sampleStage=null,entry,lastKey='';
  function render(){
-  const cfg=event.settings(),now=event.active(),decor=c.active()&&cfg.decor;
+  const cfg=event.settings(),now=event.active(),decor=event.decorate?event.decorate():c.active()&&cfg.decor;
   document.documentElement.classList.toggle('xmas',decor);
   const s=state(),total=s.total,goal=cfg.goal||100,stage=c.stage(total,goal);const key=JSON.stringify([cfg,now,decor,s.counts,total,sampleStage,wallet().owned]);if(key===lastKey)return;lastKey=key;
   if(document.body.classList.contains('mq-home')){

@@ -178,3 +178,7 @@ body.adventure-home .subject-card.adventure-travel{animation:adventure-island-tr
 @media(prefers-reduced-motion:reduce){body.adventure-home .subject-card.adventure-travel{animation:none}}
 html:has(body.adventure-map-page){overflow-x:hidden}
 body.adventure-map-page{max-width:100vw!important;overflow-x:clip!important}
+/* Override the legacy home navigation's display:contents and zero height. */
+body.adventure-home main>nav.adventure-home-links{display:flex!important;height:auto!important;min-height:44px!important;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;padding:3px 0 0!important}
+body.adventure-home main>nav.adventure-home-links>a{flex:0 1 300px;width:min(44%,300px)!important;max-width:44%;margin:0!important;white-space:nowrap}
+body.adventure-home>[aria-label="本番と記録を分離した確認用サイト"]{top:8px!important;bottom:auto!important;left:auto!important;right:8px!important}

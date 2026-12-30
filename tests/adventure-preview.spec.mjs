@@ -43,8 +43,10 @@ for(const size of [{width:960,height:540},{width:1024,height:768},{width:1194,he
  await page.goto(base+'index.html');
  await expect(page.locator('#newyearEntry')).toBeVisible();
  await expect(page.locator('#christmasEntry')).toBeHidden();
+ await expect(page.locator('html')).not.toHaveClass(/\bxmas\b/);
  const boxes=await page.locator('.subject-card,#newyearEntry,.adventure-home-links a').evaluateAll(elements=>elements.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
  expect(boxes).toHaveLength(8);
+ expect(Math.abs(boxes[6].top-boxes[7].top)).toBeLessThanOrEqual(2);
  for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.top).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(size.width+1);expect(b.bottom).toBeLessThanOrEqual(size.height+1)}
  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const a=boxes[i],b=boxes[j];expect(Math.min(a.right,b.right)-Math.max(a.left,b.left)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<=1).toBeTruthy()}
  expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThanOrEqual(size.height+1);
