@@ -149,13 +149,13 @@ body.adventure-home{
 }
 body.adventure-home .home-top{width:100%;flex:0 0 clamp(65px,10dvh,86px);height:clamp(65px,10dvh,86px)!important;margin:0 auto!important}
 body.adventure-home main{box-sizing:border-box;display:flex!important;flex-direction:column;min-height:0!important;width:100%;margin:0 auto!important;padding:0 12px 8px!important;gap:4px}
-.adventure-home .adventure-home-stage{container-type:size;position:relative;flex:1 1 auto;min-height:0; height:clamp(340px,70dvh,650px);--island-size:min(19cqw,29cqh,184px)}
+.adventure-home .adventure-home-stage{container-type:size;position:relative;flex:1 1 auto;min-height:0; height:clamp(340px,70dvh,650px);--island-size:min(18cqw,27cqh,176px)}
 .adventure-home .subject-grid{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 body.adventure-home .subject-card{position:absolute!important;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--island-size)!important;max-width:none!important;margin:0!important;align-self:auto!important}
 .adventure-home .subject-card[data-adventure-subject=japanese]{--x:50%;--y:17%}
 .adventure-home .subject-card[data-adventure-subject=math]{--x:77%;--y:38%}
-.adventure-home .subject-card[data-adventure-subject=social]{--x:67%;--y:81%}
-.adventure-home .subject-card[data-adventure-subject=science]{--x:33%;--y:81%}
+.adventure-home .subject-card[data-adventure-subject=social]{--x:70%;--y:81%}
+.adventure-home .subject-card[data-adventure-subject=science]{--x:30%;--y:81%}
 .adventure-home .subject-card[data-adventure-subject=english]{--x:23%;--y:38%}
 body.adventure-home .subject-card .adventure-island{border-width:4px;box-shadow:0 5px 16px #286b9750}
 body.adventure-home .subject-card strong{box-sizing:border-box;position:relative;width:93%;font-size:clamp(12px,3.2cqh,22px)!important;line-height:1.1;padding:4px 2px;margin-top:-17px!important;border-width:2px;white-space:nowrap}

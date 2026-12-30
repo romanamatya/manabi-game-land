@@ -1,5 +1,5 @@
-import {subjects,unitsFor,unitProgress,subjectProgress,mapPosition} from './adventure-model.js?v=b7f8cb572914';
-import {gameProgress} from './title-progress-model.js?v=b7f8cb572914';
+import {subjects,unitsFor,unitProgress,subjectProgress,mapPosition} from './adventure-model.js?v=356cc1362cdd';
+import {gameProgress} from './title-progress-model.js?v=356cc1362cdd';
 const w=window,d=document,storage=w.manabiStorage;
 const file=location.pathname.split('/').pop()||'index.html',params=new URL(location.href).searchParams;
 const node=(tag,cls,text)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};

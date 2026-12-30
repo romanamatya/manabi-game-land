@@ -1,4 +1,4 @@
-import {GAME,GOAL,DIRECTIONS,VECTORS,CARDINAL,ALL,PLACES,createDeck,grade,canonicalPrompt,hint} from './compass-directions-model.js?v=b7f8cb572914';
+import {GAME,GOAL,DIRECTIONS,VECTORS,CARDINAL,ALL,PLACES,createDeck,grade,canonicalPrompt,hint} from './compass-directions-model.js?v=356cc1362cdd';
 window.ManabiCompassDirectionsQuestions={grade,canonicalPrompt};
 const $=id=>document.getElementById(id),storage=window.manabiStorage,economy=window.ManabiEconomy,settings=window.ManabiCompassDirectionsPreview,catalog=window.ManabiProfileCatalog?.find(g=>g.id===GAME);
 if(settings&&catalog&&economy){
