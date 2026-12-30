@@ -1,4 +1,4 @@
-import { gameProgress } from './title-progress-model.js?v=7515a329944c';
+import { gameProgress } from './title-progress-model.js?v=b7f8cb572914';
 
 export function startFractionGame(GAME, createDeck, { celebrate = false, responseInput, requirePublished = false, renderFigure, renderChoice, onAnswer } = {}) {
 const $ = id => document.getElementById(id);
