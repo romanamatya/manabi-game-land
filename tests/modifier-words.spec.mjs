@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {BANK} from '../shared-src/site/modifier-words-model.js';
 const production=process.env.MGL_MODIFIER_WORDS_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),game='modifierWords',scope=production?'':'manabi_public_preview:';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
-async function setup(page){await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(scope=>{localStorage.setItem(scope+'mgl_nickname','確認用');Math.random=()=>0.35},scope);}
+async function setup(page){await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(scope=>{localStorage.setItem(scope+'mgl_nickname','確認用');Math.random=()=>0.35},scope);}
 async function current(page){const words=await page.locator('#sentence .bunsetsu').allTextContents();const q=BANK.find(q=>q.text===words.join('　'));expect(q,words.join('　')).toBeTruthy();return q}
 async function answer(page,correct=true){await expect(page.locator('#choices button').first()).toBeEnabled();const q=await current(page);const choice=correct?page.locator('[data-choice="'+q.answer+'"]'):page.locator('[data-choice]').filter({hasNotText:q.answer}).first();await choice.tap();await choice.evaluate(e=>e.click());return q}
 test('hidden default, review, all 4 patterns, three hints, stable controls, correct points',async({page},info)=>{

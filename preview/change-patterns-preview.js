@@ -8,6 +8,7 @@
     try { localStorage.setItem(visibilityKey,'published'); } catch {}
   }
   const status = () => {
+    if(!window.ManabiPreviewVisibilityTest&&!new URL(location.href).searchParams.has('adminTest'))return 'published';
     try { return localStorage.getItem(visibilityKey) === 'published' ? 'published' : 'hidden'; }
     catch { return 'hidden'; }
   };

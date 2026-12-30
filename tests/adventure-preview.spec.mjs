@@ -3,10 +3,10 @@ import {mockPublicVisibility} from './fixtures/public-visibility-browser.mjs';
 const base='http://127.0.0.1:4173/preview/';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 if(process.env.MGL_CHROME_CHANNEL)test.use({channel:process.env.MGL_CHROME_CHANNEL});
-test.beforeEach(async({page})=>{
+test.beforeEach(async({page},info)=>{
  await page.clock.setFixedTime(new Date('2026-12-30T09:00:00+09:00'));
  await page.route('https://**/*',r=>r.abort());
- await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',fractionTransformInput:'published',fractionCompare:'published',fractionCalculationInput:'published',metalHeat:'published',connectingWords:'published',modifierWords:'published',worldFlags:'published',compassDirections:'published',changePatterns:'published',secondTermReviewLearn:'published',secondTermReviewHard:'published'});
+ if(!info.title.startsWith('public preview exposes'))await mockPublicVisibility(page,{verticalParallel:'published',fractionBasics:'published',fractionTransform:'published',fractionTransformInput:'published',fractionCompare:'published',fractionCalculationInput:'published',metalHeat:'published',connectingWords:'published',modifierWords:'published',worldFlags:'published',compassDirections:'published',changePatterns:'published',secondTermReviewLearn:'published',secondTermReviewHard:'published'});
  await page.addInitScript(()=>{localStorage.setItem('manabi_public_preview:mgl_nickname','確認児童');localStorage.setItem('manabi_public_preview:localPlayerId','adventure-test');localStorage.setItem('manabi_public_preview:mgl_keisan','{"best":20}');localStorage.setItem('manabi_public_preview:mgl_points','200')})
 });
 test('home islands, profile book, current event and normal game routes',async({page},info)=>{
@@ -35,4 +35,32 @@ for(const size of [{width:960,height:540},{width:1194,height:834}])test('map is 
  await page.goto(base+'math.html');await expect(page.locator('.adventure-map')).toBeVisible();
  await expect(page.locator('#mathCards')).toBeHidden();
  for(const route of ['japanese.html','social.html','language.html']){await page.goto(base+route);await expect(page.locator('.adventure-map')).toBeVisible();await expect(page.locator('.game-grid')).toBeHidden(); expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width+1);}
+});
+
+for(const size of [{width:960,height:540},{width:1024,height:768},{width:1194,height:834}])test('five islands and circular New Year portal fit without scrolling '+size.width,async({page},info)=>{
+ await page.setViewportSize(size);
+ await page.clock.setFixedTime(new Date('2026-12-31T09:00:00+09:00'));
+ await page.goto(base+'index.html');
+ await expect(page.locator('#newyearEntry')).toBeVisible();
+ await expect(page.locator('#christmasEntry')).toBeHidden();
+ await expect(page.locator('html')).not.toHaveClass(/\bxmas\b/);
+ const boxes=await page.locator('.subject-card,#newyearEntry,.adventure-home-links a').evaluateAll(elements=>elements.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
+ expect(boxes).toHaveLength(8);
+ expect(Math.abs(boxes[6].top-boxes[7].top)).toBeLessThanOrEqual(2);
+ for(const b of boxes){expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.top).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(size.width+1);expect(b.bottom).toBeLessThanOrEqual(size.height+1)}
+ for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const a=boxes[i],b=boxes[j];expect(Math.min(a.right,b.right)-Math.max(a.left,b.left)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<=1).toBeTruthy()}
+ expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBeLessThanOrEqual(size.height+1);
+ await page.screenshot({path:info.outputPath('ring-'+size.width+'.png')});
+});
+test('public preview exposes the registered production catalog without Firebase',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-31T09:00:00+09:00'));
+ const ids=[];
+ for(const route of ['math-calculation.html','math-geometry.html','math-fractions.html','math-change-patterns.html','math-second-term.html','japanese.html?unit=idioms','japanese.html?unit=connect','japanese.html?unit=modifier','social.html?unit=prefectures','social.html?unit=flags','social.html?unit=directions','science.html?unit=heat','language.html?unit=alphabet']){
+  await page.goto(base+route);
+  await expect(page.locator('.game-card:visible').first(),route).toBeVisible();
+  await expect(page.locator('.game-card:visible button[data-game-play]:disabled'),route).toHaveCount(0);
+  ids.push(...await page.locator('.game-card:visible[data-game-availability="published"]').evaluateAll(cards=>cards.map(c=>c.dataset.gameCard)));
+ }
+ expect(new Set(ids).size).toBe(31);
+ for(const id of ['connectingWords','modifierWords','worldFlags','compassDirections','changePatterns','secondTermReviewLearn','secondTermReviewHard']){await page.goto(base+'games/'+id+'.html');await expect(page.locator('#playing'),id).toBeVisible();}
 });

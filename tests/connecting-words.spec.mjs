@@ -3,7 +3,7 @@ import {BANK} from '../shared-src/site/connecting-words-model.js';
 const production=process.env.MGL_CONNECTING_WORDS_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),game='connectingWords',scope=production?'':'manabi_public_preview:';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page){
- await page.clock.install();await page.route('https://**/*',r=>r.abort());
+ await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});await page.clock.install();await page.route('https://**/*',r=>r.abort());
  await page.addInitScript(scope=>{localStorage.setItem(scope+'mgl_nickname','確認用');Math.random=()=>0.35},scope);
 }
 async function current(page){const text=await page.locator('#sentence').textContent();const q=BANK.find(q=>q.text===text);expect(q,text).toBeTruthy();return q;}

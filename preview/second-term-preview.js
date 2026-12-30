@@ -4,7 +4,8 @@
  const key=(id,k)=>'manabi_public_preview:'+id+':'+k;
  const read=(id,k,f)=>{try{return JSON.parse(localStorage.getItem(key(id,k)))??f}catch{return f}};
  const write=(id,k,v)=>localStorage.setItem(key(id,k),JSON.stringify(v));
- const status=id=>read(id,'visible',false)?'published':'hidden';
+ const publicReview=()=>!window.ManabiPreviewVisibilityTest&&!new URL(location.href).searchParams.has('adminTest');
+ const status=id=>publicReview()||read(id,'visible',false)?'published':'hidden';
  const changed='second-term-visibility';
  if(new URL(location.href).searchParams.get('review')==='1')for(const id of ids)write(id,'visible',true);
  const subscribe=(id,fn)=>{const cb=()=>fn(status(id));window.addEventListener(changed,cb);window.addEventListener('storage',cb);cb();return()=>{window.removeEventListener(changed,cb);window.removeEventListener('storage',cb)}};

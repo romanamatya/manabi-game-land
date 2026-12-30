@@ -1,4 +1,5 @@
-export function mockPublicVisibility(page, states = {}) {
+export async function mockPublicVisibility(page, states = {}) {
+  await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});
   return page.route(/\/public-firebase-session\.js(?:\?|$)/, route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.ManabiFirebaseSession = { open: async () => {

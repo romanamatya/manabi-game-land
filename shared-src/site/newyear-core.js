@@ -6,7 +6,9 @@ const GATES=[5,10,15,20,25],CHESTS=[3,13,23],FORTUNES=[7,17,27];
 const PRODUCTS=[{id:'newyear2027-fuku-sheep',name:'福ひつじ',kind:'icon',image:'assets/newyear2027/fuku-sheep.webp',price:500,subject:null,newyearReward:'fuku'},{id:'newyear2027-golden-sheep',name:'黄金の羊武者',kind:'icon',image:'assets/newyear2027/golden-sheep.webp',price:500,subject:null,newyearReward:'sugoroku'}];
 const active=(t=Date.now())=>t>=START&&t<END;
 const enabled=()=>root.MANABI_ENV?.preview===true;
-const available=()=>enabled()&&active();
+// The confirmation site opens one day early; the production schedule stays unchanged.
+const PREVIEW_START=Date.parse('2026-12-31T00:00:00+09:00');
+const available=(t=Date.now())=>enabled()&&t>=PREVIEW_START&&t<END;
 const fresh=()=>({version:1,fuku:0,sugoroku:{pos:0,roll:0,pending:false,gates:[],chests:[],fortunes:{},done:false},celebrated:[]});
 const clone=s=>JSON.parse(JSON.stringify(s));
 function valid(s){if(!s||s.version!==1||!Number.isInteger(s.fuku)||s.fuku<0||s.fuku>70||!Array.isArray(s.celebrated)||new Set(s.celebrated).size!==s.celebrated.length||s.celebrated.some(x=>!['fuku','sugoroku'].includes(x)))return false;const b=s.sugoroku;

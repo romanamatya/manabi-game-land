@@ -134,3 +134,51 @@ body.adventure-map-page main,body.adventure-quest main{width:100%!important;min-
 .adventure-home-stage{height:clamp(285px,calc(100dvh - 170px),650px)}
 .adventure-home .home-top .santa-secret.home-secret{position:fixed;left:auto;right:16px;top:8px;z-index:50}
 @media(max-height:650px){.adventure-home-stage{height:clamp(270px,calc(100dvh - 160px),490px)}.adventure-home-links a{min-height:44px;padding:4px 10px}.adventure-home-links img{height:32px;width:32px}.adventure-home .subject-card{width:clamp(90px,min(19vw,27vh),176px)!important}}
+
+/* Compact, circular home layout: five islands around the event portal. */
+body.adventure-home{
+ background:
+ radial-gradient(ellipse at 10% 86%,#fff 0 6%,#f8fdff 7% 10%,transparent 11%),
+ radial-gradient(ellipse at 2% 100%,#e9f6ff 0 17%,transparent 18%),
+ radial-gradient(ellipse at 93% 85%,#fff 0 6%,#f7fcff 7% 10%,transparent 11%),
+ radial-gradient(ellipse at 102% 98%,#eaf7ff 0 17%,transparent 18%),
+ radial-gradient(ellipse at 10% 20%,#ffffff96 0 4%,transparent 5%),
+ radial-gradient(ellipse at 92% 24%,#ffffffa8 0 5%,transparent 6%),
+ linear-gradient(175deg,#73b8e6 0%,#b5dff4 49%,#f0f9f7 85%,#f9efd9 100%)!important;
+ box-sizing:border-box; min-height:100dvh!important;
+}
+body.adventure-home .home-top{width:100%;flex:0 0 clamp(65px,10dvh,86px);height:clamp(65px,10dvh,86px)!important;margin:0 auto!important}
+body.adventure-home main{box-sizing:border-box;display:flex!important;flex-direction:column;min-height:0!important;width:100%;margin:0 auto!important;padding:0 12px 8px!important;gap:4px}
+.adventure-home .adventure-home-stage{container-type:size;position:relative;flex:1 1 auto;min-height:0; height:clamp(340px,70dvh,650px);--island-size:min(19cqw,29cqh,184px)}
+.adventure-home .subject-grid{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+body.adventure-home .subject-card{position:absolute!important;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--island-size)!important;max-width:none!important;margin:0!important;align-self:auto!important}
+.adventure-home .subject-card[data-adventure-subject=japanese]{--x:50%;--y:17%}
+.adventure-home .subject-card[data-adventure-subject=math]{--x:77%;--y:38%}
+.adventure-home .subject-card[data-adventure-subject=social]{--x:67%;--y:81%}
+.adventure-home .subject-card[data-adventure-subject=science]{--x:33%;--y:81%}
+.adventure-home .subject-card[data-adventure-subject=english]{--x:23%;--y:38%}
+body.adventure-home .subject-card .adventure-island{border-width:4px;box-shadow:0 5px 16px #286b9750}
+body.adventure-home .subject-card strong{box-sizing:border-box;position:relative;width:93%;font-size:clamp(12px,3.2cqh,22px)!important;line-height:1.1;padding:4px 2px;margin-top:-17px!important;border-width:2px;white-space:nowrap}
+.adventure-home .adventure-event{left:50%;top:52%;width:var(--island-size);transform:translate(-50%,-50%);z-index:2}
+.adventure-home .adventure-home-links{flex:none;gap:12px;margin:0!important;padding:3px 0 0}
+.adventure-home .adventure-home-links a{min-height:44px;min-width:0;padding:4px 12px;font-size:clamp(13px,2vw,20px)}
+.adventure-home .adventure-home-links img{width:32px;height:32px}
+body.adventure-home .subject-card.adventure-travel{animation:adventure-island-travel .3s ease both}
+@keyframes adventure-island-travel{to{opacity:.2;transform:translate(-50%,-50%) scale(1.08)}}
+@media (orientation:landscape) and (min-width:640px){
+ body.adventure-home{height:100dvh!important;display:flex!important;flex-direction:column;overflow:hidden!important}
+ body.adventure-home main{flex:1 1 auto;height:0!important;max-height:none!important;overflow:visible!important}
+ .adventure-home .adventure-home-stage{height:auto!important}
+}
+@media(orientation:portrait){
+ .adventure-home .adventure-home-stage{flex:none;--island-size:min(25cqw,29cqh,184px)}
+ .adventure-home .subject-card[data-adventure-subject=math]{--x:81%}
+ .adventure-home .subject-card[data-adventure-subject=english]{--x:19%}
+}
+@media(prefers-reduced-motion:reduce){body.adventure-home .subject-card.adventure-travel{animation:none}}
+html:has(body.adventure-map-page){overflow-x:hidden}
+body.adventure-map-page{max-width:100vw!important;overflow-x:clip!important}
+/* Override the legacy home navigation's display:contents and zero height. */
+body.adventure-home main>nav.adventure-home-links{display:flex!important;height:auto!important;min-height:44px!important;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;padding:3px 0 0!important}
+body.adventure-home main>nav.adventure-home-links>a{flex:0 1 300px;width:min(44%,300px)!important;max-width:44%;margin:0!important;white-space:nowrap}
+body.adventure-home>[aria-label="本番と記録を分離した確認用サイト"]{top:8px!important;bottom:auto!important;left:auto!important;right:8px!important}
