@@ -62,11 +62,11 @@ function openPurchase(item){
  for(const [id,name] of Object.entries(labels)){
   if(item.achievement&&id!=='math')continue;
   const balance=w.balances[id]||0,can=valid.includes(id)&&balance>=item.price;
-  const button=el('button',undefined,'subject-option');button.type='button';button.disabled=!can;button.setAttribute('aria-pressed','false');
+  const button=el('button',undefined,'subject-option');button.type='button';button.dataset.subject=id;button.disabled=!can;button.setAttribute('aria-pressed','false');
   button.append(el('strong',name),el('span',balance+'pt'),el('small',!valid.includes(id)?'準備中':can?'選べる':'不足'));
   button.onclick=()=>{if(busy)return;selectedSubject=id;chooser.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));updatePurchase()};chooser.append(button);
  }
- $('purchaseSummary').textContent=item.name+'：'+item.price+'pt';$('confirmPurchase').disabled=true;$('purchaseAfter').textContent='ポイントを選んでください。';$('purchaseDialog').showModal();
+ $('purchaseSummary').textContent=item.name+'：'+item.price+'pt';$('confirmPurchase').disabled=true;$('purchaseAfter').textContent='ポイントを選んでください。';$('purchaseDialog').showModal();if(window.MANABI_ENV?.preview&&window.ManabiAdventureShopSubject){const match=[...chooser.querySelectorAll('button')].find(b=>b.dataset.subject===window.ManabiAdventureShopSubject&&!b.disabled);match?.click();}
 }
 function updatePurchase(){
  const w=economy.snapshot(),left=selectedSubject?w.balances[selectedSubject]-selected.price:null;

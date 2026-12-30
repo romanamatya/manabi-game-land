@@ -1,0 +1,124 @@
+/* Presentation only: applies to the isolated preview, not the existing production UI. */
+:root{--adv-blue:#124484;--adv-gold:#e5b75b;--adv-dark:#291a10;--adv-paper:#ffefd0}
+.adventure-button,.adventure-banner,.adventure-sign{color:#fff!important;background:linear-gradient(#226cc2,#0e3478 62%,#122450)!important;border:2px solid #f4d178!important;box-shadow:inset 0 0 0 1px #91621c,0 3px 0 #63401c,0 5px 10px #0003;border-radius:14px;text-decoration:none;font-weight:850;text-shadow:0 2px 1px #15244b;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px 15px;line-height:1.2}
+.adventure-banner{font-size:clamp(22px,3.1vw,38px);margin:0;min-height:52px;padding:8px 24px}
+.adventure-header{display:grid!important;grid-template-columns:minmax(90px,1fr) minmax(180px,3fr) minmax(90px,1fr);position:relative;width:100%;height:auto!important;align-items:center;gap:12px;padding:9px 0 12px!important;z-index:2}
+.adventure-header>a{justify-self:start}.adventure-header>a:last-child{justify-self:end}.adventure-header h1{margin:0!important}
+.adventure-old-header,.adventure-map-source,.adventure-unit-hidden,.adventure-visually-hidden{display:none!important}
+.adventure-home{background:radial-gradient(ellipse at 10% 24%,#ffffffcb 0 4%,transparent 5%),radial-gradient(ellipse at 86% 62%,#fff9 0 8%,transparent 9%),radial-gradient(ellipse at 16% 90%,white 0 7%,transparent 8%),linear-gradient(165deg,#27a7e7,#a6effe 60%,#81bbeb)!important;min-height:100dvh;overflow-y:auto!important}
+.adventure-home .home-top{max-width:1200px;margin:auto;position:relative;height:clamp(74px,10vh,100px)}
+.adventure-home .home-top .mqlink{width:min(48vw,440px)!important;height:clamp(65px,10vh,98px)!important;position:absolute!important;left:50%!important;right:auto!important;top:0!important;transform:translateX(-50%);margin:0!important}
+.adventure-home .home-top .player-panel{left:12px!important;top:9px!important;position:absolute!important;width:auto!important;max-width:32vw}
+.adventure-home .home-top #accountMenu summary{display:flex;align-items:center;gap:8px;width:auto!important;height:auto!important;min-height:58px;color:#18375e;font-size:16px;max-width:30vw}
+.adventure-account-name{background:#fff4d6;border:2px solid #c9983a;padding:5px 10px;border-radius:10px;max-width:18vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adventure-home main{padding:0 14px 12px!important;max-width:1200px!important;height:auto!important;overflow:visible!important}
+.adventure-home main>h1{display:none}.adventure-home-stage{position:relative;height:clamp(425px,67vh,650px);min-height:0}
+.adventure-home .subject-grid{position:absolute;inset:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px!important;align-items:center;justify-items:center;margin:0!important;padding:0!important}
+.adventure-home .subject-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:clamp(125px,19vw,230px)!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-decoration:none;position:relative;overflow:visible!important}
+.adventure-home .subject-card[data-adventure-subject=japanese]{grid-column:1/3;grid-row:1}
+.adventure-home .subject-card[data-adventure-subject=math]{grid-column:3/5;grid-row:1}
+.adventure-home .subject-card[data-adventure-subject=social]{grid-column:1;grid-row:2;align-self:start}
+.adventure-home .subject-card[data-adventure-subject=science]{grid-column:4;grid-row:2;align-self:start}
+.adventure-home .subject-card[data-adventure-subject=english]{grid-column:2/4;grid-row:2;align-self:end}
+.adventure-home .subject-card .adventure-island{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:contain;background:linear-gradient(#f5fcff,#e8faff);border:5px double white;border-radius:50%;box-shadow:0 8px 23px #166aa65c;box-sizing:border-box;padding:6px;margin:0!important}
+.adventure-home .subject-card strong{display:block;background:linear-gradient(var(--subject-color),#17334f);color:white!important;text-shadow:0 2px 2px #002a52;border:3px solid #ffdc7b;border-radius:13px;box-shadow:0 4px 1px #67422599;padding:5px 12px;width:90%;text-align:center;font-size:clamp(18px,2.4vw,27px)!important;position:relative;margin-top:-22px!important;z-index:1}
+.adventure-home .subject-status{display:none!important}.adventure-home-links{display:flex;gap:16px;justify-content:center;align-items:center}
+.adventure-home-links a{min-width:175px;gap:7px}.adventure-home-links img{width:42px;height:42px;object-fit:contain}
+.adventure-event{position:absolute;top:38%;left:50%;width:clamp(120px,21vw,220px);transform:translateX(-50%);z-index:2}
+.adventure-event #christmasEntry{display:flex!important;flex-direction:column;gap:3px;padding:5px!important;margin:0!important;min-height:0!important;border-radius:16px;align-items:center}
+.adventure-event #christmasEntry[hidden]{display:none!important}.adventure-event #christmasEntry>img{width:60px!important;height:74px!important}.adventure-event #christmasEntry strong{font-size:17px!important;margin:0}.adventure-event #christmasEntry .xmas-entry-info{align-items:center;text-align:center}
+.adventure-event #christmasEntry .xmas-entry-lead,.adventure-event #christmasEntry .xmas-entry-progress,.adventure-event #christmasEntry .santa-delivery-rewards,.adventure-event #christmasEntry .xmas-entry-reward{display:none!important}
+.adventure-event #christmasEntry .xmas-link{display:block!important;font-size:11px!important;margin:0!important;padding:5px!important;min-height:26px}
+.adventure-map-page,.adventure-quest,.adventure-treasury,.adventure-shop{min-height:100dvh!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;color:#271c14;font-family:system-ui,sans-serif}
+.adventure-map-page{background:linear-gradient(#6ac6f3,#cfeea1 42%,#6fba59)!important}
+.adventure-map-page main,.adventure-quest main,.adventure-treasury main,.adventure-shop main{display:block!important;max-width:1260px!important;height:auto!important;min-height:0!important;padding:0 18px 20px!important;overflow:visible!important}
+.adventure-map{position:relative;border:3px solid #eac26a;border-radius:20px;overflow:hidden;box-shadow:0 5px 14px #20370077;background:#83bf57}
+.adventure-map-scroll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;touch-action:pan-x;scrollbar-color:#c49436 #426c36}
+.adventure-landscape{position:relative;height:510px;min-width:100%;background:#84c653 url('assets/adventure/scene-0.webp') repeat-x center/760px 510px;overflow:hidden}
+.adventure-path{height:30px;border:3px solid #d6a45f;border-radius:20px;background:linear-gradient(#efce82,#e1b66d);position:absolute;transform-origin:0 center;z-index:1}
+.adventure-building{position:absolute;width:212px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:2;text-decoration:none!important;outline-offset:5px}
+.adventure-building img{width:176px;height:176px;object-fit:contain;filter:drop-shadow(0 8px 4px #1b431b66)}.adventure-building.started img{filter:drop-shadow(0 0 12px #ffed80)}
+.adventure-sign{min-height:38px;width:100%;font-size:16px;line-height:1.15;padding:6px 8px;overflow-wrap:anywhere}
+.adventure-building.complete img{filter:drop-shadow(0 0 12px #ffffb1) drop-shadow(0 0 7px #ffce35)}
+.adventure-flag{position:absolute;top:1px;right:16px;font-size:45px;line-height:1;color:#ffd34f;text-shadow:1px 2px #6d4520,-1px -1px #6d4520}
+.adventure-pin{position:absolute;z-index:4;transform:translate(-50%,-25%);border:4px solid #efbb3b;border-radius:50%;background:#0a4ba0;box-shadow:0 3px 6px #0006;transition:left .34s ease,top .34s ease;pointer-events:none}
+.adventure-pin:after{content:'';position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);border-top:15px solid #e5ae30;border-left:9px solid transparent;border-right:9px solid transparent}
+.adventure-map-prev,.adventure-map-next{position:absolute;top:45%;z-index:5;font-size:30px;padding:5px 12px;min-width:42px}.adventure-map-prev{left:8px}.adventure-map-next{right:8px}
+.adventure-empty{padding:40px;background:#fff3d0;color:#443320;width:fit-content;border-radius:12px;margin:40px auto}
+.adventure-quest{background:#50331a url('assets/adventure/scene-5.webp') center/cover fixed!important}
+.adventure-quest[data-adventure-subject=math]:has([data-adventure-room="5"]),.adventure-quest[data-adventure-subject=math]:has([data-adventure-room="6"]),.adventure-quest[data-adventure-subject=math]:has([data-adventure-room="8"]){background-image:url('assets/adventure/scene-2.webp')!important}
+.adventure-quest[data-adventure-subject=math]:has([data-adventure-room="7"]){background-image:url('assets/adventure/scene-1.webp')!important}
+.adventure-quest[data-adventure-subject=math]:has([data-adventure-room="9"]){background-image:url('assets/adventure/scene-3.webp')!important}
+.adventure-quest-board{background:linear-gradient(100deg,#8c4b24,#482915 45%,#8c4b24);border:5px double #e8ad50;border-radius:24px;padding:16px!important;box-shadow:0 7px 15px #0008;display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;gap:10px!important}
+.adventure-quest main.adventure-quest-board{border:0;background:none;padding:0 18px 20px!important;box-shadow:none;display:block!important}
+body.adventure-quest .title-game-row,body.adventure-quest #mathCards>.title-game-row,body.adventure-quest .game-card{display:grid!important;grid-template-columns:58px minmax(150px,1fr) minmax(160px,auto) 82px!important;grid-template-rows:auto!important;gap:8px!important;min-height:88px!important;height:auto!important;max-height:none!important;background:linear-gradient(#fff9e9,#f5dfb0)!important;border:3px double #ad7832!important;border-radius:15px!important;padding:10px!important;color:#132c51!important;box-shadow:0 4px 0 #301c0d}
+body.adventure-quest .game-card[hidden],body.adventure-quest .game-card.adventure-unit-hidden{display:none!important}
+.adventure-quest .adventure-quest-art{grid-column:1;grid-row:1;display:grid;place-items:center}.adventure-quest .title-game-row .game-summary,.adventure-quest .game-card .game-summary{grid-column:2!important;grid-row:1!important;display:block!important;min-width:0;overflow-wrap:anywhere}.adventure-quest .game-summary>img,.adventure-quest .game-summary>span:not(.record){display:none!important}
+.adventure-quest .title-game-row .title-row-art{grid-column:3!important;grid-row:1!important;display:flex;flex-wrap:wrap;justify-content:center}
+.adventure-quest .title-row-percent,.adventure-quest .title-row-best{display:none!important}
+.adventure-quest .game-card .game-actions{grid-column:4!important;grid-row:1!important;margin:0!important;width:100%;display:block!important}
+.adventure-quest .game-actions .play-button{width:100%;min-height:48px;background:linear-gradient(#216ec8,#12326c)!important;color:white!important;border:2px solid #f0c966!important;border-radius:12px!important;font-weight:800}
+.adventure-quest .game-actions .play-button:disabled{opacity:.65}.adventure-quest .game-status-badge{grid-column:2/5;grid-row:2}
+.adventure-play{background:repeating-linear-gradient(2deg,#5b321d 0 3px,#6f4027 4px,#75472e 17px,#624028 26px)!important}
+.adventure-play :is(.panel,.stats,.question-panel,.memo-panel,.title-panel){box-shadow:inset 0 0 0 2px #d6ad58,0 1px 4px #39241155!important;background-color:#fffdf8!important}
+.adventure-play :is(header,main)>h1{color:#fff5d8!important;text-shadow:0 2px 2px #3c2216}
+.adventure-play :is(.home-link,.back-link,.nav-btn){background:#1f4f8a!important;color:#fff!important;box-shadow:inset 0 0 0 2px #e7bc60}
+.adventure-treasury{background:#392719 url('assets/adventure/scene-3.webp') center/cover fixed!important}
+.adventure-shop{background:#4b2b18 url('assets/adventure/scene-4.webp') center/cover fixed!important}
+.adventure-title-total{display:flex;align-items:center;justify-content:center;background:#2e1f17;color:#fff4d4;border:2px solid #e8bd56;min-height:44px;border-radius:10px;font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums}
+.adventure-treasury .collection-subject-tabs,.adventure-shop-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px 0 12px}
+.adventure-treasury .collection-subject-tabs button,.adventure-shop-tabs button{color:#5a3516!important;background:#fff1d2!important;border:2px solid #c68e36!important;min-height:42px;font-size:15px;font-weight:bold;border-radius:10px;text-shadow:none}
+.adventure-treasury .collection-subject-tabs button[aria-pressed=true],.adventure-shop-tabs button[aria-pressed=true]{color:#fff!important;background:linear-gradient(#2472cb,#0c3174)!important}
+.adventure-treasury #titleCollection,.adventure-treasury #holidayQuestCollection,.adventure-shop .products{background:linear-gradient(#123a65,#102b4f);border:7px double #c89140;border-radius:18px;padding:12px!important;box-shadow:0 5px 15px #0008;color:#fff}
+.adventure-treasury .collection-overview-grid{display:grid!important;grid-template-columns:1fr!important;gap:4px}
+.adventure-treasury .collection-overview-game{background:transparent!important;border:0!important;border-bottom:6px solid #a36631!important;box-shadow:0 4px #452713;border-radius:0;padding:8px!important;display:grid;grid-template-columns:140px minmax(0,1fr) 56px;align-items:center;gap:8px}
+.adventure-treasury .collection-overview-heading{color:#ffedc7!important;background:none!important;text-align:left;grid-column:1;grid-row:1;font-size:14px!important}
+.adventure-treasury .collection-overview-count{color:#fff2c3!important;grid-column:3;grid-row:1}
+.adventure-treasury .collection-overview-art{grid-column:2;grid-row:1;display:flex!important;justify-content:space-evenly;gap:4px;flex-wrap:wrap}
+.adventure-treasury .collection-art .mq-badge{--badge-size:clamp(43px,7vw,80px)!important}
+.adventure-treasury .collection-overview-game.adventure-complete{box-shadow:inset 0 0 20px #fbc74966,0 4px #452713}
+.adventure-treasury .collection-art-button{background:none!important;border:none!important;box-shadow:none!important}
+.adventure-treasury .collection-game-picker,.adventure-treasury .collection-game-heading,.adventure-treasury .collection-game-footer{color:#fff6dd!important}
+.adventure-shop section:has(#balances){display:none}
+.adventure-shop .products{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px;padding:12px;position:relative}
+.adventure-shop .product{background:transparent!important;border:0!important;border-bottom:5px solid #b7793b!important;box-shadow:0 3px #482811;border-radius:0;position:relative;min-width:0}
+.adventure-shop .product .product-art{background:transparent!important;border:0!important;min-height:80px}
+.adventure-shop .product .mq-avatar{--avatar-size:clamp(54px,10vw,100px)!important}
+.adventure-shop .product.adventure-owned:after{content:'✓';position:absolute;bottom:7px;right:8px;background:#167746;color:white;border:2px solid white;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;pointer-events:none}
+.adventure-shop section>h2{color:#fff0c8;text-shadow:0 2px #28211a}
+.adventure-book{max-width:min(1000px,96vw)!important;width:96vw;max-height:94dvh;padding:12px;background:repeating-linear-gradient(5deg,#53311b 0 4px,#875129 5px 18px);border:4px double #e4b353;border-radius:20px;color:#21180e;box-shadow:0 10px 24px #0008}
+.adventure-book::backdrop{background:#15263899}
+.adventure-book-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.adventure-book-top h2{flex:1}
+.adventure-pages{display:grid;grid-template-columns:1fr 1fr;border:6px double #af762d;border-radius:16px;overflow:hidden;background:#fff1ce;box-shadow:0 5px 18px #0006}
+.adventure-pages>section{padding:18px;background:linear-gradient(90deg,#e8c98c,#fff5d9 6%,#fff1d0 90%,#e5c18a)}
+.adventure-page-left{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border-right:2px solid #ac7734}
+.adventure-page-left>.mq-avatar{border:5px double #d7a63c;border-radius:50%}
+.adventure-name{margin:3px 0!important;font-size:26px}.adventure-equipped{display:flex;align-items:center;gap:6px;background:#fff4d9;border:3px double #c18d2c;border-radius:12px;padding:6px 12px}.adventure-page-left button{width:min(240px,100%)}
+.adventure-page-right h2{font-size:22px;margin:0 0 8px;text-align:center}.adventure-progress-line{margin:8px 0 12px}.adventure-progress-head{display:flex;align-items:center;gap:7px;font-size:18px}.adventure-progress-head span{margin-left:auto;font-weight:bold}.adventure-progress-icon{width:35px;height:35px;object-fit:contain}
+.adventure-progress-line progress{width:100%;height:15px;appearance:none;border:2px solid #c29333;border-radius:12px;overflow:hidden;background:#ead4af;accent-color:var(--subject-color)}
+.adventure-progress-line progress::-webkit-progress-bar{background:#e6d1aa}.adventure-progress-line progress::-webkit-progress-value{background:var(--subject-color);border-radius:8px}
+.adventure-earned{font-weight:800;text-align:center;font-size:21px}
+.adventure-travel{animation:adventure-travel .3s ease both}.adventure-enter{animation:adventure-enter .36s ease both}
+@keyframes adventure-travel{to{opacity:.2;transform:scale(1.08)}}@keyframes adventure-enter{to{filter:brightness(1.3);opacity:.4}}
+@media(max-width:760px){.adventure-home-stage{height:clamp(390px,66vh,520px)}.adventure-home .subject-card{width:clamp(92px,22vw,176px)!important}.adventure-home .subject-card strong{font-size:16px!important;padding:5px}.adventure-home-links a{min-width:0;font-size:14px}.adventure-header{gap:5px;grid-template-columns:80px minmax(0,1fr) 80px}.adventure-header .adventure-button{font-size:12px;padding:5px}.adventure-banner{font-size:20px;padding:7px}.adventure-shop .products{grid-template-columns:repeat(4,minmax(0,1fr))!important}body.adventure-quest .game-card{grid-template-columns:48px minmax(0,1fr) 65px!important;grid-template-rows:auto auto!important}.adventure-quest .title-game-row .title-row-art{grid-column:2/4!important;grid-row:2!important}.adventure-quest .game-card .game-actions{grid-column:3!important}.adventure-quest .title-game-row .game-summary{grid-column:2!important}.adventure-treasury .collection-overview-game{grid-template-columns:1fr 56px;grid-template-rows:auto auto}.adventure-treasury .collection-overview-heading{grid-column:1;grid-row:1}.adventure-treasury .collection-overview-count{grid-column:2;grid-row:1}.adventure-treasury .collection-overview-art{grid-column:1/3;grid-row:2}.adventure-pages{grid-template-columns:1fr}.adventure-page-left{border-right:0;border-bottom:2px solid #ac7734}}
+@media(prefers-reduced-motion:reduce){.adventure-travel,.adventure-enter{animation:none}.adventure-pin{transition:none}}
+.adventure-event{top:36%}
+.adventure-play{animation:adventure-arrive .3s ease}
+@keyframes adventure-arrive{from{opacity:.72}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.adventure-play{animation:none}}
+/* The event portal is independent of the five fixed island positions. Keep the
+   existing seasonal reward images visible without reinstating a wide banner. */
+.adventure-home-stage{height:clamp(330px,67vh,650px)}
+.adventure-home .subject-card{width:clamp(115px,min(19vw,30vh),230px)!important}
+.adventure-event{width:clamp(144px,23vw,235px);top:36%}
+.adventure-event #christmasEntry.holiday-four-rewards{
+ display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;grid-template-areas:"tree info" "rewards rewards" "action action"!important;gap:3px!important;
+}
+.adventure-event #christmasEntry.holiday-four-rewards[hidden]{display:none!important}
+.adventure-event #christmasEntry.holiday-four-rewards>img{height:45px!important;width:44px!important}
+.adventure-event #christmasEntry.holiday-four-rewards :is(.santa-delivery-rewards,.xmas-rewards-pair){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:2px!important;width:100%!important}
+.adventure-event #christmasEntry.holiday-four-rewards .xmas-entry-reward{display:grid!important;grid-template-rows:26px auto!important;gap:2px!important;font-size:8px!important;line-height:1.1!important}
+.adventure-event #christmasEntry.holiday-four-rewards .xmas-entry-reward :is(img,.reward-portrait){height:26px!important;max-width:26px!important;width:100%!important}
+.adventure-event #christmasEntry.holiday-four-rewards .xmas-entry-reward>span:not(.reward-portrait){white-space:normal!important;overflow-wrap:anywhere}
+.adventure-event #christmasEntry.holiday-four-rewards .xmas-link{grid-area:action;min-height:22px!important}
+@media(max-width:760px){.adventure-home .subject-card{width:clamp(92px,min(22vw,29vh),176px)!important}}
