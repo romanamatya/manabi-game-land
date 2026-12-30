@@ -3,7 +3,7 @@ import {COUNTRIES,BASIC,FAMOUS} from '../shared-src/site/world-flags-model.js';
 const production=process.env.MGL_WORLD_FLAGS_TARGET==='production',scope=production?'':'manabi_public_preview:';
 const base='http://127.0.0.1:'+(process.env.WORLD_FLAGS_PORT||4173)+(production?'/':'/preview/'),url=base+'games/worldFlags.html',game='worldFlags';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
-async function setup(page){await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(scope=>localStorage.setItem(scope+'mgl_nickname','確認用'),scope)}
+async function setup(page){await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});await page.clock.install();await page.route('https://**/*',r=>r.abort());await page.addInitScript(scope=>localStorage.setItem(scope+'mgl_nickname','確認用'),scope)}
 async function code(page){return (await page.locator('#flag').getAttribute('src')).split('/').at(-1).split('.')[0].toUpperCase()}
 async function pick(page,correct=true){const c=await code(page),b=correct?page.locator('[data-choice="'+c+'"]'):page.locator('[data-choice]').filter({hasNot:page.locator('[data-choice="'+c+'"]')}).first();const target=correct?b:page.locator('[data-choice]:not([data-choice="'+c+'"])').first();await expect(target).toBeEnabled();await target.tap();await target.evaluate(e=>e.click());return c}
 test('hidden by default, four choices, picture, hints, atlas and home',async({page},info)=>{

@@ -1,4 +1,4 @@
-import {available,readState} from './holiday-quest-storage.js?v=0cc657c76cb2';
+import {available,readState} from './holiday-quest-storage.js?v=c3ccd9b433f6';
 const rewards=[['bingo','クリスマスビンゴ','bingo/complete_owl.png'],['spirit','雪のせいれい','spirit/00_egg.png']];
 function refresh(){
  const entry=document.getElementById('christmasEntry');

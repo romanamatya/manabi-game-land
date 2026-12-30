@@ -6,7 +6,7 @@ const scope=production?'':'manabi_public_preview:';
 const offline=new URL('../.release/change-patterns-review.html',import.meta.url).href;
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page,record={best:0,streak:0,titles:[]},math=0,options={}){
-  await page.clock.install();
+  await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});await page.clock.install();
   await page.addInitScript(({scope,record,math,options})=>{
     Math.random=()=>0;
     if(sessionStorage.getItem('change-test-initialized'))return;

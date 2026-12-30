@@ -55,8 +55,10 @@ test('public preview exposes the registered production catalog without Firebase'
  const ids=[];
  for(const route of ['math-calculation.html','math-geometry.html','math-fractions.html','math-change-patterns.html','math-second-term.html','japanese.html?unit=idioms','japanese.html?unit=connect','japanese.html?unit=modifier','social.html?unit=prefectures','social.html?unit=flags','social.html?unit=directions','science.html?unit=heat','language.html?unit=alphabet']){
   await page.goto(base+route);
-  await expect(page.locator('.game-card:visible').first()).toBeVisible();
+  await expect(page.locator('.game-card:visible').first(),route).toBeVisible();
+  await expect(page.locator('.game-card:visible button[data-game-play]:disabled'),route).toHaveCount(0);
   ids.push(...await page.locator('.game-card:visible[data-game-availability="published"]').evaluateAll(cards=>cards.map(c=>c.dataset.gameCard)));
  }
  expect(new Set(ids).size).toBe(31);
+ for(const id of ['connectingWords','modifierWords','worldFlags','compassDirections','changePatterns','secondTermReviewLearn','secondTermReviewHard']){await page.goto(base+'games/'+id+'.html');await expect(page.locator('#playing'),id).toBeVisible();}
 });

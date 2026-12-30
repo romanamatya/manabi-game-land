@@ -3,7 +3,7 @@ import {createDeck,IDS} from '../shared-src/site/second-term-model.js';
 const production=process.env.MGL_SECOND_TERM_TARGET==='production',base='http://127.0.0.1:4173/'+(production?'':'preview/'),scope=production?'':'manabi_public_preview:';
 test.use({viewport:{width:1024,height:768},hasTouch:true,isMobile:true});
 async function setup(page,game,best=0,math=0,options={}){
- await page.clock.install();
+ await page.addInitScript(()=>{window.ManabiPreviewVisibilityTest=true});await page.clock.install();
  await page.route('https://**/*',r=>r.abort());
  await page.addInitScript(({scope,game,best,math,options})=>{Math.random=()=>0;if(sessionStorage.getItem('seed'))return;sessionStorage.setItem('seed','1');localStorage.setItem(scope+'mgl_nickname','確認用');if(!scope)localStorage.setItem('mgl_points',String(math));localStorage.setItem(scope+'mgl_'+game,JSON.stringify({best,streak:best,titles:[]}));localStorage.setItem(scope+'mgl_economy_v1',JSON.stringify({version:1,balances:{math,english:2000,japanese:0,science:0,social:0},owned:[],daily:{date:new Date(Date.now()+9*3600000).toISOString().slice(0,10),games:{}},migrationVersion:1,legacy:{math:0,social:0,english:0}}));if(options.campaign)localStorage.setItem(scope+game+':campaign',JSON.stringify({start:Date.now()-1000,end:Date.now()+3600000}))},{scope,game,best,math,options});
 }
