@@ -1,4 +1,4 @@
-import {eventAvailable,getDelivery,updateMission} from './santa-delivery-storage.js?v=b7f8cb572914';
+import {eventAvailable,getDelivery,updateMission} from './santa-delivery-storage.js?v=356cc1362cdd';
 const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const page=location.pathname.split('/').pop()||'index.html';
 const routes={'index.html':{stage:1,kind:'star',label:'金色の星'},'titles.html':{stage:2,kind:'letter',label:'ひみつの手紙'},'shop.html':{stage:3,kind:'chest',label:'最後の宝箱'}};

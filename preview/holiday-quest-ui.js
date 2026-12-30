@@ -1,8 +1,8 @@
-import {createEnglishSpeech} from './english-speech.js?v=b7f8cb572914';
-import * as M from './holiday-quest-core.js?v=b7f8cb572914';
-import {questions,passages} from './holiday-quest-questions.js?v=b7f8cb572914';
-import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=b7f8cb572914';
-import {special,divisionSteps,divisionInputOrder} from './holiday-quest-diagrams.js?v=b7f8cb572914';
+import {createEnglishSpeech} from './english-speech.js?v=356cc1362cdd';
+import * as M from './holiday-quest-core.js?v=356cc1362cdd';
+import {questions,passages} from './holiday-quest-questions.js?v=356cc1362cdd';
+import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=356cc1362cdd';
+import {special,divisionSteps,divisionInputOrder} from './holiday-quest-diagrams.js?v=356cc1362cdd';
 const mode=new URL(location.href).searchParams.get('mode')==='spirit'?'spirit':'bingo',name=mode==='spirit'?'雪のせいれい育成クエスト':'クリスマスビンゴ';
 const $=id=>document.getElementById(id),app=$('app'),h=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const click=(text,fn,cls)=>{const e=h('button',text,cls);e.type='button';e.onclick=fn;return e};
