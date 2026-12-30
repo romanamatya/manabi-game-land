@@ -1,6 +1,6 @@
-import {questions} from './newyear-questions.js?v=a28a397a26e5';
-import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=a28a397a26e5';
-import {diagram} from './newyear-diagrams.js?v=a28a397a26e5';
+import {questions} from './newyear-questions.js?v=0cc657c76cb2';
+import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=0cc657c76cb2';
+import {diagram} from './newyear-diagrams.js?v=0cc657c76cb2';
 const C=window.ManabiNewYear,app=document.getElementById('nyApp'),status=document.getElementById('nyStatus'),title=document.getElementById('nyTitle');
 const stages=[['恵比寿','算数'],['大黒天','国語'],['毘沙門天','社会'],['弁財天','外国語'],['福禄寿','理科'],['寿老人','思考力'],['布袋','総合']];
 const fortuneTexts=[['大吉','新しいことに挑戦すると、もっと力がつくよ。'],['中吉','こつこつ続けることが成長につながるよ。'],['小吉','苦手な問題に挑戦してみよう。'],['吉','今日覚えたことを大切にしよう。']];

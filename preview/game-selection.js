@@ -1,5 +1,5 @@
-import {bindGameAvailability,renderGameState} from './game-selection-model.js?v=a28a397a26e5';
-import {openLineQuizRanking} from './line-quiz-online.js?v=a28a397a26e5';
+import {bindGameAvailability,renderGameState} from './game-selection-model.js?v=0cc657c76cb2';
+import {openLineQuizRanking} from './line-quiz-online.js?v=0cc657c76cb2';
 const initialized=new WeakSet(),bindings=[],states=new Map();
 let notice=null;
 function showSelectionStatus(id,state){

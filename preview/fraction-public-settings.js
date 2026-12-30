@@ -3,7 +3,7 @@
  const original = window.ManabiPublicSettings;
  if (!original || config.mode !== 'preview' || config.expectedProjectId !== 'manabi-game-landcheck'
      || !config.staticLocalGameIds?.includes('fractionBasics')) return;
- const localReview = !config.managedVisibilityGameIds?.includes('fractionBasics');
+ const localReview = !config.managedVisibilityGameIds?.includes('fractionBasics') || (!new URL(location.href).searchParams.has('adminTest') && !window.ManabiPreviewVisibilityTest);
  window.ManabiPublicSettings = Object.freeze({
   ...original,
   async subscribeGame(id, onValue, onError) {
