@@ -11,3 +11,17 @@ test('chest reward uses existing wallet, exact five and no duplicate after adapt
 test('independent arithmetic and incomplete partial division verification',()=>{const q=Object.fromEntries(questions.map(x=>[x.id,x]));const calculations={F01:360*4,F02:720/8,F06:(24+18)/10,F07:(56-29)/10,F10:Math.round(3682/100)*100,F51:12+3,F52:8*2,F57:500+30+1,S01:250*4,S02:(35+28)/10,S13:4800/100,S19:(18-9)/10,S22:Math.round(4568/1000)*1000};for(const [id,v] of Object.entries(calculations))assert.equal(+q[id].answer,v,id);const d=division(q.F03).steps.map(x=>x[1]);d[1]='4';assert.equal(score(q.F03,d),'incomplete')});
 
 test('preview opens on December 31 without changing the January 1 official start',()=>{const {C}=env();assert.equal(C.available(C.START-86400001),false);assert.equal(C.available(C.START-86400000),true);assert.equal(C.active(C.START-1),false);assert.equal(C.available(C.END),false)});
+
+test('production event dates, local wallet conservation, permanent owned products and duplicate-safe chest',async()=>{
+ const make=(time)=>{const m=new Map([['mgl_nickname','本番検証'],['localPlayerId','test-device'],['mgl_points','600']]);const disk={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),scope:''};const x=vm.createContext({MANABI_ENV:{environment:'production',preview:false,expectedProjectId:'manabi-game-land'},manabiStorage:disk,ManabiPointStorage:disk,navigator:{locks:{request:async(k,f)=>f()}},Date:class extends Date{static now(){return time}},structuredClone});for(const name of scripts)vm.runInContext(fs.readFileSync(new URL('../'+name,import.meta.url),'utf8'),x);return {C:x.ManabiNewYear,E:x.ManabiEconomyCore,A:x.ManabiStorageAdapters,disk}};
+ const {C,E,A,disk}=make(Date.parse('2027-01-01T00:00:00+09:00'));
+ assert.equal(C.available(C.START-1),false);assert.equal(C.available(C.START),true);assert.equal(C.available(C.END),false);
+ const key=C.key(),store=A.create(disk,E,'production');assert.equal(store.snapshot().balances.math,600);
+ await C.update(key,v=>C.roll(v,3));await C.update(key,v=>C.boardCorrect(v,3,0));
+ let bonus=E.newyearBonus(store.snapshot(),3,key,E.dayKey());assert.equal(bonus.granted,5);store.commit(bonus.wallet);assert.equal(disk.getItem('mgl_points'),'605');
+ bonus=E.newyearBonus(store.snapshot(),3,key,E.dayKey());assert.equal(bonus.granted,0);assert.equal(bonus.wallet.balances.math,605);
+ const item=E.catalog.find(x=>x.id==='newyear2027-fuku-sheep');assert.throws(()=>E.purchase(store.snapshot(),item,'math'));
+ for(let i=1;i<=70;i++)await C.update(key,v=>C.fukuCorrect(v,i));
+ store.commit(E.purchase(store.snapshot(),item,'math'));assert.equal(disk.getItem('mgl_points'),'105');assert.ok(store.snapshot().owned.includes(item.id));assert.throws(()=>E.purchase(store.snapshot(),item,'math'));
+ const expired=make(C.END);assert.ok(expired.E.catalog.some(p=>p.id===item.id));assert.throws(()=>expired.E.purchase(store.snapshot(),item,'math'));
+});

@@ -1,8 +1,9 @@
+import {mountLongDivision} from './long-division.js';
 import {createEnglishSpeech} from './english-speech.js';
 import * as M from './holiday-quest-core.js';
 import {questions,passages} from './holiday-quest-questions.js';
 import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js';
-import {special,divisionSteps,divisionInputOrder} from './holiday-quest-diagrams.js';
+import {special,divisionSteps} from './holiday-quest-diagrams.js';
 const mode=new URL(location.href).searchParams.get('mode')==='spirit'?'spirit':'bingo',name=mode==='spirit'?'雪のせいれい育成クエスト':'クリスマスビンゴ';
 const $=id=>document.getElementById(id),app=$('app'),h=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const click=(text,fn,cls)=>{const e=h('button',text,cls);e.type='button';e.onclick=fn;return e};
@@ -41,30 +42,9 @@ function showError(e){status('保存・読み込みができません。再読�
 function rewardsBar(){const bar=h('div',undefined,'reward-bar');for(const r of M.REWARDS.filter(r=>r.id.startsWith(mode==='bingo'?'bingo-':'spirit-'))){const fig=h('figure',undefined,s.rewards.includes(r.id)?'':'locked');const earned=s.rewards.includes(r.id),secret=mode==='spirit'&&!earned;fig.append(art(mode==='bingo'?'bingo':'spirit',secret?'00_egg.png':r.asset,secret?'たまご':r.name),h('figcaption',secret?'最終進化のお楽しみ':r.name),h('small',earned?'獲得済み':secret?'未獲得':'見本'));bar.append(fig)}return bar}
 function home(){if(!safety())return;busy=false;retry=0;activeQuestion=null;stopAudio();status('');refresh();app.replaceChildren();if(mode==='bingo'){const o=h('section',undefined,'overview');const inf=h('div');inf.append(h('h2','クリスマスビンゴ'),h('strong','クリア '+M.unlocked(s)+'/24マス　'+M.completeLines(s).length+'ビンゴ'),h('p','1マス5問連続正解で開放！'));o.append(inf,art('bingo','complete_owl.png','聖夜の賢者の見本'));const b=h('div',undefined,'bingo');const done=M.completeLines(s).flatMap(i=>M.lines[i]);for(let i=0;i<25;i++){const g=M.boardToGroup(i);if(g===null){const f=h('div','★ FREE','cell free');b.append(f);continue}const count=s.bingo[g],e=click('',()=>{group=g;question()},'cell'+(count===5?' complete':'')+(done.includes(i)?' line':''));e.append(h('strong',M.GROUPS[g]),h('small',count===5?'クリア':count+'/5'));e.disabled=count===5;b.append(e)}app.append(o,b,rewardsBar())}else{const stage=M.stage(s),div=h('section',undefined,'panel spirit-home'),left=h('div',undefined,'center');left.append(art('spirit',spiritArt[stage],'雪のせいれいの現在のすがた'),h('h2',['たまご','誕生','成長','最終進化'][stage]));const right=h('div');right.append(h('h2','雪のせいれいを育てよう！'),h('p','1日20問　3日間で最終進化'),h('strong','成長 '+Math.min(60,s.spirit.correct.length)+'/60問'),progress(s.spirit.correct.length,60),h('p','最後まで育てるには、12月29日までに1日目の20問を終えよう。'));const today=M.dayKey(now()),needed=3-stage,daysLeft=Math.round((Date.parse('2026-12-31')-Date.parse(today))/86400000)+1;if(daysLeft<needed||(!M.spiritOpen(s,now())&&daysLeft<=needed&&stage<3))right.append(h('p','残り日数が足りないため、期限内に最終進化できません。できるところまで育てられます。','hint'));if(stage===3){right.append(h('h2','最終進化！'),h('p','3日間、いっしょに勉強してくれてありがとう。'))}else if(!M.spiritOpen(s,now())){left.append(h('p','すやすや…','sleeping'));right.append(h('h3','今日はここまで。また明日、育てに来てね。'))}else{right.append(h('p','今日の成長 '+(s.spirit.correct.length%20)+'/20'),click('育てる',question,'primary'))}div.append(left,right);app.append(div,rewardsBar())}}
 function memo(panel){const c=h('canvas',undefined,'memo');c.width=460;c.height=400;const x=c.getContext('2d');let drawing=false,erase=false;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};c.onpointerdown=e=>{e.preventDefault();drawing=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e));};c.onpointermove=e=>{if(!drawing)return;e.preventDefault();x.globalCompositeOperation=erase?'destination-out':'source-over';x.strokeStyle='#111';x.lineWidth=erase?22:3;x.lineCap='round';x.lineTo(...pt(e));x.stroke()};const end=()=>drawing=false;c.onpointerup=end;c.onpointercancel=end;c.oncontextmenu=e=>e.preventDefault();panel.append(h('h3','計算メモ'),c,click('黒',()=>erase=false),click('消しゴム',()=>erase=true),click('全消去',()=>x.clearRect(0,0,c.width,c.height)))}
-function numberEntry(container,q,submit){let vals=['','',''],idx=0;const f=q.fractions,division=divisionSteps(q.id),order=division?divisionInputOrder(division):null;if(division)vals=division.correct.map(()=>''),idx=0;const inputs=[];let field=click('　',()=>{},'entry');const make=i=>{const e=click('　',()=>{idx=i;refresh()},'entry');inputs[i]=e;return e};const refresh=()=>inputs.forEach((e,i)=>{e.textContent=vals[i]||'　';e.classList.toggle('selected',i===idx)});
- if(division){
- const g=h('div',undefined,'division');const [quo,dividend,prod,rem,prod2,last]=division.rows;
- const n=dividend.length;g.style.gridTemplateColumns='auto repeat('+n+', minmax(35px,1fr))';
- let cursor=0;
- // The first product ends at the tens column; bring down the ones digit to its right.
- const row=(digits,start,blank,{divisor='',rule='',label=''}={})=>{
-  g.append(h('span',divisor,'divisor'));
-  for(let col=0;col<n;col++){
-   const inside=col>=start&&col<start+digits.length;
-   const e=inside&&blank?make(cursor++):h('span',inside?digits[col-start]:'');
-   if(inside&&blank)e.setAttribute('aria-label',label+' '+(col-start+1)+'けた目');
-   if(rule&&inside)e.classList.add(rule);g.append(e);
-  }
- };
- row(quo,n-quo.length,true,{label:'商'});
- row(dividend,0,false,{divisor:division.divisor+'）',rule:'top-rule'});
- row(prod,n-1-prod.length,true,{rule:'rule',label:'最初の積'});
- row(rem,n-rem.length,true,{label:'差とおろした数'});
- row(prod2,n-prod2.length,true,{rule:'rule',label:'次の積'});
- row(last,n-last.length,true,{label:'あまり'});
- container.append(g);
- }else if(f){const mix=h('div',undefined,'mixed');const frac=h('span',undefined,'fraction');frac.append(make(1),make(2));mix.append(make(0),frac);container.append(mix);idx=1;}else{container.append(make(0));}
- const pad=h('div',undefined,'numberpad');for(const v of ['1','2','3','4','5','6','7','8','9','0',...(q.numeric&&q.answer.includes('.')?['.']:[]),'⌫','全消去'])pad.append(click(v,()=>{if(busy)return;if(v==='⌫')vals[idx]=vals[idx].slice(0,-1);else if(v==='全消去'){vals=vals.map(()=> '');idx=division?order[0]:f?1:0;}else if(division){vals[idx]=v;idx=order[Math.min(order.indexOf(idx)+1,order.length-1)]}else if(vals[idx].length<8&&!((v==='.')&&vals[idx].includes('.')))vals[idx]+=v;refresh()}));container.append(pad,click('これで決定！',()=>submit(division?vals.slice():f?{whole:vals[0],num:vals[1],den:vals[2]}:vals[0]),'primary'));refresh()
+function numberEntry(container,q,submit){let vals=['','',''],idx=0;const f=q.fractions,division=divisionSteps(q.id);if(division){mountLongDivision(container,+division.dividend,+division.divisor,{onComplete:()=>submit(division.correct.slice()),canInput:()=>container.isConnected&&!busy&&activeQuestion===q&&safety()});return}const inputs=[];let field=click('　',()=>{},'entry');const make=i=>{const e=click('　',()=>{idx=i;refresh()},'entry');inputs[i]=e;return e};const refresh=()=>inputs.forEach((e,i)=>{e.textContent=vals[i]||'　';e.classList.toggle('selected',i===idx)});
+ if(f){const mix=h('div',undefined,'mixed');const frac=h('span',undefined,'fraction');frac.append(make(1),make(2));mix.append(make(0),frac);container.append(mix);idx=1;}else{container.append(make(0));}
+ const pad=h('div',undefined,'numberpad');for(const v of ['1','2','3','4','5','6','7','8','9','0',...(q.numeric&&q.answer.includes('.')?['.']:[]),'⌫','全消去'])pad.append(click(v,()=>{if(busy)return;if(v==='⌫')vals[idx]=vals[idx].slice(0,-1);else if(v==='全消去'){vals=vals.map(()=> '');idx=f?1:0;}else if(vals[idx].length<8&&!((v==='.')&&vals[idx].includes('.')))vals[idx]+=v;refresh()}));container.append(pad,click('これで決定！',()=>submit(f?{whole:vals[0],num:vals[1],den:vals[2]}:vals[0]),'primary'));refresh()
 }
 function math(q){let n=Number(q.id.slice(1));return q.id[0]==='S'?n%20>=5&&n%20<=8:[0,6,10,13,15,19,22,23].includes(Math.floor((n-1)/5))}
 function displayPrompt(q){
@@ -76,7 +56,7 @@ function question(){if(!safety())return;refresh();stopAudio();busy=false;retry=0
  const choiceBox=h('div',undefined,'choices'),hintBox=h('div',undefined,'hint');hintBox.hidden=true;
  const submit=async value=>{if(busy||!safety()||activeQuestion!==q)return;let result=divisionSteps(q.id)?{status:value.some(v=>v==='')?'incomplete':value.join('')===divisionSteps(q.id).correct.join('')?'correct':'incorrect'}:M.score(q,value);
  if(result.status==='incomplete'||result.status==='invalid'){status('答えを全部入れてください。');return}
- busy=true;stopAudio();status('');const correct=result.status==='correct';let commit;try{commit=await saveState(key,old=>M.transition(old,{mode,group,id:q.id,correct,now:now(),start:START}));s=commit.next;if(!safety())return;if(correct&&JSON.stringify(commit.old)===JSON.stringify(commit.next)){question();return}}catch(e){busy=false;showError(e);return}
+ busy=true;stopAudio();status('');const correct=result.status==='correct';let commit;try{commit=await saveState(key,old=>M.transition(old,{mode,group,id:q.id,correct,now:now(),start:START}));s=commit.next;if(!safety())return;if(correct&&JSON.stringify(commit.old)===JSON.stringify(commit.next)){question();return}}catch(e){busy=false;showError(e);return false}
  const f=$('feedback');f.hidden=false;f.classList.toggle('wrong',!correct);f.textContent=correct?'○':'×';setTimeout(()=>f.hidden=true,correct?500:850);
  if(!correct){retry++;hintBox.replaceChildren(h('p','選んだ答え：'+(typeof value==='string'?value:'入力した答え')));hintBox.append(texts(h('p'),q.hint));if(mode==='bingo'||retry>=2){hintBox.append(texts(h('p'),'正答：'+q.answer));const div=divisionSteps(q.id);if(div){const [quo,_,prod,rem,prod2,last]=div.rows;hintBox.append(h('p','商 '+quo+'／最初の積 '+prod+'／おろした数 '+rem+'／次の積 '+prod2+'／あまり '+last))}}hintBox.hidden=false;
  if(mode==='bingo'){hintBox.append(click('このマスをもう一度',question,'primary'))}else{hintBox.append(click('もう一度答える',()=>{busy=false;hintBox.hidden=true;status('')},'primary'))}if(q.id==='B015'||q.id==='S058'){right.hidden=false;if(!right.querySelector('.diagram'))special(q,right,()=>{}, {hint:true});}
