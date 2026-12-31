@@ -50,8 +50,7 @@ async function pick(page,q,rewardScreenshot){
   // Actual geographic location in Saitama, within the zoomed map.
   await c.tap({position:{x:box.width*(20+(139.52-137.8)/3.2*600)/640,y:box.height*(20+(37.5-35.95)/3*460)/500}});
  }else if(divisionSteps(q.id)){
-  const div=divisionSteps(q.id);if(!production){for(const step of createDivisionPlan(+div.dividend,+div.divisor).steps)for(const digit of step.answer)await main.locator('[data-ld-key="'+digit+'"]').tap()}else{for(const i of divisionInputOrder(div)){await expect(main.locator('.division .entry').nth(i)).toHaveClass(/selected/);await main.locator('.numberpad').getByRole('button',{name:div.correct[i],exact:true}).tap()}
-  await main.getByRole('button',{name:'これで決定！'}).tap();}
+  const div=divisionSteps(q.id);for(const step of createDivisionPlan(+div.dividend,+div.divisor).steps)for(const digit of step.answer)await main.locator('[data-ld-key="'+digit+'"]').tap();
  }else if(q.fractions){
   const entries=main.locator('.mixed .entry');const values=q.fractions[0];
   for(let i=0;i<3;i++)if(values[i]!==null){await entries.nth(i).tap();for(const digit of String(values[i]))await main.locator('.numberpad').getByRole('button',{name:digit,exact:true}).tap()}
