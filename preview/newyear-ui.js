@@ -1,6 +1,7 @@
-import {questions} from './newyear-questions.js?v=356cc1362cdd';
-import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=356cc1362cdd';
-import {diagram} from './newyear-diagrams.js?v=356cc1362cdd';
+import {mountLongDivision} from './long-division.js?v=952221b5c080';
+import {questions} from './newyear-questions.js?v=952221b5c080';
+import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=952221b5c080';
+import {diagram} from './newyear-diagrams.js?v=952221b5c080';
 const C=window.ManabiNewYear,app=document.getElementById('nyApp'),status=document.getElementById('nyStatus'),title=document.getElementById('nyTitle');
 const stages=[['恵比寿','算数'],['大黒天','国語'],['毘沙門天','社会'],['弁財天','外国語'],['福禄寿','理科'],['寿老人','思考力'],['布袋','総合']];
 const fortuneTexts=[['大吉','新しいことに挑戦すると、もっと力がつくよ。'],['中吉','こつこつ続けることが成長につながるよ。'],['小吉','苦手な問題に挑戦してみよう。'],['吉','今日覚えたことを大切にしよう。']];
@@ -41,23 +42,14 @@ function memory(host){const d=el('details','ny-memo');d.append(el('summary','','
 function keypad(host,on,extra=[]){const pad=el('div','ny-pad');for(const v of [...'0123456789',...extra,'⌫','全消去'])pad.append(btn(v,()=>on(v),'ny-num'));host.append(pad)}
 function inputArea(host,q,submit,initial){const m=type(q);
  if(m==='choice'){const list=el('div','ny-choices');const choices=[...options(q)];for(let i=choices.length-1;i>0;i--){const j=random(i+1);[choices[i],choices[j]]=[choices[j],choices[i]]}for(const v of choices){const a=btn('',()=>submit(v),'ny-answer');a.dataset.answer=v;mathText(a,v);list.append(a)}host.append(list);return}
- if(m==='division'){const d=division(q),vals=d.steps.map((a,i)=>Array.from({length:a[1].length},(_,j)=>initial?.[i]?.[j]||'')),cells=[];let active=0;const grid=el('div','ny-division');
- function focus(i){active=Math.max(0,Math.min(i,cells.length-1));cells.forEach((x,j)=>x.b.classList.toggle('selected',j===active));}
- function cell(step,digit,r,c){const b=btn('',()=>focus(cells.findIndex(x=>x.b===b)),'ny-digit');b.style.gridArea=r+'/'+c;b.dataset.step=step;b.dataset.digit=digit;b.setAttribute('aria-label',d.steps[step][0]+' '+(digit+1)+'桁目');cells.push({step,digit,b});grid.append(b)}
- function literal(txt,r,c,cls=''){const n=el('span','ny-literal '+cls,txt);n.style.gridArea=r+'/'+c;grid.append(n)}
- function row(step,r,end=4){const n=d.steps[step][1].length;for(let i=0;i<n;i++)cell(step,i,r,end-n+1+i)}
- cell(0,0,1,3);cell(4,0,1,4);literal(String(d.d)+' ）',2,1,'ny-divisor');[...String(d.a)].forEach((ch,i)=>literal(ch,2,i+2,'ny-dividend'));row(1,3,3);row(2,4,3);row(3,5);row(5,6);row(6,7);for(const r of [4,7]){const ln=el('span','ny-rule');ln.style.gridArea=r+'/2/'+(r+1)+'/5';grid.prepend(ln)}
- cells.sort((a,b)=>a.step-b.step||a.digit-b.digit);if(initial){const i=cells.findIndex(c=>vals[c.step][c.digit]!==d.steps[c.step][1][c.digit]);active=Math.max(0,i);if(i>=0)vals[cells[i].step][cells[i].digit]=''}host.append(grid);const label=el('p','ny-step-label');host.append(label);
- const paint=()=>{for(const c of cells)c.b.textContent=vals[c.step][c.digit];focus(active);label.textContent=d.steps[cells[active].step][0]+' の数字を入力しよう。'};paint();
- keypad(host,v=>{if(v==='全消去'){vals.forEach(x=>x.fill(''));active=0}else if(v==='⌫'){if(!vals[cells[active].step][cells[active].digit]&&active>0)active--;vals[cells[active].step][cells[active].digit]=''}else{const a=cells[active];vals[a.step][a.digit]=v;active=Math.min(active+1,cells.length-1)}paint()});
- host.append(btn('答え合わせ',()=>submit(vals.map(x=>x.join('')))));return}
+ if(m==='division'){const d=division(q);mountLongDivision(host,d.a,d.d,{onComplete:()=>submit(d.steps.map(s=>s[1])),canInput:()=>host.isConnected&&!busy&&current===q&&safe()});return}
  if(m==='fraction'){const vals={whole:'',num:'',den:''};let selected='whole';const g=el('div','ny-fraction-input'),buttons={};for(const k of ['whole','num','den']){const b=btn('',()=>{selected=k;paint()},'ny-digit');b.setAttribute('aria-label',{whole:'整数',num:'分子',den:'分母'}[k]);buttons[k]=b;const n=el('span','ny-frac-cell');n.append(b,el('small','',{whole:'整数',num:'分子',den:'分母'}[k]));n.dataset.field=k;g.append(n)}host.append(g);const paint=()=>{for(const k of Object.keys(vals)){buttons[k].textContent=vals[k]||'□';buttons[k].classList.toggle('selected',selected===k)}};paint();keypad(host,v=>{if(v==='全消去'){for(const k of Object.keys(vals))vals[k]='';selected='whole'}else if(v==='⌫')vals[selected]=vals[selected].slice(0,-1);else if(vals[selected].length<3)vals[selected]+=v;paint()});host.append(btn('答え合わせ',()=>submit({...vals})));return}
  let value='';const out=el('div','ny-input-display','□');host.append(out);keypad(host,v=>{value=v==='全消去'?'':v==='⌫'?value.slice(0,-1):value.length<30?value+v:value;out.textContent=value||'□'},m==='expression'?['＋','−','×','÷','(',')']:['.']);host.append(btn('答え合わせ',()=>submit(value)))}
 function question(q,review=false){if(!safe()){unavailable();return}clear();current=q;retry=0;title.textContent=mode==='fuku'?'七福神めぐり':'新春すごろく';const card=el('section','ny-question');const top=el('div','ny-question-top');top.append(el('strong','',mode==='fuku'?'第 '+q.n+' 問 / 70':q.n+' マス目'),btn('マップに戻る',()=>mode==='fuku'?fukuMap():board(),'ny-small'));card.append(top);
  const prompt=el('h2','ny-prompt');mathText(prompt,q.prompt.replace(/（縦型表示）|（筆算）|（図）/g,''));card.append(prompt);if(audioText(q)){const notice=el('p','ny-audio-notice');card.append(btn('🔊 もう一度聞く',()=>say(q,notice)),notice)}
  const fig=el('div','ny-figure');diagram(fig,q);if(fig.childNodes.length)card.append(fig);const ans=el('div','ny-inputs'),feedback=el('div','ny-feedback');card.append(ans,feedback);if(['division','fraction','numeric','expression'].includes(type(q)))memory(card);app.append(card);
  let locked=false;const draw=(initial)=>{ans.replaceChildren();inputArea(ans,q,submit,initial)};
- async function submit(input){if(busy||locked||current!==q||!safe())return;const result=score(q,input);if(result==='incomplete'){feedback.replaceChildren(el('p','','まだ入力していないところがあります。'));return}locked=true;ans.querySelectorAll('button').forEach(b=>b.disabled=true);
+ async function submit(input){if(busy||locked||current!==q||!safe())return false;const result=score(q,input);if(result==='incomplete'){feedback.replaceChildren(el('p','','まだ入力していないところがあります。'));return}locked=true;ans.querySelectorAll('button').forEach(b=>b.disabled=true);
  if(result!=='correct'){retry++;feedback.replaceChildren(el('h3','','だいじょうぶ。一つずつ確かめよう。'),el('p','',hint(q,input)));if(retry>=2){const detail=el('p','ny-detailed');mathText(detail,q.explanation);feedback.append(detail);diagram(feedback,q,true)}
  const more=btn('もっとくわしく見る',()=>{more.remove();const d=el('p','ny-detailed');mathText(d,q.explanation);feedback.append(d);diagram(feedback,q,true)},'ny-small');if(retry===1)feedback.append(more);
  feedback.append(btn('もう一度チャレンジ！',()=>{feedback.replaceChildren();if(!safe()){unavailable();return}locked=false;draw(type(q)==='division'?input:undefined)}));feedback.scrollIntoView({block:'nearest'});return}
@@ -65,7 +57,7 @@ function question(q,review=false){if(!safe()){unavailable();return}clear();curre
  feedback.replaceChildren(el('h3','ny-correct','○ 正解！'));stopAudio();setTimeout(async()=>{busy=false;if(!safe()){unavailable();return}if(review){reviewN++;if(reviewN<=reviewEnd)question(byId['F'+String(reviewN).padStart(2,'0')],true);else fukuMap();return}
  if(mode==='fuku'){if(s.fuku===70){await celebrate('fuku');fukuMap()}else if(s.fuku%10===0)fukuMap();else nextFuku()}
  else{if(C.CHESTS.includes(q.n)){const granted=await settleChests();notice('宝箱',granted>0?'ボーナス '+granted+'pt 獲得！':'宝箱の記録を保存しました。',board)}else if(C.FORTUNES.includes(q.n)){const [name,msg]=fortuneTexts[s.sugoroku.fortunes[q.n]];notice(name,msg,board)}else if(s.sugoroku.done){await celebrate('sugoroku');board()}else board()}},500)
- }catch{busy=false;locked=false;feedback.replaceChildren(el('p','','記録を保存できませんでした。もう一度試してください。'));draw()}}
+ }catch{busy=false;locked=false;feedback.replaceChildren(el('p','','記録を保存できませんでした。もう一度試してください。'));if(type(q)==='division')return false;draw()}}
  draw();if(audioText(q)){const n=card.querySelector('.ny-audio-notice');say(q,n)}}
 function notice(head,msg,done){const dlg=el('dialog','ny-notice');dlg.append(el('h2','',head),el('p','',msg),btn('つづける',()=>{dlg.close();dlg.remove();done?.()}));dlg.addEventListener('cancel',e=>{e.preventDefault();dlg.close();dlg.remove();done?.()});document.body.append(dlg);dlg.showModal()}
 async function celebrate(m){if(s.celebrated.includes(m))return;try{await save(v=>{if(C.complete(v,m)&&!v.celebrated.includes(m))v.celebrated.push(m);return v})}catch{return}const box=el('dialog','ny-reward');const p=C.PRODUCTS.find(x=>x.newyearReward===m);box.append(el('div','ny-confetti','✦　✧　✦　✧　✦'),el('h2','','限定アイコンの購入権を解放！'),img(p.image.split('/').at(-1)),el('h3','',p.name),el('p','','ポイントショップで500ptで購入できるよ。'),btn('つづける',()=>{box.close();box.remove()}));document.body.append(box);box.showModal()}
