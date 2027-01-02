@@ -150,3 +150,30 @@ test('saved work credits only the matching subject and retains existing profile 
     pending: [],
   });
 });
+
+test('damaged legacy wallet does not prevent answering and preserves the original data', async ({ context }) => {
+  const open = await setup(context);
+  await context.addInitScript(() => {
+    localStorage.setItem('mgl_kotowaza_points_v1', '{"version":0,"balance":200,"used":1}');
+    localStorage.setItem('mgl_points', '7');
+  });
+  const page = await open();
+  await expect(page.locator('#economyDailyStatus')).toContainText('学習は続けられます');
+  await english(page, 2);
+  expect(await page.evaluate(() => localStorage.getItem('mgl_kotowaza_points_v1'))).toBe('{"version":0,"balance":200,"used":1}');
+  expect(await page.evaluate(() => localStorage.getItem('mgl_points'))).toBe('7');
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('mgl_point_pending:economy:')).length)).toBe(2);
+});
+
+test('malformed pending entries are retained without blocking new correct answers', async ({ context }) => {
+  const open = await setup(context);
+  await context.addInitScript(() => {
+    localStorage.setItem('mgl_point_pending:economy:damaged', '{bad');
+    localStorage.setItem('mgl_economy_outbox_v1', '{"old":"invalid array"}');
+  });
+  const page = await open();
+  await english(page, 2);
+  await expect.poll(() => balance(page, 'english')).toBe(2);
+  expect(await page.evaluate(() => localStorage.getItem('mgl_point_pending:economy:damaged'))).toBe('{bad');
+  expect(await page.evaluate(() => localStorage.getItem('mgl_economy_outbox_v1'))).toBe('{"old":"invalid array"}');
+});

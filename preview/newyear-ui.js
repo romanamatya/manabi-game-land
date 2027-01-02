@@ -1,7 +1,7 @@
-import {mountLongDivision} from './long-division.js?v=952221b5c080';
-import {questions} from './newyear-questions.js?v=952221b5c080';
-import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=952221b5c080';
-import {diagram} from './newyear-diagrams.js?v=952221b5c080';
+import {mountLongDivision} from './long-division.js?v=15fcd7acc870';
+import {questions} from './newyear-questions.js?v=15fcd7acc870';
+import {byId,type,options,score,hint,audioText,division,fraction} from './newyear-model.js?v=15fcd7acc870';
+import {diagram} from './newyear-diagrams.js?v=15fcd7acc870';
 const C=window.ManabiNewYear,app=document.getElementById('nyApp'),status=document.getElementById('nyStatus'),title=document.getElementById('nyTitle');
 const stages=[['恵比寿','算数'],['大黒天','国語'],['毘沙門天','社会'],['弁財天','外国語'],['福禄寿','理科'],['寿老人','思考力'],['布袋','総合']];
 const fortuneTexts=[['大吉','新しいことに挑戦すると、もっと力がつくよ。'],['中吉','こつこつ続けることが成長につながるよ。'],['小吉','苦手な問題に挑戦してみよう。'],['吉','今日覚えたことを大切にしよう。']];

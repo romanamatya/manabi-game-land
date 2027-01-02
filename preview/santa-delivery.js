@@ -1,5 +1,5 @@
-import {KEY,questions,themes,icons,answer,shuffle} from './santa-delivery-model.js?v=952221b5c080';
-import {eventAvailable,getDelivery,updateDelivery,updateMission} from './santa-delivery-storage.js?v=952221b5c080';
+import {KEY,questions,themes,icons,answer,shuffle} from './santa-delivery-model.js?v=15fcd7acc870';
+import {eventAvailable,getDelivery,updateDelivery,updateMission} from './santa-delivery-storage.js?v=15fcd7acc870';
 const $=id=>document.getElementById(id),disk=window.ManabiPointStorage;
 let state,busy=false,current=null,quiz=false,failed=false,lastMapDone=null;
 const labels=['サンタ','ツリー','プレゼント','雪だるま','かばん','星','鈴','雪','ろうそく','クッキー'];

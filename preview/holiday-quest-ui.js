@@ -1,9 +1,9 @@
-import {mountLongDivision} from './long-division.js?v=952221b5c080';
-import {createEnglishSpeech} from './english-speech.js?v=952221b5c080';
-import * as M from './holiday-quest-core.js?v=952221b5c080';
-import {questions,passages} from './holiday-quest-questions.js?v=952221b5c080';
-import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=952221b5c080';
-import {special,divisionSteps} from './holiday-quest-diagrams.js?v=952221b5c080';
+import {mountLongDivision} from './long-division.js?v=15fcd7acc870';
+import {createEnglishSpeech} from './english-speech.js?v=15fcd7acc870';
+import * as M from './holiday-quest-core.js?v=15fcd7acc870';
+import {questions,passages} from './holiday-quest-questions.js?v=15fcd7acc870';
+import {available,readState,playerKey,saveState,now,START} from './holiday-quest-storage.js?v=15fcd7acc870';
+import {special,divisionSteps} from './holiday-quest-diagrams.js?v=15fcd7acc870';
 const mode=new URL(location.href).searchParams.get('mode')==='spirit'?'spirit':'bingo',name=mode==='spirit'?'雪のせいれい育成クエスト':'クリスマスビンゴ';
 const $=id=>document.getElementById(id),app=$('app'),h=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const click=(text,fn,cls)=>{const e=h('button',text,cls);e.type='button';e.onclick=fn;return e};
