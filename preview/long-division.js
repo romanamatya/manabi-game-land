@@ -1,4 +1,4 @@
-import {createDivisionPlan,createDivisionState,divisionHint} from './long-division-model.js?v=952221b5c080';
+import {createDivisionPlan,createDivisionState,divisionHint} from './long-division-model.js?v=15fcd7acc870';
 const e=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 export function mountLongDivision(host,n,d,{onComplete,canInput=()=>true}={}){
  const href=new URL('./long-division.css',import.meta.url).href;

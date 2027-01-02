@@ -1,4 +1,15 @@
 (()=>{
+ // Compatibility for older school iPads. Game data consists of plain records and arrays.
+ if(typeof Object.hasOwn!=='function')Object.defineProperty(Object,'hasOwn',{configurable:true,writable:true,value:(object,key)=>Object.prototype.hasOwnProperty.call(object,key)});
+ if(typeof Array.prototype.at!=='function')Object.defineProperty(Array.prototype,'at',{configurable:true,writable:true,value:function(index){let n=Math.trunc(Number(index)||0);if(n<0)n+=this.length;return n>=0&&n<this.length?this[n]:undefined}});
+ if(typeof globalThis.structuredClone!=='function')globalThis.structuredClone=function(value){
+  const seen=new WeakMap();
+  function copy(v){if(v===null||typeof v!=='object')return v;if(seen.has(v))return seen.get(v);if(v instanceof Date)return new Date(v.getTime());
+   const out=Array.isArray(v)?new Array(v.length):{};seen.set(v,out);
+   for(const key of Object.keys(v))Object.defineProperty(out,key,{value:copy(v[key]),enumerable:true,writable:true,configurable:true});return out;
+  }
+  return copy(value);
+ };
  const runtimeURL=document.currentScript.src;
  const preview=window.MANABI_ENV?.preview===true;
  const adminTest=new URL(location.href).searchParams.has('adminTest');
@@ -11,7 +22,7 @@
  function safeRemove(key){if(!accessWritable&&protectedKey(key))return;try{localStorage.removeItem(storagePrefix+key)}catch{}try{sessionStorage.removeItem(sessionPrefix+key)}catch{}memoryFallback.delete(key);fallbackKeys.delete(key);window.ManabiStorageWarning=fallbackKeys.size>0}
  if(adminTest)try{safeSet('mgl_nickname','テストプレイヤー')}catch{}
  function capture(){if(window.MANABI_BACKEND_CONFIG?.rankingsRetired)return;if(!preview||adminTest||syncTest)return;const prefix='manabi_public_preview:',nickname=safeGet('mgl_nickname');if(!nickname)return;let players=[];try{players=JSON.parse(safeGet('leaderboard_players')||'[]');if(!Array.isArray(players))players=[]}catch{}let name={},place={},alphabet={},kotowaza={},distribution={};try{name=JSON.parse(safeGet('mgl_pref-name')||'{}')}catch{}try{place=JSON.parse(safeGet('mgl_pref-place')||'{}')}catch{}try{alphabet=JSON.parse(safeGet('mgl_alphabet')||'{}')}catch{}try{kotowaza=JSON.parse(safeGet('mgl_kotowaza')||'{}')}catch{}try{distribution=JSON.parse(safeGet('mgl_distribution')||'{}')}catch{}let appearance={};try{appearance=JSON.parse(safeGet('mgl_profile')||'{}')}catch{}const localId=safeGet('localPlayerId');const old=players.find(p=>p.localId===localId)||players.find(p=>!p.localId&&p.nickname===nickname)||{};let d2={},ex={};try{d2=JSON.parse(safeGet('mgl_distribution2')||'{}')}catch{}try{ex=JSON.parse(safeGet('mgl_exchangeAssociation')||'{}')}catch{}for(const id of ['multiplicationProperties','shapeExpressions']){try{const record=JSON.parse(safeGet('mgl_'+id)||'{}');old[id+'BestStreak']=Math.max(Number(old[id+'BestStreak'])||0,Number(record.best)||0)}catch{}}const player={...old,localId,nickname,distribution2BestStreak:Math.max(Number(old.distribution2BestStreak)||0,Number(d2.best)||0),exchangeAssociationBestStreak:Math.max(Number(old.exchangeAssociationBestStreak)||0,Number(ex.best)||0),appearance:{icon:appearance.icon,frame:appearance.frame,badge:appearance.badge,subjectFrames:appearance.subjectFrames,limitedFramesOwned:window.ManabiProfile?.ownedLimitedFrames(window.manabiStorage)||old.appearance?.limitedFramesOwned||[],subjectIcons:appearance.subjectIcons,limitedOwned:window.ManabiProfile?.ownedLimited(window.manabiStorage)||old.appearance?.limitedOwned||[]},bestStreak:Math.max(Number(old.bestStreak)||0,Number(safeGet('mgl_best'))||0),prefNameBestStreak:Math.max(Number(old.prefNameBestStreak)||0,Number(name.best)||0),prefPlaceBestStreak:Math.max(Number(old.prefPlaceBestStreak)||0,Number(place.best)||0),distributionBestStreak:Math.max(Number(old.distributionBestStreak)||0,Number(distribution.best)||0),kotowazaBestStreak:Math.max(Number(old.kotowazaBestStreak)||0,Number(kotowaza.best)||0),alphabetBestStreak:Math.max(Number(old.alphabetBestStreak)||0,Number(alphabet.best)||0)};players=players.filter(p=>p!==old);players.push(player);safeSet('leaderboard_players',JSON.stringify(players));}
- if(preview&&!adminTest&&!syncTest&&!safeGet('localPlayerId'))safeSet('localPlayerId',crypto.randomUUID());
+ if(preview&&!adminTest&&!syncTest&&!safeGet('localPlayerId'))safeSet('localPlayerId',typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''));
  window.manabiStorage={getItem:safeGet,setItem:(key,value)=>{safeSet(key,value);if(['mgl_profile','mgl_nickname','mgl_best','mgl_pref-name','mgl_pref-place','mgl_alphabet','mgl_kotowaza','mgl_distribution','mgl_distribution2','mgl_exchangeAssociation','mgl_multiplicationProperties','mgl_shapeExpressions'].includes(key))try{capture()}catch{}},removeItem:safeRemove};
 
  // Point projections must reach shared disk storage, not a tab-only shadow copy.
